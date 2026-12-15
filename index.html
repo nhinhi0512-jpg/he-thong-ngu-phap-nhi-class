@@ -3,588 +3,1708 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Hệ thống Ngữ pháp Tiếng Anh</title>
+    <title>🌸 Hệ thống Ngữ pháp Tiếng Anh - Ms.Nhi's Class</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff1f5 0%, #f3f0ff 48%, #e8f7ff 100%);
+            --surface: rgba(255, 255, 255, 0.9);
+            --surface-solid: #ffffff;
+            --surface-soft: #fdf8ff;
+            --text-main: #3b3355;
+            --text-muted: #6f6789;
+            --border-soft: rgba(167, 139, 250, 0.22);
+            --shadow-soft: 0 12px 30px rgba(124, 92, 191, 0.10);
+            --shadow-hover: 0 18px 38px rgba(124, 92, 191, 0.18);
+            --accent-pink: #ff7eb6;
+            --accent-purple: #8b5cf6;
+            --accent-mint: #34d399;
+            --pill-bg: rgba(255, 255, 255, 0.84);
+            --chip-text: #5b4e7c;
+        }
+
+        body.dark {
+            --bg-gradient: linear-gradient(135deg, #1a162b 0%, #231d3b 50%, #172338 100%);
+            --surface: rgba(39, 33, 64, 0.9);
+            --surface-solid: #282242;
+            --surface-soft: #312a52;
+            --text-main: #f6f2ff;
+            --text-muted: #c2b8df;
+            --border-soft: rgba(196, 181, 253, 0.18);
+            --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 20px 42px rgba(0, 0, 0, 0.5);
+            --pill-bg: rgba(48, 41, 78, 0.86);
+            --chip-text: #e4dcff;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 26px 18px 60px;
+            transition: background 0.35s ease, color 0.3s ease;
+            overflow-x: hidden;
+            position: relative;
         }
+
+        /* Cute floating background blobs */
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.45;
+            animation: floatBlob 14s ease-in-out infinite;
+        }
+        .blob-1 { width: 300px; height: 300px; background: #ffd6e7; top: -60px; left: -60px; }
+        .blob-2 { width: 340px; height: 340px; background: #ddd6fe; top: 20%; right: -80px; animation-delay: -5s; }
+        .blob-3 { width: 280px; height: 280px; background: #bae6fd; bottom: -60px; left: 25%; animation-delay: -9s; }
+        body.dark .blob { opacity: 0.16; }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(18px, -22px) scale(1.06); }
+        }
+
         .container {
-            max-width: 1400px;
+            max-width: 1320px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
-        h1 {
-            text-align: center;
-            color: white;
-            font-size: 2.5rem;
+
+        /* Top bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pill-bg);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid var(--border-soft);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .icon-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--pill-bg);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid var(--border-soft);
+            color: var(--text-main);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .icon-pill-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        .icon-pill-btn.quiz-cta {
+            background: linear-gradient(135deg, #ff7eb6 0%, #8b5cf6 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* Hero card */
+        .hero {
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            border: 2px solid var(--border-soft);
+            border-radius: 30px;
+            padding: 28px 30px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #ffe4f1, #ede9fe);
+            color: #7c3aed;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
         }
-        .subtitle {
+        body.dark .hero-badge {
+            background: rgba(167, 139, 250, 0.2);
+            color: #ddd6fe;
+        }
+
+        .hero h1 {
+            font-size: 2.15rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        body.dark .hero h1 {
+            background: linear-gradient(135deg, #c4b5fd 0%, #f9a8d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .hero-quick-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cute-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cute-btn:hover { transform: translateY(-2px) scale(1.02); }
+        .cute-btn:active { transform: scale(0.97); }
+        .cute-btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.28);
+        }
+        .cute-btn-soft {
+            background: var(--surface-soft);
+            color: var(--text-main);
+            border: 1.5px solid var(--border-soft);
+        }
+
+        /* Cute highlights panel in Hero */
+        .hero-highlights {
+            background: var(--surface-soft);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .highlight-tile {
+            background: var(--surface-solid);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 12px;
             text-align: center;
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 30px;
-            font-size: 1.1rem;
         }
-        
-        /* ===== TÌM KIẾM ===== */
+        .highlight-tile .tile-icon {
+            font-size: 1.45rem;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .highlight-tile strong {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--accent-purple);
+        }
+        .highlight-tile span {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* Continue banner + Daily Tip */
+        .info-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .strip-card {
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 22px;
+            padding: 15px 20px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .strip-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .strip-emoji {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #ffe4f1, #fef3c7);
+        }
+        body.dark .strip-emoji { background: rgba(255, 255, 255, 0.08); }
+        .strip-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--accent-purple);
+            margin-bottom: 2px;
+        }
+        .strip-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+        .strip-action {
+            flex-shrink: 0;
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border-soft);
+            background: var(--surface-soft);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .strip-action:hover { transform: scale(1.04); }
+
+        /* Search & Filter Toolbar */
+        .toolbar {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 24px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
         .search-box {
-            max-width: 500px;
-            margin: 0 auto 40px;
+            flex: 1;
+            min-width: 240px;
             position: relative;
         }
         .search-box input {
             width: 100%;
-            padding: 14px 50px 14px 20px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            background: white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: box-shadow 0.3s;
+            padding: 13px 46px 13px 44px;
+            border: 2px solid var(--border-soft);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 600;
+            background: var(--surface-solid);
+            color: var(--text-main);
             outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
         }
+        .search-box input::placeholder { color: var(--text-muted); opacity: 0.75; }
         .search-box input:focus {
-            box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.18);
         }
-        .search-box .search-icon {
+        .search-icon {
             position: absolute;
-            right: 18px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 1.2rem;
-            color: #999;
+            font-size: 1.1rem;
             pointer-events: none;
         }
-        .search-box .clear-btn {
+        .clear-btn {
             position: absolute;
-            right: 50px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
-            background: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
             border: none;
-            font-size: 1.1rem;
-            color: #ccc;
+            background: rgba(167, 139, 250, 0.16);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 800;
             cursor: pointer;
             display: none;
-            padding: 4px 6px;
+            place-items: center;
         }
-        .search-box .clear-btn:hover {
-            color: #666;
-        }
-        .search-box .clear-btn.visible {
-            display: block;
-        }
-        .no-result {
-            text-align: center;
-            color: white;
-            font-size: 1.2rem;
-            padding: 40px 0;
-            display: none;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        .clear-btn.visible { display: grid; }
+
+        .result-badge {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            background: var(--surface-soft);
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
         }
 
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chip {
+            border: 1.5px solid var(--border-soft);
+            background: var(--surface-solid);
+            color: var(--chip-text);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .chip:hover { transform: translateY(-1px); border-color: #a78bfa; }
+        .chip.active {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 6px 14px rgba(139, 92, 246, 0.25);
+        }
+
+        /* Lesson Grid & Cute Cards */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 22px;
         }
+
         .card {
-            background: white;
-            border-radius: 24px;
+            background: var(--surface-solid);
+            border-radius: 26px;
+            border: 2px solid var(--border-soft);
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: transform 0.3s, box-shadow 0.3s, opacity 0.4s;
-            scroll-margin-top: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+            display: flex;
+            flex-direction: column;
+            scroll-margin-top: 24px;
         }
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-        .card.hidden {
-            display: none;
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
         }
         .card.highlight {
-            animation: highlightPulse 1s ease 3;
-            box-shadow: 0 0 0 4px #ffd700, 0 20px 40px rgba(0,0,0,0.3);
+            animation: highlightPulse 0.9s ease 3;
+            box-shadow: 0 0 0 4px #fbbf24, var(--shadow-hover);
         }
         @keyframes highlightPulse {
-            0%, 100% { box-shadow: 0 0 0 4px #ffd700, 0 20px 40px rgba(0,0,0,0.3); }
-            50% { box-shadow: 0 0 0 12px rgba(255, 215, 0, 0.3), 0 20px 40px rgba(0,0,0,0.3); }
+            0%, 100% { box-shadow: 0 0 0 4px #fbbf24, var(--shadow-hover); }
+            50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0.25), var(--shadow-hover); }
         }
 
         .card-header {
-            padding: 20px;
-            color: white;
+            padding: 18px 18px 16px;
+            color: #fff;
         }
-        .card-header h2 {
-            font-size: 1.3rem;
-            margin-bottom: 5px;
-        }
-        .card-header p {
-            opacity: 0.9;
-            font-size: 0.8rem;
-        }
-        .card-body {
-            padding: 20px;
-        }
-        .btn-group {
+        .card-header-top {
             display: flex;
-            gap: 12px;
-            margin-top: 15px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
         }
-        .btn {
-            flex: 1;
-            padding: 10px;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.2s;
-            font-size: 0.9rem;
+        .lesson-num {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.26);
+            backdrop-filter: blur(6px);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
         }
-        .btn-theory {
-            background: #667eea;
-            color: white;
+        .fav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.26);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: transform 0.2s, background 0.2s;
         }
-        .btn-exercise {
-            background: #48bb78;
-            color: white;
+        .fav-btn:hover { transform: scale(1.15); background: rgba(255, 255, 255, 0.38); }
+        .fav-btn.active { background: #fff; color: #f59e0b; }
+
+        .card-header h2 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
         }
-        .btn:hover {
-            opacity: 0.85;
-            transform: scale(0.98);
-        }
+        .card-header p { font-size: 0.82rem; font-weight: 700; opacity: 0.94; }
         .badge {
             display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 4px 12px;
-            border-radius: 50px;
-            font-size: 0.7rem;
+            background: rgba(255, 255, 255, 0.24);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
             margin-top: 10px;
         }
+
+        /* Pastel theme palettes */
+        .theme-lavender { background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%); }
+        .theme-peach    { background: linear-gradient(135deg, #fb7185 0%, #fda4af 100%); }
+        .theme-mint     { background: linear-gradient(135deg, #10b981 0%, #6ee7b7 100%); }
+        .theme-sky      { background: linear-gradient(135deg, #3b82f6 0%, #7dd3fc 100%); }
+        .theme-honey    { background: linear-gradient(135deg, #f59e0b 0%, #fcd34d 100%); }
+        .theme-berry    { background: linear-gradient(135deg, #ec4899 0%, #c084fc 100%); }
+
+        .card-body {
+            padding: 16px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .btn-group { display: flex; gap: 10px; }
+        .btn {
+            flex: 1;
+            padding: 10px 12px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+        .btn-theory {
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(124, 58, 237, 0.22);
+        }
+        .btn-exercise {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(16, 185, 129, 0.22);
+        }
+
+        /* Empty state */
+        .no-result {
+            display: none;
+            text-align: center;
+            background: var(--surface);
+            border: 2px dashed var(--border-soft);
+            border-radius: 26px;
+            padding: 46px 20px;
+            margin-top: 10px;
+        }
+        .no-result .empty-emoji { font-size: 3rem; margin-bottom: 10px; }
+        .no-result p { color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+
+        /* Modal for Quiz 30 câu */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 18, 43, 0.55);
+            backdrop-filter: blur(6px);
+            display: none;
+            place-items: center;
+            padding: 16px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+        .modal-backdrop.open { display: grid; }
+        .modal-card {
+            width: 100%;
+            max-width: 600px;
+            background: var(--surface-solid);
+            border: 2px solid var(--border-soft);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin: auto;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .modal-header h3 { font-size: 1.25rem; font-weight: 900; }
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--surface-soft);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* Level selector cards */
+        .level-intro {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .level-card {
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--border-soft);
+            background: var(--surface-soft);
+            color: var(--text-main);
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .level-card:hover { border-color: #a78bfa; transform: translateY(-2px); }
+        .level-card.selected {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.12));
+            box-shadow: 0 8px 18px rgba(139, 92, 246, 0.15);
+        }
+        .level-card .lvl-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 900;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .level-card .lvl-desc {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Active quiz styles */
+        .quiz-progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(167, 139, 250, 0.18);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff7eb6, #8b5cf6);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+        }
+        .quiz-tag {
+            background: var(--surface-soft);
+            border: 1px solid var(--border-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: var(--text-main);
+        }
+        .quiz-question {
+            font-size: 1.06rem;
+            font-weight: 800;
+            line-height: 1.48;
+            margin-bottom: 14px;
+            background: var(--surface-soft);
+            padding: 16px;
+            border-radius: 18px;
+            border: 1.5px solid var(--border-soft);
+        }
+        .quiz-options { display: grid; gap: 9px; margin-bottom: 12px; }
+        .quiz-opt {
+            text-align: left;
+            padding: 11px 15px;
+            border-radius: 15px;
+            border: 1.5px solid var(--border-soft);
+            background: var(--surface-solid);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .quiz-opt:hover:not(:disabled) { border-color: #a78bfa; transform: translateX(3px); }
+        .quiz-opt.correct { background: rgba(52, 211, 153, 0.18); border-color: #10b981; color: #047857; }
+        body.dark .quiz-opt.correct { color: #6ee7b7; }
+        .quiz-opt.wrong { background: rgba(244, 63, 94, 0.15); border-color: #f43f5e; color: #be123c; }
+        body.dark .quiz-opt.wrong { color: #fda4af; }
+
+        .quiz-feedback {
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.45;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--surface-soft);
+            margin-bottom: 12px;
+            display: none;
+        }
+        .quiz-feedback.show { display: block; }
+
+        .quiz-footer-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .review-lessons {
+            text-align: left;
+            background: var(--surface-soft);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 14px;
+            margin: 14px 0 18px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .review-lessons h5 {
+            font-size: 0.86rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: var(--accent-purple);
+        }
+        .review-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .review-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--surface-solid);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+        .review-link:hover { border-color: #8b5cf6; }
+
+        /* Back to top */
+        .back-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--border-soft);
+            background: var(--surface-solid);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            display: none;
+            place-items: center;
+            z-index: 50;
+            transition: transform 0.2s;
+        }
+        .back-top.visible { display: grid; }
+        .back-top:hover { transform: translateY(-3px); }
+
         footer {
             text-align: center;
-            color: white;
-            margin-top: 60px;
-            opacity: 0.8;
+            color: var(--text-muted);
+            margin-top: 48px;
+            font-weight: 700;
+            font-size: 0.92rem;
         }
-        @media (max-width: 768px) {
-            h1 { font-size: 1.8rem; }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 22px; }
+            .info-strip { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.65rem; }
             .grid { grid-template-columns: 1fr; }
+            .level-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
+<div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
 <div class="container">
-    <h1>📚 Hệ thống Ngữ pháp Tiếng Anh</h1>
-    <div class="subtitle">20 bài học trọng tâm - Ms.Nhi's English Class</div>
-    
-    <!-- ===== Ô TÌM KIẾM ===== -->
-    <div class="search-box">
-        <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm bài học..." oninput="filterLessons(this.value)">
-        <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
-        <span class="search-icon">🔍</span>
+    <!-- Top bar -->
+    <div class="top-bar">
+        <div class="brand-pill">🎀 Ms.Nhi's English Class • 20 Bài Ngữ Pháp</div>
+        <div class="top-actions">
+            <button class="icon-pill-btn quiz-cta" id="openQuizBtn" type="button">⚡ Quiz 30 câu</button>
+            <button class="icon-pill-btn" id="randomBtn" type="button">🎲 Chọn bài ngẫu nhiên</button>
+            <button class="icon-pill-btn" id="themeBtn" type="button" aria-label="Đổi chế độ sáng tối">🌙 Chế độ tối</button>
+        </div>
     </div>
-    <div class="no-result" id="noResult">😕 Không tìm thấy bài học nào phù hợp</div>
 
-    <div class="grid" id="lessonGrid">
-
-        <!-- ==================== BÀI 1 ==================== -->
-        <div class="card" id="lesson-1" data-title="bài 1 đại từ nhân xưng to be personal pronouns">
-            <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                <h2>👤 Bài 1: Đại từ nhân xưng & To Be</h2>
-                <p>Personal Pronouns + To Be + Action Verbs</p>
-                <div class="badge">🎯 Nền tảng cơ bản</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Học về đại từ I/you/he/she/it/we/they, cách dùng to be và động từ thường.</p>
-                <div class="btn-group">
-                    <a href="Lesson 1/1. Personal Pronoun and Verb tobe.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 1/1. Practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
+    <!-- Hero -->
+    <section class="hero">
+        <div>
+            <div class="hero-badge">✨ Thư viện ngữ pháp</div>
+            <h1>📚 Hệ thống Ngữ pháp Tiếng Anh</h1>
+            <p class="hero-subtitle">Tổng hợp 20 chuyên đề trọng tâm từ cơ bản đến nâng cao. Chọn bài muốn xem lý thuyết, làm bài tập hoặc thử sức với <strong>Quiz 30 câu</strong> nhé! 🌸</p>
+            <div class="hero-quick-btns">
+                <button class="cute-btn cute-btn-primary" id="heroQuizBtn" type="button">⚡ Làm Quiz 30 câu ngay</button>
+                <a href="#lesson-1" class="cute-btn cute-btn-soft" id="heroStartBtn">📖 Bắt đầu từ Bài 1</a>
             </div>
         </div>
 
-        <!-- ==================== BÀI 2 ==================== -->
-        <div class="card" id="lesson-2" data-title="bài 2 hiện tại đơn tiếp diễn present simple continuous">
-            <div class="card-header" style="background: linear-gradient(135deg, #e53e3e 0%, #ed8936 100%);">
-                <h2>⏰ Bài 2: Hiện tại đơn & Tiếp diễn</h2>
-                <p>Present Simple & Present Continuous</p>
-                <div class="badge">🟡 So sánh 2 thì</div>
+        <div class="hero-highlights">
+            <div class="highlight-tile">
+                <span class="tile-icon">📚</span>
+                <strong>20 Bài học</strong>
+                <span>Lý thuyết + Bài tập</span>
             </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Phân biệt thói quen vs hành động đang diễn ra, động từ trạng thái.</p>
-                <div class="btn-group">
-                    <a href="Lesson 2/2. present simple and present continuous.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 2/2. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
+            <div class="highlight-tile">
+                <span class="tile-icon">⚡</span>
+                <strong>Quiz 30 câu</strong>
+                <span>Tổng hợp 20 chuyên đề</span>
             </div>
-        </div>
-
-        <!-- ==================== BÀI 3 ==================== -->
-        <div class="card" id="lesson-3" data-title="bài 3 quá khứ đơn tiếp diễn past simple continuous">
-            <div class="card-header" style="background: linear-gradient(135deg, #38a169 0%, #68d391 100%);">
-                <h2>🕰️ Bài 3: Quá khứ đơn & Tiếp diễn</h2>
-                <p>Past Simple & Past Continuous</p>
-                <div class="badge">🟢 Hành động trong quá khứ</div>
+            <div class="highlight-tile">
+                <span class="tile-icon">🎯</span>
+                <strong>4 Cấp độ</strong>
+                <span>Dễ • TB • Khó • Ngẫu nhiên</span>
             </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Phân biệt hành động đã hoàn thành và hành động đang diễn ra trong quá khứ.</p>
-                <div class="btn-group">
-                    <a href="Lesson 3/3. past simple and past continuous.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 3/3. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
+            <div class="highlight-tile">
+                <span class="tile-icon">🔍</span>
+                <strong>Tìm siêu nhanh</strong>
+                <span>Gõ không dấu vẫn ra</span>
             </div>
         </div>
+    </section>
 
-        <!-- ==================== BÀI 4 ==================== -->
-        <div class="card" id="lesson-4" data-title="bài 4 hiện tại hoàn thành tiếp diễn present perfect continuous">
-            <div class="card-header" style="background: linear-gradient(135deg, #3182ce 0%, #63b3ed 100%);">
-                <h2>🔄 Bài 4: Hiện tại hoàn thành & Tiếp diễn</h2>
-                <p>Present Perfect & Continuous</p>
-                <div class="badge">🔵 Kinh nghiệm & kết quả</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Diễn tả kinh nghiệm, hành động bắt đầu trong quá khứ kéo dài đến hiện tại.</p>
-                <div class="btn-group">
-                    <a href="Lesson 4/4. present perfect and continuous.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 4/4. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
+    <!-- Continue + Daily Grammar Tip -->
+    <section class="info-strip">
+        <div class="strip-card">
+            <div class="strip-content">
+                <div class="strip-emoji">🔖</div>
+                <div>
+                    <div class="strip-label">Vừa xem gần đây</div>
+                    <div class="strip-text" id="lastVisitedText">Bạn chưa mở bài nào gần đây. Bắt đầu từ Bài 1 nhé!</div>
                 </div>
             </div>
+            <a class="strip-action" id="lastVisitedBtn" href="#lesson-1">Đi tới</a>
         </div>
 
-        <!-- ==================== BÀI 5 ==================== -->
-        <div class="card" id="lesson-5" data-title="bài 5 hiện tại hoàn thành quá khứ đơn present perfect past simple">
-            <div class="card-header" style="background: linear-gradient(135deg, #d69e2e 0%, #f6ad55 100%);">
-                <h2>⚖️ Bài 5: Hiện tại hoàn thành & Quá khứ đơn</h2>
-                <p>Present Perfect vs Past Simple</p>
-                <div class="badge">🟠 Phân biệt quan trọng</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Phân biệt khi nào dùng hiện tại hoàn thành và khi nào dùng quá khứ đơn.</p>
-                <div class="btn-group">
-                    <a href="Lesson 5/5. present perfect and past simple.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 5/5. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
+        <div class="strip-card">
+            <div class="strip-content">
+                <div class="strip-emoji">💡</div>
+                <div>
+                    <div class="strip-label">Bí kíp ngữ pháp mini</div>
+                    <div class="strip-text" id="tipText"></div>
                 </div>
             </div>
+            <button class="strip-action" id="nextTipBtn" type="button">Mẹo khác 🔄</button>
+        </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="toolbar">
+        <div class="search-row">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Tìm bài học (vd: thì hiện tại, passive, câu điều kiện, bài 5)... Nhấn / để tìm nhanh">
+                <button class="clear-btn" id="clearBtn" type="button" aria-label="Xóa tìm kiếm">✕</button>
+            </div>
+            <div class="result-badge" id="resultCount">Hiển thị 20 / 20 bài</div>
         </div>
 
-        <!-- ==================== BÀI 6 ==================== -->
-        <div class="card" id="lesson-6" data-title="bài 6 tương lai future structures will going to">
-            <div class="card-header" style="background: linear-gradient(135deg, #805ad5 0%, #b794f4 100%);">
-                <h2>🔮 Bài 6: Cấu trúc tương lai</h2>
-                <p>Future Structures</p>
-                <div class="badge">🟣 4 thì tương lai và các cấu trúc khác</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Phân biệt cách dùng will, be going to, hiện tại tiếp diễn cho tương lai.</p>
-                <div class="btn-group">
-                    <a href="Lesson 6/6. future structures.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 6/6. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
+        <div class="filter-chips" id="filterChips">
+            <button class="chip active" data-filter="all" type="button">🌟 Tất cả (20)</button>
+            <button class="chip" data-filter="tenses" type="button">⏰ Các thì (1–6)</button>
+            <button class="chip" data-filter="words" type="button">🧩 Từ loại &amp; Câu (7–12)</button>
+            <button class="chip" data-filter="advanced" type="button">🚀 Nâng cao (13–20)</button>
+            <button class="chip" data-filter="fav" type="button">⭐ Yêu thích</button>
         </div>
+    </section>
 
-        <!-- ==================== BÀI 7 ==================== -->
-        <div class="card" id="lesson-7" data-title="bài 7 dạng động từ forms of verb ving to v bare">
-            <div class="card-header" style="background: linear-gradient(135deg, #e53e3e 0%, #fc8181 100%);">
-                <h2>📝 Bài 7: Các dạng của động từ</h2>
-                <p>Forms of Verb</p>
-                <div class="badge">🔴 V-ing, To V, Bare V</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách dùng động từ nguyên mẫu, V-ing, và các cấu trúc đặc biệt.</p>
-                <div class="btn-group">
-                    <a href="Lesson 7/7. forms of verb.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 7/7. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
+    <!-- Lessons Grid -->
+    <div class="grid" id="lessonGrid"></div>
 
-        <!-- ==================== BÀI 8 ==================== -->
-        <div class="card" id="lesson-8" data-title="bài 8 mạo từ articles quantifiers số lượng">
-            <div class="card-header" style="background: linear-gradient(135deg, #38a169 0%, #68d391 100%);">
-                <h2>📚 Bài 8: Mạo từ & Từ chỉ số lượng</h2>
-                <p>Articles & Quantifiers</p>
-                <div class="badge">🟢 A/An/The, Some/Any/Many/Much</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách dùng mạo từ và các từ chỉ số lượng trong câu.</p>
-                <div class="btn-group">
-                    <a href="Lesson 8/8. articles and quantifiers.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 8/8. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 9 ==================== -->
-        <div class="card" id="lesson-9" data-title="bài 9 tính từ trạng từ adjectives adverbs">
-            <div class="card-header" style="background: linear-gradient(135deg, #d69e2e 0%, #f6ad55 100%);">
-                <h2>🏗️ Bài 9: Cấu trúc tính từ & Trạng từ</h2>
-                <p>Structures of Adjectives & Adverbs</p>
-                <div class="badge">🟠 Vị trí và chức năng</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách nhận biết và sử dụng tính từ, trạng từ đúng vị trí.</p>
-                <div class="btn-group">
-                    <a href="Lesson 9/9. structures of adjectives.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 9/9. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 10 ==================== -->
-        <div class="card" id="lesson-10" data-title="bài 10 hòa hợp chủ vị subject verb agreement">
-            <div class="card-header" style="background: linear-gradient(135deg, #805ad5 0%, #b794f4 100%);">
-                <h2>🤝 Bài 10: Sự hòa hợp chủ-vị</h2>
-                <p>Subject & Verb Agreement</p>
-                <div class="badge">🟣 Quy tắc quan trọng</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Chủ ngữ số ít đi với động từ số ít, số nhiều đi với động từ số nhiều.</p>
-                <div class="btn-group">
-                    <a href="Lesson 10/10. subject and verb agreement.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 10/10. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 11 ==================== -->
-        <div class="card" id="lesson-11" data-title="bài 11 giới từ prepositions in on at">
-            <div class="card-header" style="background: linear-gradient(135deg, #e53e3e 0%, #fc8181 100%);">
-                <h2>📍 Bài 11: Giới từ</h2>
-                <p>Prepositions</p>
-                <div class="badge">🔴 In, On, At, By, For, With...</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách dùng giới từ chỉ thời gian, nơi chốn và phương tiện.</p>
-                <div class="btn-group">
-                    <a href="Lesson 11/11. prepositions.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 11/11. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 12 ==================== -->
-        <div class="card" id="lesson-12" data-title="bài 12 câu ghép câu phức compound complex sentences">
-            <div class="card-header" style="background: linear-gradient(135deg, #3182ce 0%, #63b3ed 100%);">
-                <h2>🔗 Bài 12: Câu ghép & Câu phức</h2>
-                <p>Compound and Complex Sentences</p>
-                <div class="badge">🔵 And, Or, But, So, Because...</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách nối các mệnh đề để tạo câu phức tạp hơn.</p>
-                <div class="btn-group">
-                    <a href="Lesson 12/12. compound sentences and complex sentences.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 12/12. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 13 ==================== -->
-        <div class="card" id="lesson-13" data-title="bài 13 so sánh comparison">
-            <div class="card-header" style="background: linear-gradient(135deg, #38a169 0%, #68d391 100%);">
-                <h2>📊 Bài 13: Câu so sánh</h2>
-                <p>Comparison</p>
-                <div class="badge">🟢 So sánh của tính từ, trạng từ và số lượng danh từ</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Các cấu trúc so sánh từ cơ bản đến nâng cao.</p>
-                <div class="btn-group">
-                    <a href="Lesson 13/13. comparision.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 13/13. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 14 ==================== -->
-        <div class="card" id="lesson-14" data-title="bài 14 cụm động từ phrasal verbs">
-            <div class="card-header" style="background: linear-gradient(135deg, #d69e2e 0%, #f6ad55 100%);">
-                <h2>🔧 Bài 14: Cụm động từ</h2>
-                <p>Phrasal Verbs</p>
-                <div class="badge">🟠 Look up, Give up, Turn on...</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Các cụm động từ thông dụng và cách phân biệt.</p>
-                <div class="btn-group">
-                    <a href="Lesson 14/14. phrasal verbs.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 14/14. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 15 ==================== -->
-        <div class="card" id="lesson-15" data-title="bài 15 câu tường thuật reported speech">
-            <div class="card-header" style="background: linear-gradient(135deg, #805ad5 0%, #b794f4 100%);">
-                <h2>💬 Bài 15: Câu tường thuật</h2>
-                <p>Reported Speech</p>
-                <div class="badge">🟣 Lùi thì, đổi đại từ</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách chuyển câu trực tiếp sang gián tiếp.</p>
-                <div class="btn-group">
-                    <a href="Lesson 15/15. reported speech.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 15/15. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 16 ==================== -->
-        <div class="card" id="lesson-16" data-title="bài 16 mệnh đề quan hệ relative clause who which that">
-            <div class="card-header" style="background: linear-gradient(135deg, #e53e3e 0%, #fc8181 100%);">
-                <h2>🔗 Bài 16: Mệnh đề quan hệ</h2>
-                <p>Relative Clause</p>
-                <div class="badge">🔴 Who, Which, That, Whom</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách dùng đại từ quan hệ để nối câu.</p>
-                <div class="btn-group">
-                    <a href="Lesson 16/16. relative clause.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 16/16. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 17 ==================== -->
-        <div class="card" id="lesson-17" data-title="bài 17 câu bị động passive voice">
-            <div class="card-header" style="background: linear-gradient(135deg, #3182ce 0%, #63b3ed 100%);">
-                <h2>📌 Bài 17: Câu bị động</h2>
-                <p>Passive Voice</p>
-                <div class="badge">🔵 Be + Past Participle (V3/Ved)</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cấu trúc câu bị động từ cơ bản đến nâng cao</p>
-                <div class="btn-group">
-                    <a href="Lesson 17/17. passive voice.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 17/17. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 18 ==================== -->
-        <div class="card" id="lesson-18" data-title="bài 18 câu điều kiện câu điều ước conditional wish if">
-            <div class="card-header" style="background: linear-gradient(135deg, #38a169 0%, #68d391 100%);">
-                <h2>🔍 Bài 18: Câu điều kiện và câu điều ước</h2>
-                <p>Conditional & Wish Sentences</p>
-                <div class="badge">🟢 If & Wish</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Diễn tả những giả thiết hoặc mong muốn trái ngược với thực tế</p>
-                <div class="btn-group">
-                    <a href="Lesson 18/18. conditional and wish sentence.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 18/18. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 19 ==================== -->
-        <div class="card" id="lesson-19" data-title="bài 19 viết lại câu rewrite sentences">
-            <div class="card-header" style="background: linear-gradient(135deg, #d69e2e 0%, #f6ad55 100%);">
-                <h2>✏️ Bài 19: Viết lại câu & tìm câu có nghĩa tương đương</h2>
-                <p>Rewrite & Find sentences with the same meaning</p>
-                <div class="badge">🟠 Luyện kĩ năng viết</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Viết lại câu và tìm câu có nghĩa tương đương với câu gốc.</p>
-                <div class="btn-group">
-                    <a href="Lesson 19/19. rewrite the sentences.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 19/19. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== BÀI 20: Modal Verbs ==================== -->
-        <div class="card" id="lesson-20" data-title="bài 20 modal verbs động từ khuyết thiếu can could may might must should will would">
-            <div class="card-header" style="background: linear-gradient(135deg, #805ad5 0%, #b794f4 100%);">
-                <h2>🔮 Bài 20: Động từ khuyết thiếu</h2>
-                <p>Modal Verbs</p>
-                <div class="badge">🟣 Can, Could, May, Might, Must, Should, Will, Would</div>
-            </div>
-            <div class="card-body">
-                <p style="color:#4a5568; margin-bottom:15px; font-size:0.9rem;">Cách dùng các động từ khuyết thiếu để diễn tả khả năng, sự cho phép, nghĩa vụ, lời khuyên, v.v.</p>
-                <div class="btn-group">
-                    <a href="Lesson 20/20. modal verbs.html" class="btn btn-theory">📖 Lý thuyết</a>
-                    <a href="Lesson 20/20. practice.html" class="btn btn-exercise">✍️ Bài tập</a>
-                </div>
-            </div>
-        </div>
-
+    <div class="no-result" id="noResult">
+        <div class="empty-emoji">🐰💭</div>
+        <p>Ôi không! Không tìm thấy bài học nào khớp với lựa chọn của bạn.</p>
+        <button class="cute-btn cute-btn-primary" id="resetFilterBtn" type="button">✨ Xem lại tất cả bài học</button>
     </div>
-    
+
     <footer>
-        <p>✨ Học mọi lúc mọi nơi | Từ ngữ pháp cơ bản đến nâng cao | Chúc bạn học tốt!</p>
+        <p>🌷 Học mọi lúc mọi nơi cùng Ms.Nhi's English Class • Chúc bạn học thật vui và hiệu quả! ✨</p>
     </footer>
 </div>
 
+<!-- Quiz 30 câu Modal -->
+<div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="quizTitle">⚡ Quiz Tổng Hợp 30 Câu</h3>
+            <button class="modal-close" id="closeQuizBtn" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <div id="quizBody"></div>
+    </div>
+</div>
+
+<button class="back-top" id="backTopBtn" type="button" aria-label="Lên đầu trang">⬆️</button>
+
 <script>
-    // ===== XỬ LÝ QUAY VỀ TRANG CHỦ =====
-    // Khi trang load, kiểm tra hash trong URL
-    window.addEventListener('DOMContentLoaded', function() {
-        const hash = window.location.hash;
-        if (hash) {
-            setTimeout(function() {
-                const target = document.querySelector(hash);
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    target.classList.add('highlight');
-                    setTimeout(function() {
-                        target.classList.remove('highlight');
-                    }, 3000);
-                }
-            }, 300);
+    // ===== DỮ LIỆU 20 BÀI HỌC (Giữ nguyên toàn bộ đường dẫn gốc) =====
+    const LESSONS = [
+        {
+            num: 1, id: 'lesson-1', category: 'tenses', theme: 'theme-lavender', icon: '👤',
+            title: 'Bài 1: Đại từ nhân xưng & To Be',
+            enTitle: 'Personal Pronouns + To Be + Action Verbs',
+            badge: '🎯 Nền tảng cơ bản',
+            desc: 'Học về đại từ I/you/he/she/it/we/they, cách dùng to be và động từ thường.',
+            theoryHref: 'Lesson 1/1. Personal Pronoun and Verb tobe.html',
+            practiceHref: 'Lesson 1/1. Practice.html',
+            keywords: 'bai 1 dai tu nhan xung to be personal pronouns action verbs'
+        },
+        {
+            num: 2, id: 'lesson-2', category: 'tenses', theme: 'theme-peach', icon: '⏰',
+            title: 'Bài 2: Hiện tại đơn & Tiếp diễn',
+            enTitle: 'Present Simple & Present Continuous',
+            badge: '🍓 So sánh 2 thì',
+            desc: 'Phân biệt thói quen vs hành động đang diễn ra, động từ trạng thái.',
+            theoryHref: 'Lesson 2/2. present simple and present continuous.html',
+            practiceHref: 'Lesson 2/2. practice.html',
+            keywords: 'bai 2 hien tai don tiep dien present simple continuous'
+        },
+        {
+            num: 3, id: 'lesson-3', category: 'tenses', theme: 'theme-mint', icon: '🕰️',
+            title: 'Bài 3: Quá khứ đơn & Tiếp diễn',
+            enTitle: 'Past Simple & Past Continuous',
+            badge: '🌿 Hành động trong quá khứ',
+            desc: 'Phân biệt hành động đã hoàn thành và hành động đang diễn ra trong quá khứ.',
+            theoryHref: 'Lesson 3/3. past simple and past continuous.html',
+            practiceHref: 'Lesson 3/3. practice.html',
+            keywords: 'bai 3 qua khu don tiep dien past simple continuous'
+        },
+        {
+            num: 4, id: 'lesson-4', category: 'tenses', theme: 'theme-sky', icon: '🔄',
+            title: 'Bài 4: Hiện tại hoàn thành & Tiếp diễn',
+            enTitle: 'Present Perfect & Continuous',
+            badge: '🐳 Kinh nghiệm & kết quả',
+            desc: 'Diễn tả kinh nghiệm, hành động bắt đầu trong quá khứ kéo dài đến hiện tại.',
+            theoryHref: 'Lesson 4/4. present perfect and continuous.html',
+            practiceHref: 'Lesson 4/4. practice.html',
+            keywords: 'bai 4 hien tai hoan thanh tiep dien present perfect continuous'
+        },
+        {
+            num: 5, id: 'lesson-5', category: 'tenses', theme: 'theme-honey', icon: '⚖️',
+            title: 'Bài 5: Hiện tại hoàn thành & Quá khứ đơn',
+            enTitle: 'Present Perfect vs Past Simple',
+            badge: '🍯 Phân biệt quan trọng',
+            desc: 'Phân biệt khi nào dùng hiện tại hoàn thành và khi nào dùng quá khứ đơn.',
+            theoryHref: 'Lesson 5/5. present perfect and past simple.html',
+            practiceHref: 'Lesson 5/5. practice.html',
+            keywords: 'bai 5 hien tai hoan thanh qua khu don present perfect past simple'
+        },
+        {
+            num: 6, id: 'lesson-6', category: 'tenses', theme: 'theme-berry', icon: '🔮',
+            title: 'Bài 6: Cấu trúc tương lai',
+            enTitle: 'Future Structures',
+            badge: '🦄 4 thì tương lai & cấu trúc khác',
+            desc: 'Phân biệt cách dùng will, be going to, hiện tại tiếp diễn cho tương lai.',
+            theoryHref: 'Lesson 6/6. future structures.html',
+            practiceHref: 'Lesson 6/6. practice.html',
+            keywords: 'bai 6 tuong lai future structures will going to'
+        },
+        {
+            num: 7, id: 'lesson-7', category: 'words', theme: 'theme-peach', icon: '📝',
+            title: 'Bài 7: Các dạng của động từ',
+            enTitle: 'Forms of Verb',
+            badge: '🌷 V-ing, To V, Bare V',
+            desc: 'Cách dùng động từ nguyên mẫu, V-ing, và các cấu trúc đặc biệt.',
+            theoryHref: 'Lesson 7/7. forms of verb.html',
+            practiceHref: 'Lesson 7/7. practice.html',
+            keywords: 'bai 7 dang dong tu forms of verb ving to v bare'
+        },
+        {
+            num: 8, id: 'lesson-8', category: 'words', theme: 'theme-mint', icon: '📚',
+            title: 'Bài 8: Mạo từ & Từ chỉ số lượng',
+            enTitle: 'Articles & Quantifiers',
+            badge: '🍀 A/An/The, Some/Any/Many/Much',
+            desc: 'Cách dùng mạo từ và các từ chỉ số lượng trong câu.',
+            theoryHref: 'Lesson 8/8. articles and quantifiers.html',
+            practiceHref: 'Lesson 8/8. practice.html',
+            keywords: 'bai 8 mao tu articles quantifiers so luong a an the some any'
+        },
+        {
+            num: 9, id: 'lesson-9', category: 'words', theme: 'theme-honey', icon: '🏗️',
+            title: 'Bài 9: Cấu trúc tính từ & Trạng từ',
+            enTitle: 'Structures of Adjectives & Adverbs',
+            badge: '🌼 Vị trí và chức năng',
+            desc: 'Cách nhận biết và sử dụng tính từ, trạng từ đúng vị trí.',
+            theoryHref: 'Lesson 9/9. structures of adjectives.html',
+            practiceHref: 'Lesson 9/9. practice.html',
+            keywords: 'bai 9 tinh tu trang tu adjectives adverbs'
+        },
+        {
+            num: 10, id: 'lesson-10', category: 'words', theme: 'theme-lavender', icon: '🤝',
+            title: 'Bài 10: Sự hòa hợp chủ-vị',
+            enTitle: 'Subject & Verb Agreement',
+            badge: '🎀 Quy tắc quan trọng',
+            desc: 'Chủ ngữ số ít đi với động từ số ít, số nhiều đi với động từ số nhiều.',
+            theoryHref: 'Lesson 10/10. subject and verb agreement.html',
+            practiceHref: 'Lesson 10/10. practice.html',
+            keywords: 'bai 10 hoa hop chu vi subject verb agreement'
+        },
+        {
+            num: 11, id: 'lesson-11', category: 'words', theme: 'theme-peach', icon: '📍',
+            title: 'Bài 11: Giới từ',
+            enTitle: 'Prepositions',
+            badge: '🍑 In, On, At, By, For, With...',
+            desc: 'Cách dùng giới từ chỉ thời gian, nơi chốn và phương tiện.',
+            theoryHref: 'Lesson 11/11. prepositions.html',
+            practiceHref: 'Lesson 11/11. practice.html',
+            keywords: 'bai 11 gioi tu prepositions in on at'
+        },
+        {
+            num: 12, id: 'lesson-12', category: 'words', theme: 'theme-sky', icon: '🔗',
+            title: 'Bài 12: Câu ghép & Câu phức',
+            enTitle: 'Compound and Complex Sentences',
+            badge: '🫧 And, Or, But, So, Because...',
+            desc: 'Cách nối các mệnh đề để tạo câu phức tạp hơn.',
+            theoryHref: 'Lesson 12/12. compound sentences and complex sentences.html',
+            practiceHref: 'Lesson 12/12. practice.html',
+            keywords: 'bai 12 cau ghep cau phuc compound complex sentences'
+        },
+        {
+            num: 13, id: 'lesson-13', category: 'advanced', theme: 'theme-mint', icon: '📊',
+            title: 'Bài 13: Câu so sánh',
+            enTitle: 'Comparison',
+            badge: '🌱 So sánh tính từ, trạng từ & danh từ',
+            desc: 'Các cấu trúc so sánh từ cơ bản đến nâng cao.',
+            theoryHref: 'Lesson 13/13. comparision.html',
+            practiceHref: 'Lesson 13/13. practice.html',
+            keywords: 'bai 13 so sanh comparison hon nhat bang'
+        },
+        {
+            num: 14, id: 'lesson-14', category: 'advanced', theme: 'theme-honey', icon: '🔧',
+            title: 'Bài 14: Cụm động từ',
+            enTitle: 'Phrasal Verbs',
+            badge: '🌟 Look up, Give up, Turn on...',
+            desc: 'Các cụm động từ thông dụng và cách phân biệt.',
+            theoryHref: 'Lesson 14/14. phrasal verbs.html',
+            practiceHref: 'Lesson 14/14. practice.html',
+            keywords: 'bai 14 cum dong tu phrasal verbs'
+        },
+        {
+            num: 15, id: 'lesson-15', category: 'advanced', theme: 'theme-berry', icon: '💬',
+            title: 'Bài 15: Câu tường thuật',
+            enTitle: 'Reported Speech',
+            badge: '💌 Lùi thì, đổi đại từ',
+            desc: 'Cách chuyển câu trực tiếp sang gián tiếp.',
+            theoryHref: 'Lesson 15/15. reported speech.html',
+            practiceHref: 'Lesson 15/15. practice.html',
+            keywords: 'bai 15 cau tuong thuat reported speech gian tiep'
+        },
+        {
+            num: 16, id: 'lesson-16', category: 'advanced', theme: 'theme-peach', icon: '🔗',
+            title: 'Bài 16: Mệnh đề quan hệ',
+            enTitle: 'Relative Clause',
+            badge: '🍓 Who, Which, That, Whom',
+            desc: 'Cách dùng đại từ quan hệ để nối câu.',
+            theoryHref: 'Lesson 16/16. relative clause.html',
+            practiceHref: 'Lesson 16/16. practice.html',
+            keywords: 'bai 16 menh de quan he relative clause who which that'
+        },
+        {
+            num: 17, id: 'lesson-17', category: 'advanced', theme: 'theme-sky', icon: '📌',
+            title: 'Bài 17: Câu bị động',
+            enTitle: 'Passive Voice',
+            badge: '💎 Be + Past Participle (V3/Ved)',
+            desc: 'Cấu trúc câu bị động từ cơ bản đến nâng cao.',
+            theoryHref: 'Lesson 17/17. passive voice.html',
+            practiceHref: 'Lesson 17/17. practice.html',
+            keywords: 'bai 17 cau bi dong passive voice'
+        },
+        {
+            num: 18, id: 'lesson-18', category: 'advanced', theme: 'theme-mint', icon: '🔍',
+            title: 'Bài 18: Câu điều kiện và câu điều ước',
+            enTitle: 'Conditional & Wish Sentences',
+            badge: '🍀 If & Wish',
+            desc: 'Diễn tả những giả thiết hoặc mong muốn trái ngược với thực tế.',
+            theoryHref: 'Lesson 18/18. conditional and wish sentence.html',
+            practiceHref: 'Lesson 18/18. practice.html',
+            keywords: 'bai 18 cau dieu kien cau dieu uoc conditional wish if'
+        },
+        {
+            num: 19, id: 'lesson-19', category: 'advanced', theme: 'theme-honey', icon: '✏️',
+            title: 'Bài 19: Viết lại câu & tìm câu tương đương',
+            enTitle: 'Rewrite & Find sentences with the same meaning',
+            badge: '🌻 Luyện kỹ năng viết',
+            desc: 'Viết lại câu và tìm câu có nghĩa tương đương với câu gốc.',
+            theoryHref: 'Lesson 19/19. rewrite the sentences.html',
+            practiceHref: 'Lesson 19/19. practice.html',
+            keywords: 'bai 19 viet lai cau rewrite sentences tuong duong'
+        },
+        {
+            num: 20, id: 'lesson-20', category: 'advanced', theme: 'theme-lavender', icon: '🔮',
+            title: 'Bài 20: Động từ khuyết thiếu',
+            enTitle: 'Modal Verbs',
+            badge: '✨ Can, Could, May, Might, Must, Should...',
+            desc: 'Cách dùng các động từ khuyết thiếu để diễn tả khả năng, sự cho phép, nghĩa vụ, lời khuyên.',
+            theoryHref: 'Lesson 20/20. modal verbs.html',
+            practiceHref: 'Lesson 20/20. practice.html',
+            keywords: 'bai 20 modal verbs dong tu khuyet thieu can could may might must should will would'
+        }
+    ];
+
+    const GRAMMAR_TIPS = [
+        'In (tháng, năm, mùa) • On (ngày, thứ) • At (giờ chính xác, buổi đêm)! ⏰',
+        'Since + mốc thời gian (since 2020) • For + khoảng thời gian (for 3 years). ⏳',
+        'Sau giới từ (in, on, at, for, about...) động từ luôn ở dạng V-ing nhé! 💡',
+        'Hiện tại đơn dùng cho thói quen; Hiện tại tiếp diễn dùng cho việc đang xảy ra lúc nói. 🌸',
+        'Câu bị động luôn có công thức cốt lõi: Be + V3/V-ed (chia Be theo thì của câu). 📌',
+        'Mẹo nhớ If loại 2: Giả sử trái hiện tại → Vế If dùng Quá khứ đơn (were cho mọi ngôi). ✨',
+        'Động từ khuyết thiếu (can, must, should...) luôn đi với V-nguyên thể không "to"! 🔮'
+    ];
+
+    // ===== NGÂN HÀNG 90 CÂU HỎI PHỦ ĐỦ 20 BÀI HỌC (30 Dễ + 30 Trung bình + 30 Khó) =====
+    const QUIZ_BANK = [
+        // ---------- LEVEL: DỄ (30 câu) ----------
+        { lesson: 1, level: 'easy', q: 'My sister and I _____ students at a secondary school.', opts: ['am', 'is', 'are', 'be'], ans: 2, explain: 'Chủ ngữ "My sister and I" tương đương "we" (số nhiều) → dùng "are".' },
+        { lesson: 1, level: 'easy', q: 'Tom is my best friend. _____ likes playing badminton.', opts: ['He', 'Him', 'His', 'She'], ans: 0, explain: 'Cần đại từ nhân xưng làm chủ ngữ thay cho "Tom" → dùng "He".' },
+        { lesson: 2, level: 'easy', q: 'She _____ to school by bus every morning.', opts: ['go', 'goes', 'is going', 'went'], ans: 1, explain: '"Every morning" chỉ thói quen ở Hiện tại đơn; chủ ngữ "She" → "goes".' },
+        { lesson: 2, level: 'easy', q: 'Look! The children _____ in the yard right now.', opts: ['play', 'plays', 'are playing', 'played'], ans: 2, explain: '"Look!" và "right now" là dấu hiệu Hiện tại tiếp diễn → "are playing".' },
+        { lesson: 3, level: 'easy', q: 'Yesterday, we _____ a very interesting movie.', opts: ['watch', 'watched', 'watching', 'are watching'], ans: 1, explain: '"Yesterday" là dấu hiệu Quá khứ đơn → dùng động từ V-ed: "watched".' },
+        { lesson: 3, level: 'easy', q: 'At 8 p.m. last night, I _____ my homework.', opts: ['do', 'did', 'was doing', 'am doing'], ans: 2, explain: 'Hành động đang diễn ra tại thời điểm xác định trong quá khứ ("At 8 p.m. last night") → Quá khứ tiếp diễn: "was doing".' },
+        { lesson: 4, level: 'easy', q: 'I _____ this book three times.', opts: ['read', 'have read', 'am reading', 'was reading'], ans: 1, explain: 'Diễn tả trải nghiệm / số lần tính đến hiện tại → Hiện tại hoàn thành: "have read".' },
+        { lesson: 4, level: 'easy', q: 'They have lived in Da Nang _____ 2018.', opts: ['for', 'since', 'in', 'at'], ans: 1, explain: '"2018" là mốc thời gian cụ thể trong Hiện tại hoàn thành → dùng "since".' },
+        { lesson: 5, level: 'easy', q: 'My family _____ to Hanoi last summer.', opts: ['travel', 'traveled', 'has traveled', 'travels'], ans: 1, explain: '"Last summer" là mốc thời gian đã chấm dứt trong quá khứ → Quá khứ đơn: "traveled".' },
+        { lesson: 5, level: 'easy', q: '_____ you ever _____ sushi before?', opts: ['Did / eat', 'Have / eaten', 'Do / eat', 'Are / eating'], ans: 1, explain: '"Ever ... before" hỏi về trải nghiệm → Hiện tại hoàn thành: "Have you ever eaten".' },
+        { lesson: 6, level: 'easy', q: 'I think it _____ rain this afternoon.', opts: ['will', 'is', 'was', 'did'], ans: 0, explain: 'Dự đoán dựa vào suy nghĩ cá nhân ("I think") → dùng "will".' },
+        { lesson: 6, level: 'easy', q: 'Look at those dark clouds! It _____ rain.', opts: ['will', 'is going to', 'rains', 'rained'], ans: 1, explain: 'Dự đoán có bằng chứng rõ ràng trước mắt ("dark clouds") → dùng "is going to".' },
+        { lesson: 7, level: 'easy', q: 'He enjoys _____ English songs in his free time.', opts: ['listen to', 'listening to', 'to listen', 'listened'], ans: 1, explain: 'Cấu trúc "enjoy + V-ing" (thích làm gì) → "listening to".' },
+        { lesson: 7, level: 'easy', q: 'We decided _____ a picnic this Sunday.', opts: ['have', 'having', 'to have', 'had'], ans: 2, explain: 'Động từ "decide" đi với "to V" → "decided to have".' },
+        { lesson: 8, level: 'easy', q: 'She is _____ honest girl.', opts: ['a', 'an', 'the', 'many'], ans: 1, explain: '"Honest" bắt đầu bằng âm /ɒ/ (âm câm chữ h) → dùng mạo từ "an".' },
+        { lesson: 8, level: 'easy', q: 'How _____ sugar do you want in your coffee?', opts: ['many', 'much', 'few', 'a'], ans: 1, explain: '"Sugar" là danh từ không đếm được → dùng "How much".' },
+        { lesson: 9, level: 'easy', q: 'My brother runs very _____.', opts: ['quick', 'quickly', 'quickness', 'quicker'], ans: 1, explain: 'Bổ nghĩa cho động từ thường "runs" → dùng trạng từ "quickly".' },
+        { lesson: 9, level: 'easy', q: 'This flower smells so _____.', opts: ['sweet', 'sweetly', 'sweetness', 'more sweetly'], ans: 0, explain: 'Động từ tri giác "smell" (có mùi) đi với tính từ → "sweet".' },
+        { lesson: 10, level: 'easy', q: 'Everyone in my class _____ friendly.', opts: ['am', 'is', 'are', 'were'], ans: 1, explain: 'Đại từ bất định "Everyone" luôn chia động từ số ít → "is".' },
+        { lesson: 10, level: 'easy', q: 'Mathematics _____ my favorite subject at school.', opts: ['is', 'are', 'were', 'have'], ans: 0, explain: 'Tên môn học kết thúc bằng -s (Mathematics, Physics...) luôn là số ít → "is".' },
+        { lesson: 11, level: 'easy', q: 'My birthday is _____ October 15th.', opts: ['in', 'on', 'at', 'by'], ans: 1, explain: 'Trước ngày cụ thể (có ngày + tháng) → dùng giới từ "on".' },
+        { lesson: 12, level: 'easy', q: 'She stayed at home _____ she had a bad cold.', opts: ['because', 'although', 'but', 'so'], ans: 0, explain: 'Mệnh đề sau nêu lý do → dùng liên từ "because" (bởi vì).' },
+        { lesson: 13, level: 'easy', q: 'This bag is _____ than that one.', opts: ['cheap', 'cheaper', 'cheapest', 'more cheap'], ans: 1, explain: 'So sánh hơn với tính từ ngắn "cheap" → "cheaper".' },
+        { lesson: 14, level: 'easy', q: 'Please _____ the lights before leaving the room.', opts: ['turn off', 'turn on', 'look for', 'give up'], ans: 0, explain: '"Turn off" nghĩa là tắt (đèn, thiết bị) trước khi ra khỏi phòng.' },
+        { lesson: 15, level: 'easy', q: 'Lan said that she _____ happy then.', opts: ['is', 'was', 'will be', 'are'], ans: 1, explain: 'Trong câu tường thuật có động từ "said", lùi thì Hiện tại đơn ("is") thành Quá khứ đơn ("was").' },
+        { lesson: 16, level: 'easy', q: 'The girl _____ is standing near the gate is my cousin.', opts: ['which', 'who', 'whom', 'whose'], ans: 1, explain: 'Thay thế cho danh từ chỉ người ("The girl") làm chủ ngữ → dùng "who".' },
+        { lesson: 17, level: 'easy', q: 'This cake _____ by my mom yesterday.', opts: ['makes', 'made', 'was made', 'is made'], ans: 2, explain: 'Câu bị động ở quá khứ ("yesterday") → "was made".' },
+        { lesson: 18, level: 'easy', q: 'If it is sunny tomorrow, we _____ go camping.', opts: ['will', 'would', 'had', 'were'], ans: 0, explain: 'Câu điều kiện loại 1 (có thể xảy ra ở hiện tại/tương lai) → vế chính dùng "will + V".' },
+        { lesson: 19, level: 'easy', q: 'Chọn câu đồng nghĩa: "He is too young to drive a car."', opts: ['He is old enough to drive a car.', 'He is not old enough to drive a car.', 'He can drive a car easily.', 'He likes driving a car.'], ans: 1, explain: '"Too + adj + to V" (quá ... đến nỗi không thể) = "not + adj (trái nghĩa) + enough + to V".' },
+        { lesson: 20, level: 'easy', q: 'You look tired. You _____ take a short rest.', opts: ['should', 'mustn’t', 'can’t', 'won’t'], ans: 0, explain: 'Đưa ra lời khuyên nhẹ nhàng → dùng modal verb "should" (nên).' },
+
+        // ---------- LEVEL: TRUNG BÌNH (30 câu) ----------
+        { lesson: 1, level: 'medium', q: 'Neither Linh nor her brothers _____ at home now.', opts: ['is', 'are', 'was', 'be'], ans: 1, explain: 'Với "Neither A nor B", động từ chia theo chủ ngữ gần nhất là "her brothers" (số nhiều) → "are".' },
+        { lesson: 2, level: 'medium', q: 'I _____ what you mean, so you don’t need to explain again.', opts: ['am understanding', 'understand', 'understands', 'understood'], ans: 1, explain: '"Understand" là động từ trạng thái (stative verb), không chia tiếp diễn → "understand".' },
+        { lesson: 2, level: 'medium', q: 'Wait! Why _____ you _____ my coffee without asking?', opts: ['do / drink', 'are / drinking', 'did / drink', 'have / drunk'], ans: 1, explain: 'Hành động đang diễn ra ngay lúc nói ("Wait!") → Hiện tại tiếp diễn: "are you drinking".' },
+        { lesson: 3, level: 'medium', q: 'While I _____ dinner, the phone suddenly rang.', opts: ['cooked', 'was cooking', 'cook', 'am cooking'], ans: 1, explain: 'Hành động đang diễn ra ("was cooking") thì hành động khác xen vào ("rang").' },
+        { lesson: 4, level: 'medium', q: 'She is exhausted because she _____ all morning.', opts: ['has been running', 'runs', 'ran', 'was run'], ans: 0, explain: 'Nhấn mạnh tính liên tục và kết quả ở hiện tại ("exhausted") → Hiện tại hoàn thành tiếp diễn.' },
+        { lesson: 4, level: 'medium', q: 'This is the first time I _____ such delicious pho.', opts: ['eat', 'ate', 'have eaten', 'am eating'], ans: 2, explain: 'Cấu trúc "This is the first time + S + have/has + V3/V-ed" → "have eaten".' },
+        { lesson: 5, level: 'medium', q: 'Mr. Nam _____ in London for 5 years before he moved to Vietnam.', opts: ['has lived', 'lived', 'lives', 'is living'], ans: 1, explain: 'Hành động đã kết thúc hoàn toàn trước một mốc quá khứ ("before he moved") → dùng Quá khứ đơn "lived".' },
+        { lesson: 5, level: 'medium', q: 'They haven’t met each other _____ they graduated.', opts: ['for', 'since', 'when', 'until'], ans: 1, explain: 'Sau "since" là một mệnh đề chia Quá khứ đơn ("they graduated") để chỉ mốc thời gian.' },
+        { lesson: 6, level: 'medium', q: 'By this time next year, we _____ our new house.', opts: ['will build', 'will have built', 'are building', 'built'], ans: 1, explain: '"By this time next year" (tính đến thời điểm này năm sau) → Tương lai hoàn thành: "will have built".' },
+        { lesson: 7, level: 'medium', q: 'Don’t forget _____ the door when you leave.', opts: ['lock', 'locking', 'to lock', 'locked'], ans: 2, explain: '"Forget to V" = quên phải làm việc gì (chưa làm); "forget V-ing" = quên việc đã làm.' },
+        { lesson: 7, level: 'medium', q: 'The teacher made the students _____ the exercise again.', opts: ['do', 'to do', 'doing', 'did'], ans: 0, explain: 'Cấu trúc "make + O + V-bare" (bắt ai làm gì) → dùng động từ nguyên thể không to: "do".' },
+        { lesson: 8, level: 'medium', q: '_____ Pacific Ocean is the largest ocean on Earth.', opts: ['A', 'An', 'The', 'No article'], ans: 2, explain: 'Trước tên đại dương, biển, dãy núi → luôn dùng mạo từ "The".' },
+        { lesson: 8, level: 'medium', q: 'There is _____ milk left in the fridge, enough for one cup.', opts: ['a few', 'few', 'a little', 'little'], ans: 2, explain: '"Milk" không đếm được và mang nghĩa tích cực ("enough for one cup") → dùng "a little".' },
+        { lesson: 9, level: 'medium', q: 'Everyone was _____ by the _____ news.', opts: ['surprising / surprised', 'surprised / surprising', 'surprised / surprised', 'surprising / surprising'], ans: 1, explain: 'Cảm xúc của người dùng V-ed ("surprised"); tính chất sự việc dùng V-ing ("surprising").' },
+        { lesson: 10, level: 'medium', q: 'The number of students in this club _____ increasing.', opts: ['is', 'are', 'were', 'have been'], ans: 0, explain: '"The number of + N(nhiều)" đi với động từ số ít ("is"); khác với "A number of" đi với số nhiều.' },
+        { lesson: 11, level: 'medium', q: 'She is very good _____ solving math puzzles.', opts: ['in', 'at', 'on', 'for'], ans: 1, explain: 'Cấu trúc cố định "be good at + V-ing / N" (giỏi về việc gì).' },
+        { lesson: 11, level: 'medium', q: 'We arrived _____ the airport just in time for our flight.', opts: ['in', 'at', 'on', 'to'], ans: 1, explain: 'Dùng "arrive at" cho địa điểm cụ thể (airport, station, school); "arrive in" cho thành phố/quốc gia.' },
+        { lesson: 12, level: 'medium', q: '_____ it rained heavily, they still went to the concert.', opts: ['Because', 'Despite', 'Although', 'In spite of'], ans: 2, explain: 'Theo sau là mệnh đề ("it rained heavily") và mang nghĩa nhượng bộ → dùng "Although".' },
+        { lesson: 13, level: 'medium', q: 'The more you practice speaking, _____ you become.', opts: ['the more confident', 'more confident', 'the most confident', 'confident'], ans: 0, explain: 'Cấu trúc so sánh kép "The + so sánh hơn..., the + so sánh hơn...".' },
+        { lesson: 13, level: 'medium', q: 'Her new laptop is twice _____ her old one.', opts: ['as expensive as', 'more expensive than', 'so expensive than', 'expensive as'], ans: 0, explain: 'So sánh gấp bội lần dùng cấu trúc: "twice / three times + as + adj + as".' },
+        { lesson: 14, level: 'medium', q: 'My alarm didn’t _____ this morning, so I woke up late.', opts: ['go off', 'go on', 'take off', 'put out'], ans: 0, explain: '"Go off" (về đồng hồ báo thức/chuông) nghĩa là reo lên, đổ chuông.' },
+        { lesson: 15, level: 'medium', q: 'He asked me where _____ the previous weekend.', opts: ['did I go', 'I had gone', 'I went', 'had I gone'], ans: 1, explain: 'Câu hỏi tường thuật giữ trật tự S + V (không đảo ngữ) và lùi Quá khứ đơn → Quá khứ hoàn thành: "I had gone".' },
+        { lesson: 15, level: 'medium', q: 'The doctor advised me _____ more vegetables.', opts: ['eat', 'eating', 'to eat', 'ate'], ans: 2, explain: 'Tường thuật lời khuyên: "advise + O + to V" → "to eat".' },
+        { lesson: 16, level: 'medium', q: 'That is the house _____ I grew up.', opts: ['which', 'where', 'who', 'whose'], ans: 1, explain: 'Thay thế cho nơi chốn ("in that house") → dùng trạng từ quan hệ "where".' },
+        { lesson: 17, level: 'medium', q: 'English _____ in many countries around the world.', opts: ['speaks', 'is spoken', 'is speaking', 'spoke'], ans: 1, explain: 'Sự thật hiển nhiên dạng bị động ở Hiện tại đơn → "is spoken".' },
+        { lesson: 17, level: 'medium', q: 'The report must _____ before Friday.', opts: ['finish', 'be finished', 'finished', 'be finishing'], ans: 1, explain: 'Bị động với động từ khuyết thiếu: "modal + be + V3/V-ed" → "must be finished".' },
+        { lesson: 18, level: 'medium', q: 'If I _____ you, I would apologize to her immediately.', opts: ['am', 'was', 'were', 'had been'], ans: 2, explain: 'Câu điều kiện loại 2 giả định trái hiện tại → dùng "were" cho mọi ngôi.' },
+        { lesson: 19, level: 'medium', q: 'Chọn câu đồng nghĩa: "I haven’t seen my uncle for two years."', opts: ['I last saw my uncle two years ago.', 'I saw my uncle for two years.', 'I didn’t see my uncle two years ago.', 'My uncle has visited me for two years.'], ans: 0, explain: '"S + haven’t/hasn’t + V3 + for + time" = "S + last + V2/ed + time + ago".' },
+        { lesson: 20, level: 'medium', q: 'Students _____ use their phones during the exam. It’s strictly forbidden.', opts: ['needn’t', 'mustn’t', 'don’t have to', 'might not'], ans: 1, explain: '"Mustn’t" diễn tả sự cấm đoán (không được phép), khác với "don’t have to" (không cần thiết).' },
+        { lesson: 20, level: 'medium', q: 'The lights are off. Everyone _____ have gone to sleep.', opts: ['must', 'should', 'can’t', 'would'], ans: 0, explain: '"Must have + V3" diễn tả suy đoán logic gần như chắc chắn về việc đã xảy ra.' },
+
+        // ---------- LEVEL: KHÓ (30 câu) ----------
+        { lesson: 1, level: 'hard', q: 'Not only the teacher but also the students _____ excited about the trip.', opts: ['is', 'was', 'are', 'has been'], ans: 2, explain: 'Cấu trúc "Not only A but also B" chia động từ theo chủ ngữ B ("the students" - số nhiều) → "are".' },
+        { lesson: 2, level: 'hard', q: 'Why are you always _____ your keys? It’s so annoying!', opts: ['lose', 'losing', 'lost', 'to lose'], ans: 1, explain: 'Hiện tại tiếp diễn kết hợp với "always" để phàn nàn về một thói quen gây khó chịu → "always losing".' },
+        { lesson: 3, level: 'hard', q: 'Hardly had she arrived home _____ it started to pour.', opts: ['than', 'when', 'while', 'then'], ans: 1, explain: 'Cấu trúc đảo ngữ "Hardly had + S + V3 + when + S + V2" (Vừa mới... thì...).' },
+        { lesson: 4, level: 'hard', q: 'How long _____ here before your promotion?', opts: ['did you work', 'have you worked', 'had you been working', 'are you working'], ans: 2, explain: 'Nhấn mạnh quá trình kéo dài trước một mốc trong quá khứ ("before your promotion") → Quá khứ hoàn thành tiếp diễn.' },
+        { lesson: 5, level: 'hard', q: 'It _____ three years since I last _____ to my hometown.', opts: ['was / go', 'is / went', 'has been / have gone', 'had been / went'], ans: 1, explain: 'Cấu trúc chuẩn: "It is / has been + time + since + S + V2/V-ed" → "It is ... since I last went".' },
+        { lesson: 5, level: 'hard', q: 'Shakespeare _____ over thirty plays in his lifetime.', opts: ['has written', 'wrote', 'had written', 'writes'], ans: 1, explain: 'Tác giả đã qua đời, hành động chấm dứt hẳn trong quá khứ → bắt buộc dùng Quá khứ đơn "wrote".' },
+        { lesson: 6, level: 'hard', q: 'At 10 a.m. tomorrow, the manager _____ an important meeting.', opts: ['will hold', 'will be holding', 'holds', 'has held'], ans: 1, explain: 'Hành động sẽ đang diễn ra tại thời điểm cụ thể trong tương lai ("At 10 a.m. tomorrow") → Tương lai tiếp diễn.' },
+        { lesson: 6, level: 'hard', q: 'Don’t call me until I _____ my presentation.', opts: ['will finish', 'finish', 'am finishing', 'finished'], ans: 1, explain: 'Trong mệnh đề chỉ thời gian (until, when, as soon as...), không dùng "will", chia Hiện tại đơn → "finish".' },
+        { lesson: 7, level: 'hard', q: 'I regret _____ you that your application was not successful.', opts: ['tell', 'telling', 'to tell', 'told'], ans: 2, explain: '"Regret to tell/inform..." dùng khi lấy làm tiếc phải thông báo tin xấu.' },
+        { lesson: 8, level: 'hard', q: '_____ rich should help _____ poor in the community.', opts: ['A / a', 'The / the', 'Some / any', 'No article / no article'], ans: 1, explain: '"The + tính từ" chỉ một nhóm người trong xã hội (the rich = người giàu, the poor = người nghèo).' },
+        { lesson: 9, level: 'hard', q: 'She gave me a _____ handbag on my birthday.', opts: ['leather brown small', 'small brown leather', 'brown small leather', 'small leather brown'], ans: 1, explain: 'Trật tự tính từ OSASCOMP: Size (small) → Color (brown) → Material (leather).' },
+        { lesson: 10, level: 'hard', q: 'Two-thirds of the forest _____ destroyed by the wildfire last month.', opts: ['were', 'was', 'are', 'have been'], ans: 1, explain: 'Phân số + of + N(không đếm được/số ít "the forest") → chia động từ số ít, bối cảnh "last month" → "was".' },
+        { lesson: 10, level: 'hard', q: 'Ten kilometers _____ too far to walk in this heat.', opts: ['are', 'were', 'is', 'have been'], ans: 2, explain: 'Khoảng cách, tiền bạc, thời gian khi xem như một tổng thể luôn chia động từ số ít → "is".' },
+        { lesson: 11, level: 'hard', q: 'She succeeded _____ convincing her parents to let her study abroad.', opts: ['on', 'at', 'in', 'with'], ans: 2, explain: 'Cấu trúc "succeed in + V-ing" (thành công trong việc gì).' },
+        { lesson: 12, level: 'hard', q: '_____ his serious injury, he managed to finish the marathon.', opts: ['Although', 'Despite', 'Because of', 'Even though'], ans: 1, explain: '"His serious injury" là cụm danh từ và mang nghĩa đối lập → dùng "Despite" (hoặc "In spite of").' },
+        { lesson: 12, level: 'hard', q: 'She took an umbrella _____ it rained.', opts: ['in case', 'unless', 'so that', 'because of'], ans: 0, explain: '"In case + mệnh đề" nghĩa là "phòng khi" trời mưa.' },
+        { lesson: 13, level: 'hard', q: 'No other student in the class is _____ Minh.', opts: ['as intelligent than', 'so intelligent as', 'more intelligent as', 'most intelligent than'], ans: 1, explain: 'So sánh không bằng dùng "not as/so + adj + as" → "so intelligent as".' },
+        { lesson: 13, level: 'hard', q: 'Of the two sisters, Mai is _____.', opts: ['the taller', 'the tallest', 'taller', 'more tall'], ans: 0, explain: 'So sánh giữa ĐÚNG 2 đối tượng ("Of the two...") → dùng "the + so sánh hơn" ("the taller").' },
+        { lesson: 14, level: 'hard', q: 'We need to _____ a brilliant idea for the charity event.', opts: ['come up with', 'put up with', 'get on with', 'look down on'], ans: 0, explain: '"Come up with" = nảy ra, nghĩ ra (ý tưởng/giải pháp).' },
+        { lesson: 14, level: 'hard', q: 'They had to _____ the outdoor wedding due to the storm.', opts: ['call off', 'carry on', 'turn down', 'look after'], ans: 0, explain: '"Call off" = hủy bỏ (= cancel).' },
+        { lesson: 15, level: 'hard', q: 'Tom _____ breaking the classroom window.', opts: ['denied', 'refused', 'suggested', 'promised'], ans: 0, explain: '"Deny + V-ing" = phủ nhận đã làm gì; refuse/promise đi với "to V".' },
+        { lesson: 16, level: 'hard', q: 'Mr. Phong, _____ daughter won the scholarship, is our neighbor.', opts: ['who', 'whom', 'whose', 'which'], ans: 2, explain: 'Chỉ sở hữu ("con gái của ông Phong") → dùng đại từ quan hệ "whose".' },
+        { lesson: 16, level: 'hard', q: 'She failed the driving test, _____ surprised everyone.', opts: ['that', 'what', 'which', 'whom'], ans: 2, explain: 'Sau dấu phẩy để thay cho cả mệnh đề phía trước → bắt buộc dùng "which" (không dùng "that").' },
+        { lesson: 17, level: 'hard', q: 'It is believed that the ancient temple _____ over 500 years ago.', opts: ['built', 'was built', 'is built', 'has built'], ans: 1, explain: 'Đền cổ được xây dựng cách đây hơn 500 năm → bị động Quá khứ đơn: "was built".' },
+        { lesson: 17, level: 'hard', q: 'I’m going to have my bike _____ tomorrow.', opts: ['repair', 'repairing', 'repaired', 'to repair'], ans: 2, explain: 'Thể sai khiến bị động: "have + something + V3/V-ed" (nhờ ai sửa xe) → "repaired".' },
+        { lesson: 18, level: 'hard', q: 'If she _____ earlier, she wouldn’t have missed the train.', opts: ['left', 'had left', 'leaves', 'would leave'], ans: 1, explain: 'Điều kiện loại 3 giả định trái quá khứ ("wouldn’t have missed") → vế If dùng Quá khứ hoàn thành "had left".' },
+        { lesson: 18, level: 'hard', q: 'I wish I _____ play the piano as well as you do.', opts: ['can', 'could', 'will', 'have'], ans: 1, explain: 'Câu ước ở hiện tại ("Wish + S + V2/ed / could + V") → dùng "could".' },
+        { lesson: 19, level: 'hard', q: 'Chọn câu đồng nghĩa: "People say that he works 12 hours a day."', opts: ['He is said to work 12 hours a day.', 'He is said that he works 12 hours a day.', 'He was said working 12 hours a day.', 'It is said him to work 12 hours a day.'], ans: 0, explain: 'Bị động kép cùng thì hiện tại: "S + is/are said + to V" → "He is said to work...".' },
+        { lesson: 19, level: 'hard', q: 'Chọn câu đồng nghĩa: "No sooner had we sat down than the waiter arrived."', opts: ['We sat down long after the waiter arrived.', 'Just as we sat down, the waiter arrived.', 'Before we sat down, the waiter had arrived.', 'We waited a long time for the waiter to arrive.'], ans: 1, explain: '"No sooner ... than ..." nghĩa là vừa mới ngồi xuống thì người phục vụ tới ngay.' },
+        { lesson: 20, level: 'hard', q: 'You _____ have carried that heavy box alone; I would have helped you!', opts: ['needn’t', 'mustn’t', 'couldn’t', 'can’t'], ans: 0, explain: '"Needn’t have + V3" diễn tả việc đã làm nhưng thực ra không cần thiết phải làm.' }
+    ];
+
+    // ===== STATE & STORAGE (Nhẹ nhàng: lưu theme, bài yêu thích, bài vừa xem) =====
+    const STORAGE_KEY = 'ms_nhi_grammar_prefs_v2';
+    function createDefaultState() {
+        return { favs: {}, lastLesson: null, theme: 'light' };
+    }
+
+    let state = loadState();
+    let currentFilter = 'all';
+    let currentKeyword = '';
+    let tipIndex = Math.floor(Math.random() * GRAMMAR_TIPS.length);
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return createDefaultState();
+            return { ...createDefaultState(), ...JSON.parse(raw) };
+        } catch {
+            return createDefaultState();
+        }
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch { /* ignore storage errors */ }
+    }
+
+    function normalizeText(str) {
+        return (str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd')
+            .trim();
+    }
+
+    // ===== RENDER LESSONS =====
+    const gridEl = document.getElementById('lessonGrid');
+    const noResultEl = document.getElementById('noResult');
+    const resultCountEl = document.getElementById('resultCount');
+
+    function renderLessons() {
+        const query = normalizeText(currentKeyword);
+        const filtered = LESSONS.filter(item => {
+            const haystack = normalizeText(`${item.title} ${item.enTitle} ${item.desc} ${item.keywords}`);
+            const matchText = !query || haystack.includes(query);
+
+            let matchFilter = true;
+            if (currentFilter === 'tenses' || currentFilter === 'words' || currentFilter === 'advanced') {
+                matchFilter = item.category === currentFilter;
+            } else if (currentFilter === 'fav') {
+                matchFilter = Boolean(state.favs[item.num]);
+            }
+            return matchText && matchFilter;
+        });
+
+        gridEl.innerHTML = filtered.map(item => {
+            const isFav = Boolean(state.favs[item.num]);
+            return `
+            <article class="card" id="${item.id}">
+                <div class="card-header ${item.theme}">
+                    <div class="card-header-top">
+                        <span class="lesson-num">${item.icon} BÀI ${String(item.num).padStart(2, '0')}</span>
+                        <button class="fav-btn ${isFav ? 'active' : ''}" data-action="fav" data-num="${item.num}" type="button" title="Đánh dấu yêu thích / cần ôn">
+                            ${isFav ? '⭐' : '☆'}
+                        </button>
+                    </div>
+                    <h2>${item.title.replace(/^Bài \d+:\s*/, '')}</h2>
+                    <p>${item.enTitle}</p>
+                    <div class="badge">${item.badge}</div>
+                </div>
+                <div class="card-body">
+                    <p class="card-desc">${item.desc}</p>
+                    <div class="btn-group">
+                        <a href="${item.theoryHref}" class="btn btn-theory" data-visit="${item.num}">📖 Lý thuyết</a>
+                        <a href="${item.practiceHref}" class="btn btn-exercise" data-visit="${item.num}">✍️ Bài tập</a>
+                    </div>
+                </div>
+            </article>`;
+        }).join('');
+
+        resultCountEl.textContent = `Hiển thị ${filtered.length} / ${LESSONS.length} bài`;
+        noResultEl.style.display = filtered.length === 0 ? 'block' : 'none';
+        updateLastVisitedUI();
+    }
+
+    function updateLastVisitedUI() {
+        const lastLesson = LESSONS.find(l => l.num === state.lastLesson);
+        const lastTextEl = document.getElementById('lastVisitedText');
+        const lastBtnEl = document.getElementById('lastVisitedBtn');
+
+        if (lastLesson) {
+            lastTextEl.textContent = `${lastLesson.icon} ${lastLesson.title}`;
+            lastBtnEl.href = `#${lastLesson.id}`;
+        } else {
+            lastTextEl.textContent = 'Bạn chưa mở bài nào gần đây. Bắt đầu từ Bài 1 nhé!';
+            lastBtnEl.href = '#lesson-1';
+        }
+    }
+
+    // ===== INTERACTIONS =====
+    gridEl.addEventListener('click', (e) => {
+        const favBtn = e.target.closest('[data-action="fav"]');
+        if (favBtn) {
+            const num = Number(favBtn.dataset.num);
+            state.favs[num] = !state.favs[num];
+            saveState();
+            renderLessons();
+            return;
+        }
+
+        const visitLink = e.target.closest('[data-visit]');
+        if (visitLink) {
+            state.lastLesson = Number(visitLink.dataset.visit);
+            saveState();
         }
     });
 
-    // ===== TÌM KIẾM =====
+    // Search
     const searchInput = document.getElementById('searchInput');
     const clearBtn = document.getElementById('clearBtn');
-    const noResult = document.getElementById('noResult');
-    const cards = document.querySelectorAll('.card');
 
-    function filterLessons(keyword) {
-        const value = keyword.toLowerCase().trim();
-        let found = false;
+    searchInput.addEventListener('input', (e) => {
+        currentKeyword = e.target.value;
+        clearBtn.classList.toggle('visible', currentKeyword.length > 0);
+        renderLessons();
+    });
 
-        if (value.length > 0) {
-            clearBtn.classList.add('visible');
-        } else {
-            clearBtn.classList.remove('visible');
-        }
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        currentKeyword = '';
+        clearBtn.classList.remove('visible');
+        renderLessons();
+        searchInput.focus();
+    });
 
-        cards.forEach(card => {
-            const title = card.getAttribute('data-title') || '';
-            const match = title.includes(value);
-            if (value === '') {
-                card.classList.remove('hidden');
-                found = true;
-            } else if (match) {
-                card.classList.remove('hidden');
-                found = true;
-            } else {
-                card.classList.add('hidden');
+    document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput && !quizModal.classList.contains('open')) {
+            e.preventDefault();
+            searchInput.focus();
+        } else if (e.key === 'Escape') {
+            if (quizModal.classList.contains('open')) {
+                quizModal.classList.remove('open');
+            } else if (document.activeElement === searchInput && searchInput.value) {
+                clearBtn.click();
             }
+        }
+    });
+
+    // Filter chips
+    document.getElementById('filterChips').addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.dataset.filter;
+        renderLessons();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        currentKeyword = '';
+        clearBtn.classList.remove('visible');
+        currentFilter = 'all';
+        document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+        renderLessons();
+    });
+
+    // Highlight & jump helpers
+    function highlightLesson(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.remove('highlight');
+        void target.offsetWidth;
+        target.classList.add('highlight');
+        setTimeout(() => target.classList.remove('highlight'), 2800);
+    }
+
+    function jumpToLesson(id) {
+        if (!document.getElementById(id)) {
+            document.getElementById('resetFilterBtn').click();
+        }
+        setTimeout(() => highlightLesson(id), 40);
+    }
+
+    document.getElementById('lastVisitedBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        jumpToLesson(e.currentTarget.getAttribute('href').slice(1));
+    });
+
+    document.getElementById('heroStartBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        jumpToLesson(e.currentTarget.getAttribute('href').slice(1));
+    });
+
+    document.getElementById('randomBtn').addEventListener('click', () => {
+        document.getElementById('resetFilterBtn').click();
+        const pick = LESSONS[Math.floor(Math.random() * LESSONS.length)];
+        setTimeout(() => highlightLesson(pick.id), 60);
+    });
+
+    // Grammar tip rotator
+    function showTip() {
+        document.getElementById('tipText').textContent = GRAMMAR_TIPS[tipIndex];
+    }
+    document.getElementById('nextTipBtn').addEventListener('click', () => {
+        tipIndex = (tipIndex + 1) % GRAMMAR_TIPS.length;
+        showTip();
+    });
+
+    // Dark / Cozy Night Mode
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.body.classList.toggle('dark', isDark);
+        themeBtn.textContent = isDark ? '☀️ Chế độ sáng' : '🌙 Chế độ tối';
+    }
+    themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+    });
+
+    // Back to top
+    const backTopBtn = document.getElementById('backTopBtn');
+    window.addEventListener('scroll', () => {
+        backTopBtn.classList.toggle('visible', window.scrollY > 360);
+    });
+    backTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ===== QUIZ 30 CÂU (Dễ / Trung bình / Khó / Ngẫu nhiên) =====
+    const quizModal = document.getElementById('quizModal');
+    const quizBody = document.getElementById('quizBody');
+    const QUIZ_LENGTH = 30;
+    const LEVEL_META = {
+        easy:   { label: '🌱 Dễ', desc: '30 câu nền tảng cơ bản phủ đủ 20 bài học' },
+        medium: { label: '🌸 Trung bình', desc: '30 câu vận dụng & phân biệt cấu trúc' },
+        hard:   { label: '🔥 Khó', desc: '30 câu nâng cao, đảo ngữ & bẫy thường gặp' },
+        random: { label: '🎲 Ngẫu nhiên', desc: 'Trộn ngẫu nhiên 30 câu từ cả 3 cấp độ' }
+    };
+
+    let selectedLevel = 'random';
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let wrongLessons = new Set();
+
+    function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function openQuizSetup() {
+        renderQuizSetup();
+        quizModal.classList.add('open');
+    }
+
+    function renderQuizSetup() {
+        quizBody.innerHTML = `
+            <p class="level-intro">Chọn cấp độ cho bài <strong>Quiz 30 câu</strong> tổng hợp kiến thức từ <strong>20 bài học</strong> nhé:</p>
+            <div class="level-grid" id="levelGrid">
+                ${Object.entries(LEVEL_META).map(([key, info]) => `
+                    <button class="level-card ${selectedLevel === key ? 'selected' : ''}" data-level="${key}" type="button">
+                        <div class="lvl-title">${info.label}</div>
+                        <div class="lvl-desc">${info.desc}</div>
+                    </button>
+                `).join('')}
+            </div>
+            <button class="cute-btn cute-btn-primary" id="startQuizBtn" type="button" style="width:100%; justify-content:center; padding: 13px;">
+                🚀 Bắt đầu làm Quiz 30 câu
+            </button>
+        `;
+
+        quizBody.querySelectorAll('.level-card').forEach(card => {
+            card.addEventListener('click', () => {
+                selectedLevel = card.dataset.level;
+                quizBody.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            });
         });
 
-        if (found || value === '') {
-            noResult.style.display = 'none';
-        } else {
-            noResult.style.display = 'block';
+        document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+    }
+
+    function startQuiz() {
+        const pool = selectedLevel === 'random'
+            ? QUIZ_BANK
+            : QUIZ_BANK.filter(item => item.level === selectedLevel);
+        quizQuestions = shuffle(pool).slice(0, QUIZ_LENGTH);
+        quizIdx = 0;
+        quizScore = 0;
+        wrongLessons = new Set();
+        renderQuizStep();
+    }
+
+    function renderQuizStep() {
+        if (quizIdx >= quizQuestions.length) {
+            renderQuizResult();
+            return;
         }
+
+        const item = quizQuestions[quizIdx];
+        const pct = Math.round(((quizIdx) / quizQuestions.length) * 100);
+        const lvlLabel = LEVEL_META[item.level].label;
+
+        quizBody.innerHTML = `
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="quiz-meta">
+                <span>Câu ${quizIdx + 1} / ${quizQuestions.length}</span>
+                <span class="quiz-tag">📘 Bài ${item.lesson} • ${lvlLabel}</span>
+                <span>Điểm: ${quizScore} ⭐</span>
+            </div>
+            <div class="quiz-question">${item.q}</div>
+            <div class="quiz-options">
+                ${item.opts.map((opt, idx) => `<button class="quiz-opt" data-opt="${idx}" type="button">${String.fromCharCode(65 + idx)}. ${opt}</button>`).join('')}
+            </div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <div class="quiz-footer-actions">
+                <button class="cute-btn cute-btn-soft" id="changeLevelBtn" type="button">⬅️ Đổi cấp độ</button>
+                <button class="cute-btn cute-btn-primary" id="nextQuizBtn" type="button" style="display:none;">
+                    ${quizIdx === quizQuestions.length - 1 ? '🏁 Xem kết quả' : 'Câu tiếp theo ➜'}
+                </button>
+            </div>
+        `;
+
+        const optBtns = quizBody.querySelectorAll('.quiz-opt');
+        const feedbackEl = document.getElementById('quizFeedback');
+        const nextBtn = document.getElementById('nextQuizBtn');
+
+        optBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosen = Number(btn.dataset.opt);
+                optBtns.forEach(b => b.disabled = true);
+                if (chosen === item.ans) {
+                    btn.classList.add('correct');
+                    quizScore++;
+                    feedbackEl.textContent = `✅ Chính xác! ${item.explain}`;
+                } else {
+                    btn.classList.add('wrong');
+                    optBtns[item.ans].classList.add('correct');
+                    wrongLessons.add(item.lesson);
+                    feedbackEl.textContent = `💡 Chưa đúng rồi: ${item.explain}`;
+                }
+                feedbackEl.classList.add('show');
+                nextBtn.style.display = 'inline-flex';
+            });
+        });
+
+        document.getElementById('changeLevelBtn').addEventListener('click', renderQuizSetup);
+        nextBtn.addEventListener('click', () => {
+            quizIdx++;
+            renderQuizStep();
+        });
     }
 
-    function clearSearch() {
-        searchInput.value = '';
-        filterLessons('');
-        searchInput.focus();
+    function renderQuizResult() {
+        const total = quizQuestions.length;
+        const pct = Math.round((quizScore / total) * 100);
+        const msg = pct >= 85
+            ? 'Xuất sắc quá đi! Bạn nắm vững 20 chuyên đề ngữ pháp cực đỉnh! 🏆🌸'
+            : pct >= 60
+                ? 'Rất tốt luôn! Ôn lại vài bài còn vướng bên dưới là đạt điểm tuyệt đối nhé! 💪✨'
+                : 'Cố lên nhé! Xem lại các bài gợi ý bên dưới rồi làm thử lại một lượt nha! 🌷';
+
+        const sortedWrong = [...wrongLessons].sort((a, b) => a - b);
+        const reviewHtml = sortedWrong.length > 0
+            ? `<div class="review-lessons">
+                    <h5>📌 Các bài bạn nên xem lại (${sortedWrong.length} bài):</h5>
+                    <div class="review-chips">
+                        ${sortedWrong.map(num => {
+                            const l = LESSONS.find(x => x.num === num);
+                            return `<a class="review-link" href="${l.theoryHref}">${l.icon} Bài ${num} (Lý thuyết)</a>`;
+                        }).join('')}
+                    </div>
+               </div>`
+            : `<div class="review-lessons"><h5>🎉 Tuyệt vời! Bạn không làm sai bài nào cả!</h5></div>`;
+
+        quizBody.innerHTML = `
+            <div style="text-align:center; padding: 6px 0;">
+                <div style="font-size:2.8rem; margin-bottom:6px;">${pct >= 80 ? '🎉' : '🌟'}</div>
+                <h4 style="font-size:1.35rem; font-weight:900; margin-bottom:6px;">Kết quả: ${quizScore} / ${total} câu (${pct}%)</h4>
+                <p style="font-size:0.85rem; font-weight:800; color:var(--accent-purple); margin-bottom:8px;">Cấp độ: ${LEVEL_META[selectedLevel].label}</p>
+                <p style="color:var(--text-muted); font-weight:700; line-height:1.45;">${msg}</p>
+                ${reviewHtml}
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <button class="cute-btn cute-btn-soft" id="pickAnotherLevelBtn" type="button">🎯 Chọn cấp độ khác</button>
+                    <button class="cute-btn cute-btn-primary" id="retryQuizBtn" type="button">🔄 Làm lại 30 câu</button>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('pickAnotherLevelBtn').addEventListener('click', renderQuizSetup);
+        document.getElementById('retryQuizBtn').addEventListener('click', startQuiz);
     }
 
-    searchInput.addEventListener('keyup', function(e) {
-        if (e.key === 'Enter') {
-            filterLessons(this.value);
+    document.getElementById('openQuizBtn').addEventListener('click', openQuizSetup);
+    document.getElementById('heroQuizBtn').addEventListener('click', openQuizSetup);
+    document.getElementById('closeQuizBtn').addEventListener('click', () => quizModal.classList.remove('open'));
+    quizModal.addEventListener('click', (e) => {
+        if (e.target === quizModal) quizModal.classList.remove('open');
+    });
+
+    // ===== INIT & HASH SCROLL =====
+    window.addEventListener('DOMContentLoaded', () => {
+        applyTheme();
+        showTip();
+        renderLessons();
+
+        const hash = window.location.hash;
+        if (hash) {
+            setTimeout(() => highlightLesson(hash.replace('#', '')), 250);
         }
     });
 </script>
