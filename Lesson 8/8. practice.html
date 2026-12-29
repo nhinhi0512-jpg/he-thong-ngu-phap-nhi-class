@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-    <title>Bài tập Articles & Quantifiers | Anh Ngữ Toàn Diện</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Bài tập Articles &amp; Quantifiers | Lớp Tiếng Anh Cô Quỳnh Nhi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* ----- Reset & biến màu xanh lá chủ đạo ----- */
         * {
             margin: 0;
             padding: 0;
@@ -25,280 +26,533 @@
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
             min-height: 100vh;
-            margin: 0;
-            padding: 0;
+            padding: 0 0 40px;
+            color: var(--primary);
         }
 
-        /* ----- HEADER giống bài lý thuyết ----- */
+        /* ===== HEADER ===== */
         .master-header {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-home, .nav-theory {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: all 0.25s ease;
+            color: #ffffff;
         }
 
         .nav-home {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 8px 20px;
-            border-radius: 60px;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            color: white;
-            font-weight: 600;
-            backdrop-filter: blur(4px);
-        }
-        .nav-home:hover {
-            background: white;
-            color: var(--gradient-start);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
-        }
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: white;
-            transition: fill 0.2s;
-        }
-        .nav-home:hover svg {
-            fill: var(--gradient-start);
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.32);
         }
 
-        .title-section {
-            text-align: center;
-            padding: 0;
-        }
-        .title-section h1 {
-            font-size: 1.4rem;
-            color: white;
-            margin: 0;
-            letter-spacing: -0.2px;
+        .nav-home:hover {
+            background: #ffffff;
+            color: var(--gradient-start);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
         }
 
         .nav-theory {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             background: linear-gradient(135deg, #2d6a4f, #1b4d3a);
-            padding: 8px 24px;
-            border-radius: 60px;
-            text-decoration: none;
-            color: white;
             font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.2s;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-        }
-        .nav-theory:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #1b7a4a, #0f4c2d);
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
         }
 
+        .nav-theory:hover {
+            background: linear-gradient(135deg, #409f7a, #2d6a4f);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .header-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 1.38rem;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== CONTAINER ===== */
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1120px;
+            margin: 1.8rem auto 0;
             padding: 0 1.2rem;
         }
 
-        /* ----- TABS giống bài lý thuyết ----- */
+        /* ===== TABS ===== */
         .tabs {
             display: flex;
-            justify-content: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(8px);
-            border-radius: 60px;
-            padding: 8px 12px;
-            margin-bottom: 2rem;
             flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            padding: 10px 14px;
+            border-radius: 36px;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
+
         .tab-btn {
-            padding: 12px 24px;
+            flex: 1 1 auto;
+            min-width: 165px;
+            padding: 11px 16px;
             border: none;
-            background: rgba(255, 255, 255, 0.2);
-            font-weight: bold;
-            font-size: 0.95rem;
-            color: white;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.87rem;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
             cursor: pointer;
-            border-radius: 40px;
-            transition: all 0.2s;
-            backdrop-filter: blur(2px);
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
         }
-        .tab-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
-            transform: translateY(-2px);
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
         }
+
         .tab-btn.active {
-            background: white;
+            background: #ffffff;
             color: var(--secondary);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
         }
 
         .tab-content {
             display: none;
-            animation: fadeSlide 0.4s ease;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        @keyframes fadeSlide {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            animation: fadeSlide 0.28s ease;
         }
 
-        /* ----- Quiz container ----- */
-        .quiz-container {
-            background: white;
+        .tab-content.active-tab {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== EXERCISE CARD ===== */
+        .exercise-card {
+            background: #ffffff;
             border-radius: 32px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.28);
         }
 
-        h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 1rem;
-        }
-
-        .question {
-            background: #f6fcf9;
-            border-radius: 24px;
-            padding: 1.2rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid #d4e8dd;
-            transition: all 0.2s;
-        }
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: #1a2e24;
-        }
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-        }
-        .option-label {
+        .ex-header {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
             gap: 12px;
-            background: #f1f8f4;
-            padding: 10px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
-        }
-        .option-label:hover {
-            background: #dcefe4;
-            transform: scale(0.98);
-        }
-        .option-label input {
-            margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
-        }
-        .correct {
-            background: #c8f0d9 !important;
-            border-color: var(--success) !important;
-            color: #155724;
-        }
-        .incorrect {
-            background: #f8d7da !important;
-            border-color: var(--danger) !important;
-            color: #721c24;
-        }
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #e9f5ef;
-            border-left: 4px solid var(--warning);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed #d0e2d6;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
-        }
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #1b7a4a, #0a3d24);
+        .ex-title {
+            color: var(--primary);
+            border-left: 6px solid var(--secondary);
+            padding-left: 14px;
+            font-size: 1.32rem;
+            font-weight: 700;
         }
 
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #e9f5ef;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
-        }
-
-        .progress-info {
-            text-align: right;
-            font-size: 0.9rem;
+        .ex-count {
+            background: var(--light-bg);
             color: var(--secondary);
-            margin-bottom: 1rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid #b7e4c7;
+        }
+
+        .ex-desc {
+            background: #eafaf1;
+            border-left: 5px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.92rem;
+            color: #1e3a2f;
+            margin-bottom: 20px;
+            line-height: 1.58;
+        }
+
+        /* ===== QUESTIONS ===== */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-item {
+            background: #f6fcf9;
+            border: 1.5px solid #d4e8dd;
+            border-radius: 24px;
+            padding: 15px 18px;
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: #ecfdf5;
+            border-color: var(--success);
+        }
+
+        .question-item.is-wrong {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-label {
+            flex: 1 1 340px;
+            font-size: 0.97rem;
+            color: #1a2e24;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.75rem;
             font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #d8f3dc;
+            color: #1b4332;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.85rem;
+            color: #40916c;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .error-word {
+            color: #c0392b;
+            font-weight: 700;
+            background: #fde8e8;
+            padding: 1px 6px;
+            border-radius: 6px;
+            text-decoration: underline wavy var(--danger);
+            text-underline-offset: 3px;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 10px 14px;
+            border: 1.5px solid #a3c9b5;
+            border-radius: 14px;
+            background-color: #ffffff;
+            color: #1a2e24;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            min-width: 190px;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(64, 159, 122, 0.2);
+        }
+
+        .question-item.is-correct .answer-input {
+            border: 2px solid var(--success);
+            background: #ffffff;
+        }
+
+        .question-item.is-wrong .answer-input {
+            border: 2px solid var(--danger);
+            background: #ffffff;
+        }
+
+        /* Word chips for Tab 3 */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .word-chip {
+            background: #d8f3dc;
+            color: #1b4332;
+            border: 1px solid #95d5b2;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 0.87rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+            font-family: inherit;
+        }
+
+        .word-chip:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        .word-chip:active {
+            transform: scale(0.95);
+        }
+
+        .chip-helper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: #52796f;
+        }
+
+        .chip-clear-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        /* Explanation box */
+        .q-feedback {
+            display: none;
+            margin-top: 11px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.show {
+            display: block;
+        }
+
+        .q-feedback.correct {
+            background: #c8f0d9;
+            color: #155724;
+            border-left: 4px solid var(--success);
+        }
+
+        .q-feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid var(--danger);
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .tab-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #d0e2d6;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #2ecc71, #1b7a4a);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(27, 122, 74, 0.3);
+        }
+
+        .btn-reset {
+            background: #edf6f0;
+            color: var(--primary);
+            border: 1px solid #b7e4c7;
+        }
+
+        .btn-reset:hover {
+            background: #d8f3dc;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #409f7a, #2d6a4f);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(45, 106, 79, 0.3);
+        }
+
+        .score-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-banner.perfect {
+            background: #c8f0d9;
+            color: #155724;
+            border: 1px solid #80e0a7;
+        }
+
+        .score-banner.good {
+            background: #eafaf1;
+            color: #1b4332;
+            border: 1px solid #95d5b2;
+        }
+
+        .score-banner.try-again {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f1aeb5;
+        }
+
+        .note-tip {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.5;
         }
 
         footer {
             text-align: center;
-            color: rgba(255, 255, 255, 0.8);
-            padding: 1.5rem;
-            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.92);
+            padding: 1.8rem 1rem 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
-        @media (max-width: 700px) {
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 720px) {
             .master-header {
-                padding: 1rem;
+                padding: 0.9rem 1rem;
+                justify-content: center;
+            }
+            .header-title {
+                width: 100%;
+                order: -1;
+                font-size: 1.15rem;
+            }
+            .nav-home, .nav-theory {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.86rem;
+            }
+            .tabs {
+                border-radius: 24px;
+                padding: 8px;
             }
             .tab-btn {
-                padding: 8px 16px;
-                font-size: 0.8rem;
+                min-width: calc(50% - 6px);
+                font-size: 0.81rem;
+                padding: 9px 10px;
             }
-            .quiz-container {
-                padding: 1.2rem;
+            .exercise-card {
+                padding: 1.25rem 1rem;
+                border-radius: 24px;
             }
-            .options-route {
-                grid-template-columns: 1fr;
+            .ex-title {
+                font-size: 1.12rem;
+            }
+            .answer-input {
+                max-width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
@@ -307,68 +561,35 @@
 
     <!-- ===== HEADER ===== -->
     <div class="master-header">
-        <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z" />
-            </svg>
-            <span>🏠 Về trang chủ</span>
+        <a href="../index.html" class="nav-home">
+            <i class="fas fa-home"></i> Về trang chủ
         </a>
-        <div class="title-section">
-            <h1>✍️ Bài tập Articles &amp; Quantifiers</h1>
-        </div>
+        <div class="header-title">✍️ Bài tập Articles &amp; Quantifiers</div>
         <a href="./8. articles and quantifiers.html" class="nav-theory">
-            📖 Xem lý thuyết
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
+            <i class="fas fa-book-open"></i> Xem lý thuyết →
         </a>
     </div>
 
+    <!-- ===== MAIN CONTENT ===== -->
     <div class="container">
-        <!-- ===== TABS ===== -->
-        <div class="tabs">
-            <button class="tab-btn active" onclick="openTab('articles')">🔤 1. Mạo từ (30 câu)</button>
-            <button class="tab-btn" onclick="openTab('quantifiers')">🔢 2. Lượng từ (30 câu)</button>
-            <button class="tab-btn" onclick="openTab('mixed')">🔀 3. Trộn lẫn (30 câu)</button>
+        <!-- 5 TABS -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab1">🔤 1. Điền mạo từ (a/an/the/Ø)</button>
+            <button class="tab-btn" data-tab="tab2">🔢 2. Điền lượng từ phù hợp</button>
+            <button class="tab-btn" data-tab="tab3">🧩 3. Sắp xếp từ thành câu</button>
+            <button class="tab-btn" data-tab="tab4">🔍 4. Tìm &amp; sửa lỗi sai</button>
+            <button class="tab-btn" data-tab="tab5">✍️ 5. Viết lại câu &amp; Tổng hợp</button>
         </div>
 
-        <!-- ===== TAB 1: ARTICLES ===== -->
-        <div id="articles" class="tab-content active">
-            <div class="quiz-container">
-                <h2>🔤 Luyện tập Mạo từ (Articles)</h2>
-                <div class="progress-info">📌 30 câu trắc nghiệm</div>
-                <form id="articlesForm">
-                    <!-- 30 câu sẽ được generate bằng JS -->
-                </form>
-                <button type="button" class="submit-btn" onclick="checkQuiz('articles')">🎯 Nộp bài &amp; xem kết quả</button>
-                <div id="articlesResult" class="result-score"></div>
-            </div>
-        </div>
+        <!-- TAB PANELS -->
+        <div id="tab1" class="tab-content active-tab"></div>
+        <div id="tab2" class="tab-content"></div>
+        <div id="tab3" class="tab-content"></div>
+        <div id="tab4" class="tab-content"></div>
+        <div id="tab5" class="tab-content"></div>
 
-        <!-- ===== TAB 2: QUANTIFIERS ===== -->
-        <div id="quantifiers" class="tab-content">
-            <div class="quiz-container">
-                <h2>🔢 Luyện tập Lượng từ (Quantifiers)</h2>
-                <div class="progress-info">📌 30 câu trắc nghiệm</div>
-                <form id="quantifiersForm">
-                    <!-- 30 câu sẽ được generate bằng JS -->
-                </form>
-                <button type="button" class="submit-btn" onclick="checkQuiz('quantifiers')">🎯 Nộp bài &amp; xem kết quả</button>
-                <div id="quantifiersResult" class="result-score"></div>
-            </div>
-        </div>
-
-        <!-- ===== TAB 3: MIXED ===== -->
-        <div id="mixed" class="tab-content">
-            <div class="quiz-container">
-                <h2>🔀 Bài kiểm tra tổng hợp (Articles &amp; Quantifiers)</h2>
-                <div class="progress-info">📌 30 câu trộn lẫn</div>
-                <form id="mixedForm">
-                    <!-- 30 câu sẽ được generate bằng JS -->
-                </form>
-                <button type="button" class="submit-btn" onclick="checkQuiz('mixed')">🎯 Nộp bài &amp; xem kết quả</button>
-                <div id="mixedResult" class="result-score"></div>
-            </div>
+        <div class="note-tip">
+            💡 Hệ thống tự động bỏ qua chữ hoa/thường, khoảng trắng thừa, dấu câu cuối (<code>.</code> <code>!</code> <code>?</code>) và chấp nhận nhiều đáp án tương đương (ví dụ: <strong>x / - / 0 / Ø / no article</strong> cho không mạo từ; <strong>don't / do not</strong>; <strong>hasn't / has not</strong>).
         </div>
     </div>
 
@@ -376,208 +597,798 @@
         🌿 Bài tập Articles &amp; Quantifiers | Luyện tập chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
     </footer>
 
-    <script>
-        // ===== Dữ liệu câu hỏi =====
-        // 30 câu về Mạo từ
-        const articleQuestions = [
-            { q: "She is ______ honest person.", opts: ["an", "a", "the", "(no article)"], ans: 0, exp: '"honest" bắt đầu nguyên âm /ɒ/ → dùng "an".' },
-            { q: "He is ______ teacher at a local school.", opts: ["a", "an", "the", "(no article)"], ans: 0, exp: 'Trước nghề nghiệp dùng "a" (teacher bắt đầu phụ âm).' },
-            { q: "______ sun rises in the east.", opts: ["The", "A", "An", "(no article)"], ans: 0, exp: '"sun" là duy nhất → dùng "The".' },
-            { q: "______ United States is a large country.", opts: ["The", "A", "An", "(no article)"], ans: 0, exp: 'Tên nước có "States" (số nhiều) → dùng The.' },
-            { q: "I have ______ interesting book to read.", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"interesting" bắt đầu nguyên âm /ɪ/ → an.' },
-            { q: "______ Earth is the third planet from the sun.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: '"Earth" là duy nhất → The.' },
-            { q: "She can speak ______ French.", opts: ["a", "an", "the", "(no article)"], ans: 3, exp: 'Tên ngôn ngữ không dùng mạo từ.' },
-            { q: "______ old in my neighborhood are very friendly.", opts: ["A", "The", "An", "(no article)"], ans: 1, exp: '"the + tính từ" chỉ nhóm người: the old = người già.' },
-            { q: "My brother is ______ engineer.", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"engineer" bắt đầu nguyên âm /e/ → an.' },
-            { q: "I need ______ hour to finish this report.", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"hour" bắt đầu nguyên âm /aʊə/ → an.' },
-            { q: "______ Amazon River is the longest in South America.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: 'Tên sông dùng "The".' },
-            { q: "We have ______ breakfast at 7:00 every day.", opts: ["a", "an", "the", "(no article)"], ans: 3, exp: 'Bữa ăn không dùng mạo từ (trừ khi có tính từ).' },
-            { q: "He gave us ______ good breakfast.", opts: ["a", "an", "the", "(no article)"], ans: 0, exp: 'Có tính từ "good" → dùng "a".' },
-            { q: "______ Pacific Ocean is very deep.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: 'Tên đại dương dùng "The".' },
-            { q: "She is ______ most beautiful girl I know.", opts: ["a", "an", "the", "(no article)"], ans: 2, exp: 'So sánh nhất dùng "the".' },
-            { q: "I love listening to ______ music.", opts: ["a", "an", "the", "(no article)"], ans: 3, exp: 'Danh từ trừu tượng không dùng mạo từ.' },
-            { q: "He is ______ university professor.", opts: ["a", "an", "the", "(no article)"], ans: 0, exp: '"university" bắt đầu phụ âm /juː/ → a.' },
-            { q: "______ Netherlands is famous for tulips.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: 'Tên nước số nhiều dùng "The".' },
-            { q: "I saw ______ elephant at the zoo.", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"elephant" bắt đầu nguyên âm /e/ → an.' },
-            { q: "We are going to ______ cinema tonight.", opts: ["a", "an", "the", "(no article)"], ans: 2, exp: 'Rạp chiếu phim xác định → the cinema.' },
-            { q: "She plays ______ piano very well.", opts: ["a", "an", "the", "(no article)"], ans: 2, exp: 'Nhạc cụ dùng "the".' },
-            { q: "He went to ______ hospital to visit his friend.", opts: ["a", "an", "the", "(no article)"], ans: 2, exp: 'Bệnh viện cụ thể → the hospital.' },
-            { q: "______ Philippines consist of many islands.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: 'Tên nước số nhiều → The Philippines.' },
-            { q: "She is ______ European student.", opts: ["a", "an", "the", "(no article)"], ans: 0, exp: '"European" bắt đầu phụ âm /j/ → a.' },
-            { q: "I have ______ idea!", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"idea" bắt đầu nguyên âm /aɪ/ → an.' },
-            { q: "______ Nile is the longest river in Africa.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: 'Tên sông dùng "The".' },
-            { q: "We stayed at ______ very nice hotel.", opts: ["a", "an", "the", "(no article)"], ans: 0, exp: 'Lần đầu nhắc đến, chung chung → a.' },
-            { q: "______ rich should help the poor.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: '"the + tính từ" chỉ nhóm người.' },
-            { q: "I like to watch ______ football on TV.", opts: ["a", "an", "the", "(no article)"], ans: 3, exp: 'Môn thể thao không dùng mạo từ.' },
-            { q: "This is ______ only chance we have.", opts: ["a", "an", "the", "(no article)"], ans: 2, exp: '"only" mang tính duy nhất → the.' }
-        ];
+<script>
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU 5 TAB BÀI TẬP (TỔNG CỘNG 62 CÂU)
+    // =========================================================================
+    const NO_ARTICLE_ANS = ["x", "-", "0", "ø", "no article", "không", "none"];
 
-        // 30 câu về Lượng từ
-        const quantifierQuestions = [
-            { q: "We have ______ rice in the kitchen. (một ít)", opts: ["few", "a few", "a little", "little"], ans: 2, exp: '"rice" không đếm được, "một ít" → a little.' },
-            { q: "I don't have ______ money left.", opts: ["some", "any", "a", "the"], ans: 1, exp: 'Câu phủ định dùng "any".' },
-            { q: "______ of the students in my class are from Asia.", opts: ["Much", "A little", "Most", "Every"], ans: 2, exp: '"students" đếm được, "hầu hết" → Most.' },
-            { q: "She has ______ books on her shelf. (rất ít)", opts: ["a few", "few", "a little", "little"], ans: 1, exp: '"books" đếm được, "rất ít" (gần như không) → few.' },
-            { q: "Would you like ______ coffee?", opts: ["any", "a", "some", "the"], ans: 2, exp: 'Câu mời/đề nghị dùng "some" (dù là nghi vấn).' },
-            { q: "I have ______ questions for you. (một vài)", opts: ["some", "any", "much", "little"], ans: 0, exp: 'Câu khẳng định, đếm được → some.' },
-            { q: "He has ______ money, so he can't buy that car.", opts: ["little", "a little", "few", "a few"], ans: 0, exp: '"money" không đếm được, "rất ít" (không đủ) → little.' },
-            { q: "I need ______ eggs for the cake.", opts: ["much", "a few", "little", "a little"], ans: 1, exp: '"eggs" đếm được, "một vài" → a few.' },
-            { q: "I have two shirts, but I like ______ of them.", opts: ["all", "either", "any", "neither"], ans: 3, exp: '"hai cái, không cái nào" → neither (câu khẳng định).' },
-            { q: "We need ______ information about the project.", opts: ["many", "some", "a few", "few"], ans: 1, exp: '"information" không đếm được, câu khẳng định dùng some.' },
-            { q: "______ people in the room are from France.", opts: ["Much", "A little", "Most of the", "Every"], ans: 2, exp: '"people" đếm được, dùng "Most of the + N" khi xác định.' },
-            { q: "Both of my parents ______ teachers.", opts: ["is", "am", "a", "are"], ans: 3, exp: 'Chủ ngữ "Both" số nhiều → động từ "are".' },
-            { q: "I have ______ books on my shelf. (một vài)", opts: ["a few", "few", "a little", "little"], ans: 0, exp: '"books" đếm được, "một vài" → a few.' },
-            { q: "There is ______ water in the glass. (một chút)", opts: ["a few", "few", "a little", "little"], ans: 2, exp: '"water" không đếm được, "một chút" → a little.' },
-            { q: "______ student in the class passed the exam.", opts: ["Every", "All", "Most", "Some"], ans: 0, exp: '"Every + danh từ số ít" → mọi học sinh.' },
-            { q: "I have ______ homework to do tonight.", opts: ["many", "a few", "a little", "few"], ans: 2, exp: '"homework" không đếm được → a little.' },
-            { q: "She has ______ friends in this city.", opts: ["much", "a little", "a few", "little"], ans: 2, exp: '"friends" đếm được, "một vài" → a few.' },
-            { q: "______ of the water was wasted.", opts: ["Many", "A few", "A little", "Much"], ans: 3, exp: '"water" không đếm được → Much.' },
-            { q: "I tried four hotels, but ______ of them were expensive.", opts: ["all", "both", "neither", "either"], ans: 0, exp: '"four hotels" (từ 3 trở lên) → all.' },
-            { q: "We have ______ time to finish this project.", opts: ["many", "a few", "plenty of", "few"], ans: 2, exp: '"time" không đếm được, "plenty of" dùng cho cả hai.' },
-            { q: "______ dictionaries can give you the meaning.", opts: ["Any", "No", "None", "A little"], ans: 0, exp: '"Any" trong câu khẳng định mang nghĩa "bất cứ".' },
-            { q: "She has many books but I have ______.", opts: ["no", "none", "any", "some"], ans: 1, exp: '"None" thay cho "no + N" đã được nhắc đến.' },
-            { q: "______ of the answers is correct.", opts: ["All", "Both", "Either", "None"], ans: 2, exp: '"Either" mang nghĩa "một trong hai" (số ít).' },
-            { q: "I can't decide between the two; ______ option is fine.", opts: ["all", "both", "neither", "either"], ans: 3, exp: '"either" = bất kỳ cái nào trong hai.' },
-            { q: "______ my parents are doctors.", opts: ["Both", "All", "Most", "Every"], ans: 0, exp: '"cả hai" → Both.' },
-            { q: "She drank ______ water after the long run.", opts: ["a few", "a little", "few", "many"], ans: 1, exp: '"water" không đếm được, "một ít" → a little.' },
-            { q: "We have ______ apples for the pie.", opts: ["much", "a little", "plenty of", "little"], ans: 2, exp: '"apples" đếm được, "plenty of" dùng cho cả hai.' },
-            { q: "He doesn't have ______ patience.", opts: ["many", "a few", "much", "few"], ans: 2, exp: '"patience" không đếm được, câu phủ định → much.' },
-            { q: "______ of the students have laptops.", opts: ["Most", "Much", "A little", "Every"], ans: 0, exp: '"students" đếm được → Most.' },
-            { q: "I have ______ sugar left. (một chút)", opts: ["a few", "a little", "few", "many"], ans: 1, exp: '"sugar" không đếm được → a little.' }
-        ];
+    const TABS_DATA = {
+        tab1: {
+            title: "🔤 Tab 1: Điền mạo từ (a / an / the / Ø)",
+            desc: "Điền <strong>a</strong>, <strong>an</strong>, <strong>the</strong> vào chỗ trống. Với trường hợp <strong>KHÔNG dùng mạo từ</strong>, bạn có thể gõ <strong>x</strong>, <strong>-</strong>, <strong>0</strong> hoặc <strong>Ø</strong>.",
+            type: "input",
+            questions: [
+                {
+                    prompt: "She is ____ honest person.",
+                    tag: "Âm đầu",
+                    placeholder: "a / an / the / x",
+                    answers: ["an"],
+                    displayAnswer: "an",
+                    explanation: "'honest' bắt đầu bằng nguyên âm /ɒ/ (chữ 'h' câm) → dùng 'an'."
+                },
+                {
+                    prompt: "He is ____ university professor in Hanoi.",
+                    tag: "Âm đầu",
+                    placeholder: "a / an / the / x",
+                    answers: ["a"],
+                    displayAnswer: "a",
+                    explanation: "'university' bắt đầu bằng âm phụ âm /j/ → dùng 'a'."
+                },
+                {
+                    prompt: "My brother is ____ engineer.",
+                    tag: "Nghề nghiệp",
+                    placeholder: "a / an / the / x",
+                    answers: ["an"],
+                    displayAnswer: "an",
+                    explanation: "Trước nghề nghiệp dùng a/an; 'engineer' bắt đầu bằng nguyên âm /e/ → dùng 'an'."
+                },
+                {
+                    prompt: "____ Sun rises in the east.",
+                    tag: "Duy nhất",
+                    placeholder: "a / an / the / x",
+                    answers: ["the"],
+                    displayAnswer: "The",
+                    explanation: "'Sun' là vật thể duy nhất → dùng 'the'."
+                },
+                {
+                    prompt: "She is ____ most beautiful girl in my class.",
+                    tag: "So sánh nhất",
+                    placeholder: "a / an / the / x",
+                    answers: ["the"],
+                    displayAnswer: "the",
+                    explanation: "So sánh nhất luôn đi với mạo từ 'the'."
+                },
+                {
+                    prompt: "____ rich should help the poor.",
+                    tag: "Nhóm người",
+                    placeholder: "a / an / the / x",
+                    answers: ["the"],
+                    displayAnswer: "The",
+                    explanation: "'the + tính từ' chỉ một nhóm người trong xã hội (the rich = người giàu)."
+                },
+                {
+                    prompt: "____ Philippines consists of more than 7,000 islands.",
+                    tag: "Tên nước số nhiều",
+                    placeholder: "a / an / the / x",
+                    answers: ["the"],
+                    displayAnswer: "The",
+                    explanation: "Tên quốc gia dạng số nhiều (Philippines, Netherlands, United States) → dùng 'The'."
+                },
+                {
+                    prompt: "____ Amazon River is the longest river in South America.",
+                    tag: "Tên sông",
+                    placeholder: "a / an / the / x",
+                    answers: ["the"],
+                    displayAnswer: "The",
+                    explanation: "Tên sông, biển, đại dương luôn dùng 'the'."
+                },
+                {
+                    prompt: "____ Pacific Ocean is the largest ocean on Earth.",
+                    tag: "Đại dương",
+                    placeholder: "a / an / the / x",
+                    answers: ["the"],
+                    displayAnswer: "The",
+                    explanation: "Tên đại dương → dùng 'the'."
+                },
+                {
+                    prompt: "My sister plays ____ piano very well.",
+                    tag: "Nhạc cụ",
+                    placeholder: "a / an / the / x",
+                    answers: ["the"],
+                    displayAnswer: "the",
+                    explanation: "Chơi nhạc cụ (play the piano/guitar/violin) → dùng 'the'."
+                },
+                {
+                    prompt: "We usually have ____ breakfast at 7:00 a.m.",
+                    tag: "Bữa ăn",
+                    placeholder: "a / an / the / x",
+                    answers: NO_ARTICLE_ANS,
+                    displayAnswer: "Ø (x / - / 0)",
+                    explanation: "Tên bữa ăn (breakfast, lunch, dinner) nói chung → KHÔNG dùng mạo từ."
+                },
+                {
+                    prompt: "She can speak ____ French fluently.",
+                    tag: "Ngôn ngữ",
+                    placeholder: "a / an / the / x",
+                    answers: NO_ARTICLE_ANS,
+                    displayAnswer: "Ø (x / - / 0)",
+                    explanation: "Tên ngôn ngữ → KHÔNG dùng mạo từ."
+                },
+                {
+                    prompt: "I like playing ____ tennis with my friends.",
+                    tag: "Thể thao",
+                    placeholder: "a / an / the / x",
+                    answers: NO_ARTICLE_ANS,
+                    displayAnswer: "Ø (x / - / 0)",
+                    explanation: "Tên môn thể thao → KHÔNG dùng mạo từ."
+                },
+                {
+                    prompt: "Most people love ____ freedom and peace.",
+                    tag: "Danh từ trừu tượng",
+                    placeholder: "a / an / the / x",
+                    answers: NO_ARTICLE_ANS,
+                    displayAnswer: "Ø (x / - / 0)",
+                    explanation: "Danh từ trừu tượng nghĩa chung → KHÔNG dùng mạo từ."
+                },
+                {
+                    prompt: "We visited ____ Lake Michigan last summer.",
+                    tag: "Tên hồ",
+                    placeholder: "a / an / the / x",
+                    answers: NO_ARTICLE_ANS,
+                    displayAnswer: "Ø (x / - / 0)",
+                    explanation: "Tên riêng của hồ (Lake Michigan) và núi đơn lẻ → KHÔNG dùng mạo từ."
+                }
+            ]
+        },
 
-        // 30 câu trộn lẫn (Articles + Quantifiers)
-        const mixedQuestions = [
-            { q: "She is ______ honest person.", opts: ["an", "a", "the", "(no article)"], ans: 0, exp: '"honest" bắt đầu nguyên âm → an.' },
-            { q: "We have ______ rice in the kitchen. (một ít)", opts: ["few", "a few", "a little", "little"], ans: 2, exp: '"rice" không đếm được → a little.' },
-            { q: "I don't have ______ money left.", opts: ["some", "any", "a", "the"], ans: 1, exp: 'Câu phủ định dùng "any".' },
-            { q: "______ sun rises in the east.", opts: ["The", "A", "An", "(no article)"], ans: 0, exp: '"sun" là duy nhất → The.' },
-            { q: "______ of the students in my class are from Asia.", opts: ["Much", "A little", "Most", "Every"], ans: 2, exp: '"students" đếm được → Most.' },
-            { q: "He is ______ teacher at a local school.", opts: ["a", "an", "the", "(no article)"], ans: 0, exp: 'Trước nghề nghiệp dùng "a".' },
-            { q: "She has ______ books on her shelf. (rất ít)", opts: ["a few", "few", "a little", "little"], ans: 1, exp: '"books" đếm được, "rất ít" → few.' },
-            { q: "______ United States is a large country.", opts: ["The", "A", "An", "(no article)"], ans: 0, exp: 'Tên nước số nhiều → The.' },
-            { q: "Would you like ______ coffee?", opts: ["any", "a", "some", "the"], ans: 2, exp: 'Câu mời dùng "some".' },
-            { q: "I have ______ interesting book to read.", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"interesting" bắt đầu nguyên âm → an.' },
-            { q: "He has ______ money, so he can't buy that car.", opts: ["little", "a little", "few", "a few"], ans: 0, exp: '"money" không đếm được, "rất ít" → little.' },
-            { q: "______ Earth is the third planet from the sun.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: '"Earth" duy nhất → The.' },
-            { q: "I need ______ eggs for the cake.", opts: ["much", "a few", "little", "a little"], ans: 1, exp: '"eggs" đếm được → a few.' },
-            { q: "She can speak ______ French.", opts: ["a", "an", "the", "(no article)"], ans: 3, exp: 'Tên ngôn ngữ không dùng mạo từ.' },
-            { q: "I have two shirts, but I like ______ of them.", opts: ["all", "either", "any", "neither"], ans: 3, exp: '"hai cái, không cái nào" → neither.' },
-            { q: "______ old in my neighborhood are very friendly.", opts: ["A", "The", "An", "(no article)"], ans: 1, exp: '"the + tính từ" chỉ nhóm người.' },
-            { q: "We need ______ information about the project.", opts: ["many", "some", "a few", "few"], ans: 1, exp: '"information" không đếm được → some.' },
-            { q: "My brother is ______ engineer.", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"engineer" bắt đầu nguyên âm → an.' },
-            { q: "______ people in the room are from France.", opts: ["Much", "A little", "Most of the", "Every"], ans: 2, exp: '"Most of the + N" khi xác định.' },
-            { q: "I need ______ hour to finish this report.", opts: ["a", "an", "the", "(no article)"], ans: 1, exp: '"hour" bắt đầu nguyên âm → an.' },
-            { q: "Both of my parents ______ teachers.", opts: ["is", "am", "a", "are"], ans: 3, exp: '"Both" số nhiều → are.' },
-            { q: "______ Amazon River is the longest in South America.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: 'Tên sông dùng "The".' },
-            { q: "I have ______ questions for you. (một vài)", opts: ["some", "any", "much", "little"], ans: 0, exp: 'Câu khẳng định, đếm được → some.' },
-            { q: "We have ______ breakfast at 7:00 every day.", opts: ["a", "an", "the", "(no article)"], ans: 3, exp: 'Bữa ăn không dùng mạo từ.' },
-            { q: "There is ______ water in the glass. (một chút)", opts: ["a few", "few", "a little", "little"], ans: 2, exp: '"water" không đếm được → a little.' },
-            { q: "______ Pacific Ocean is very deep.", opts: ["A", "An", "The", "(no article)"], ans: 2, exp: 'Tên đại dương dùng "The".' },
-            { q: "______ student in the class passed the exam.", opts: ["Every", "All", "Most", "Some"], ans: 0, exp: '"Every + danh từ số ít".' },
-            { q: "She is ______ most beautiful girl I know.", opts: ["a", "an", "the", "(no article)"], ans: 2, exp: 'So sánh nhất dùng "the".' },
-            { q: "We have ______ apples for the pie.", opts: ["much", "a little", "plenty of", "little"], ans: 2, exp: '"apples" đếm được → plenty of.' },
-            { q: "I love listening to ______ music.", opts: ["a", "an", "the", "(no article)"], ans: 3, exp: 'Danh từ trừu tượng không dùng mạo từ.' }
-        ];
+        tab2: {
+            title: "🔢 Tab 2: Điền lượng từ phù hợp",
+            desc: "Điền đúng lượng từ dựa vào danh từ đếm được/không đếm được và nghĩa gợi ý tiếng Việt: <em>many, much, a few, few, a little, little, some, any, no, none, all, both, neither, either, most, most of, almost, each, every</em>.",
+            type: "input",
+            questions: [
+                {
+                    prompt: "We have ____ rice in the kitchen. (một ít – đủ dùng)",
+                    tag: "Không đếm được",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["a little"],
+                    displayAnswer: "a little",
+                    explanation: "'rice' không đếm được, nghĩa 'một ít (đủ dùng)' → dùng 'a little'."
+                },
+                {
+                    prompt: "He has ____ money, so he can't buy that car. (rất ít – không đủ)",
+                    tag: "Không đếm được",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["little"],
+                    displayAnswer: "little",
+                    explanation: "'money' không đếm được, nghĩa 'rất ít (hầu như không)' → dùng 'little'."
+                },
+                {
+                    prompt: "I need ____ eggs for the cake. (một vài)",
+                    tag: "Đếm được",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["a few"],
+                    displayAnswer: "a few",
+                    explanation: "'eggs' đếm được số nhiều, nghĩa 'một vài' → dùng 'a few'."
+                },
+                {
+                    prompt: "She has ____ books on her shelf. (rất ít – gần như không)",
+                    tag: "Đếm được",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["few"],
+                    displayAnswer: "few",
+                    explanation: "'books' đếm được số nhiều, nghĩa 'rất ít' → dùng 'few'."
+                },
+                {
+                    prompt: "I don't have ____ money left. (phủ định)",
+                    tag: "Phủ định",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["any"],
+                    displayAnswer: "any",
+                    explanation: "Trong câu phủ định và nghi vấn thường dùng 'any'."
+                },
+                {
+                    prompt: "Would you like ____ coffee? (lời mời)",
+                    tag: "Lời mời",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["some"],
+                    displayAnswer: "some",
+                    explanation: "Câu mời/đề nghị lịch sự dùng 'some' dù là câu hỏi."
+                },
+                {
+                    prompt: "She has many books, but I have ____. (không cái nào cả)",
+                    tag: "Đại từ thay thế",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["none"],
+                    displayAnswer: "none",
+                    explanation: "'none' đứng một mình thay cho 'no + danh từ' đã nhắc trước đó."
+                },
+                {
+                    prompt: "How ____ books did you buy yesterday? (nhiều – đếm được)",
+                    tag: "Đếm được",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["many"],
+                    displayAnswer: "many",
+                    explanation: "'books' đếm được số nhiều → dùng 'many'."
+                },
+                {
+                    prompt: "He doesn't have ____ patience. (nhiều – không đếm được)",
+                    tag: "Không đếm được",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["much"],
+                    displayAnswer: "much",
+                    explanation: "'patience' không đếm được → dùng 'much'."
+                },
+                {
+                    prompt: "I tried four hotels, and ____ of them were expensive. (tất cả – từ 3 trở lên)",
+                    tag: "Từ 3 trở lên",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["all"],
+                    displayAnswer: "all",
+                    explanation: "Từ 3 đối tượng trở lên ('four hotels') dùng 'all'."
+                },
+                {
+                    prompt: "____ of my parents are teachers. (cả hai)",
+                    tag: "2 đối tượng",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["both"],
+                    displayAnswer: "Both",
+                    explanation: "'cả hai' đối tượng dùng 'both'."
+                },
+                {
+                    prompt: "I have two shirts, but I like ____ of them. (không cái nào – khẳng định)",
+                    tag: "2 đối tượng",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["neither"],
+                    displayAnswer: "neither",
+                    explanation: "Câu khẳng định nghĩa 'không cái nào trong hai' → dùng 'neither'."
+                },
+                {
+                    prompt: "I can't decide between the two; ____ option is fine. (một trong hai)",
+                    tag: "2 đối tượng",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["either"],
+                    displayAnswer: "either",
+                    explanation: "'either' = cái này hoặc cái kia đều được (1 trong 2)."
+                },
+                {
+                    prompt: "____ of the students in my class are from Asia. (hầu hết – trước 'the')",
+                    tag: "Xác định",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["most"],
+                    displayAnswer: "Most",
+                    explanation: "Có 'of the' theo sau nên điền 'Most' (cấu trúc Most of the + N)."
+                },
+                {
+                    prompt: "____ student in the class has a textbook. (mọi học sinh)",
+                    tag: "Số ít",
+                    placeholder: "Nhập lượng từ...",
+                    answers: ["every", "each"],
+                    displayAnswer: "Every (hoặc Each)",
+                    explanation: "'every / each + danh từ số ít' đều mang nghĩa mọi / từng học sinh."
+                }
+            ]
+        },
 
-        // ===== Hàm render câu hỏi =====
-        function renderQuestions(formId, questions, namePrefix) {
-            const form = document.getElementById(formId);
-            if (!form) return;
-            let html = '';
-            questions.forEach((q, idx) => {
-                const qNum = idx + 1;
-                html += `
-                    <div class="question" data-correct="${q.ans}">
-                        <p class="question-text">${qNum}. ${q.q}</p>
-                        <div class="options-route">
-                `;
-                const letters = ['A', 'B', 'C', 'D'];
-                q.opts.forEach((opt, oi) => {
-                    html += `
-                        <label class="option-label">
-                            <input type="radio" name="${namePrefix}${qNum}" value="${oi}" />
-                            ${letters[oi]}. ${opt}
-                        </label>
-                    `;
-                });
-                html += `
+        tab3: {
+            title: "🧩 Tab 3: Sắp xếp từ thành câu hoàn chỉnh",
+            desc: "Click vào các <strong>chip từ</strong> bên dưới để thêm nhanh vào ô (hoặc gõ tay). Bấm <strong>🔀 Xáo trộn</strong> để đảo thứ tự cả câu hỏi lẫn thứ tự chip từ!",
+            type: "reorder",
+            questions: [
+                {
+                    words: ["honest", "She", "person", "an", "is", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["she is an honest person"],
+                    displayAnswer: "She is an honest person.",
+                    explanation: "'honest' bắt đầu bằng âm nguyên âm nên dùng 'an'."
+                },
+                {
+                    words: ["east", "the", "Sun", "in", "rises", "The", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["the sun rises in the east"],
+                    displayAnswer: "The Sun rises in the east.",
+                    explanation: "'The Sun' là duy nhất; phương hướng 'in the east' dùng 'the'."
+                },
+                {
+                    words: ["any", "have", "don't", "money", "I", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["i don't have any money", "i do not have any money"],
+                    displayAnswer: "I don't have any money.",
+                    explanation: "Câu phủ định dùng 'any' trước danh từ không đếm được 'money'."
+                },
+                {
+                    words: ["students", "Most", "English", "like", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["most students like english"],
+                    displayAnswer: "Most students like English.",
+                    explanation: "'Most + N (số nhiều)' nói chung; tên ngôn ngữ 'English' không có mạo từ."
+                },
+                {
+                    words: ["like", "you", "tea", "Would", "some", "?"],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["would you like some tea"],
+                    displayAnswer: "Would you like some tea?",
+                    explanation: "Lời mời lịch sự dùng 'some' trong câu hỏi."
+                },
+                {
+                    words: ["parents", "teachers", "Both", "are", "my", "of", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["both of my parents are teachers"],
+                    displayAnswer: "Both of my parents are teachers.",
+                    explanation: "'Both of my parents' là chủ ngữ số nhiều đi với 'are'."
+                },
+                {
+                    words: ["agrees", "Almost", "us", "with", "everyone", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["almost everyone agrees with us"],
+                    displayAnswer: "Almost everyone agrees with us.",
+                    explanation: "'Almost' đứng trước 'everyone' và chia động từ số ít 'agrees'."
+                },
+                {
+                    words: ["the", "plays", "well", "piano", "very", "She", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["she plays the piano very well"],
+                    displayAnswer: "She plays the piano very well.",
+                    explanation: "Trước tên nhạc cụ luôn dùng mạo từ 'the' ('plays the piano')."
+                },
+                {
+                    words: ["has", "book", "student", "a", "Every", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["every student has a book"],
+                    displayAnswer: "Every student has a book.",
+                    explanation: "'Every + danh từ số ít' đi với động từ số ít 'has'."
+                },
+                {
+                    words: ["of", "I", "them", "like", "neither", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["i like neither of them"],
+                    displayAnswer: "I like neither of them.",
+                    explanation: "'neither of them' = không cái nào trong hai (dùng trong câu khẳng định)."
+                }
+            ]
+        },
+
+        tab4: {
+            title: "🔍 Tab 4: Tìm & sửa lỗi sai",
+            desc: "Mỗi câu có 1 lỗi sai về mạo từ hoặc lượng từ (được đánh dấu). Hãy nhập <strong>từ/cụm từ sửa đúng</strong> hoặc viết lại <strong>cả câu đúng</strong>.",
+            type: "full",
+            questions: [
+                {
+                    prompt: "He is <span class='error-word'>a</span> honest man.",
+                    hint: "Gợi ý: Chữ 'h' trong 'honest' là âm câm.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["an", "he is an honest man"],
+                    displayAnswer: "an",
+                    explanation: "'honest' bắt đầu bằng nguyên âm /ɒ/ → sửa 'a' thành 'an'."
+                },
+                {
+                    prompt: "I need <span class='error-word'>an</span> university degree for this job.",
+                    hint: "Gợi ý: Phát âm của 'university' bắt đầu bằng âm /j/.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["a", "i need a university degree for this job"],
+                    displayAnswer: "a",
+                    explanation: "'university' bắt đầu bằng phụ âm /j/ → sửa 'an' thành 'a'."
+                },
+                {
+                    prompt: "She plays <span class='error-word'>a</span> piano every evening.",
+                    hint: "Gợi ý: Mạo từ đứng trước tên nhạc cụ.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["the", "she plays the piano every evening"],
+                    displayAnswer: "the",
+                    explanation: "Chơi nhạc cụ dùng 'the' → 'plays the piano'."
+                },
+                {
+                    prompt: "I have <span class='error-word'>the</span> breakfast at 7 a.m. every day.",
+                    hint: "Gợi ý: Không dùng mạo từ trước bữa ăn nói chung.",
+                    placeholder: "Gõ 'x' (bỏ mạo từ) hoặc viết cả câu đúng...",
+                    answers: ["x", "-", "0", "ø", "no article", "breakfast", "i have breakfast at 7 a.m. every day", "i have breakfast at 7 am every day"],
+                    displayAnswer: "bỏ 'the' (x / I have breakfast at 7 a.m. every day)",
+                    explanation: "Trước bữa ăn nói chung (breakfast, lunch, dinner) không dùng 'the'."
+                },
+                {
+                    prompt: "He doesn't have <span class='error-word'>some</span> friends in this city.",
+                    hint: "Gợi ý: Đây là câu phủ định.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["any", "he doesn't have any friends in this city", "he does not have any friends in this city"],
+                    displayAnswer: "any",
+                    explanation: "Câu phủ định dùng 'any', không dùng 'some'."
+                },
+                {
+                    prompt: "There is <span class='error-word'>many</span> water in the bottle.",
+                    hint: "Gợi ý: 'water' là danh từ không đếm được.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["much", "a lot of", "lots of", "plenty of", "there is much water in the bottle", "there is a lot of water in the bottle"],
+                    displayAnswer: "much (hoặc a lot of / lots of)",
+                    explanation: "'water' không đếm được → không dùng 'many', sửa thành 'much' hoặc 'a lot of'."
+                },
+                {
+                    prompt: "She has <span class='error-word'>a little</span> close friends at school.",
+                    hint: "Gợi ý: 'friends' là danh từ đếm được số nhiều.",
+                    placeholder: "Nhập cụm sửa đúng hoặc cả câu đúng...",
+                    answers: ["a few", "she has a few close friends at school"],
+                    displayAnswer: "a few",
+                    explanation: "'friends' đếm được số nhiều → sửa 'a little' thành 'a few'."
+                },
+                {
+                    prompt: "<span class='error-word'>Most of</span> students like learning English.",
+                    hint: "Gợi ý: Không có 'the / tính từ sở hữu' sau 'Most of'.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["most", "most students like learning english"],
+                    displayAnswer: "Most",
+                    explanation: "Dùng 'Most + N' khi nói chung (chỉ dùng 'Most of' khi có the/my/these...)."
+                },
+                {
+                    prompt: "Every <span class='error-word'>students</span> has to wear a uniform.",
+                    hint: "Gợi ý: 'Every' đi với danh từ số ít.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["student", "every student has to wear a uniform"],
+                    displayAnswer: "student",
+                    explanation: "Sau 'Every' luôn là danh từ số ít ('Every student')."
+                },
+                {
+                    prompt: "I don't like <span class='error-word'>neither</span> of the two jackets.",
+                    hint: "Gợi ý: Câu đã có 'don't' (phủ định).",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["either", "i don't like either of the two jackets", "i do not like either of the two jackets"],
+                    displayAnswer: "either",
+                    explanation: "Không dùng phủ định kép ('don't' + 'neither') → sửa thành 'either'."
+                },
+                {
+                    prompt: "<span class='error-word'>The</span> French is a romantic language.",
+                    hint: "Gợi ý: Tên ngôn ngữ nói chung có dùng mạo từ không?",
+                    placeholder: "Gõ 'x' (bỏ mạo từ) hoặc viết cả câu đúng...",
+                    answers: ["x", "-", "0", "ø", "no article", "french", "french is a romantic language"],
+                    displayAnswer: "bỏ 'The' (French is a romantic language)",
+                    explanation: "Trước tên ngôn ngữ không dùng mạo từ 'the'."
+                },
+                {
+                    prompt: "She has many books, but I have <span class='error-word'>no</span>.",
+                    hint: "Gợi ý: Không có danh từ theo sau từ cuối câu.",
+                    placeholder: "Nhập từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["none", "she has many books, but i have none", "she has many books but i have none"],
+                    displayAnswer: "none",
+                    explanation: "'no' phải đi kèm danh từ; đứng một mình phải dùng 'none'."
+                }
+            ]
+        },
+
+        tab5: {
+            title: "✍️ Tab 5: Viết lại câu & Tổng hợp",
+            desc: "Viết lại câu giữ nguyên nghĩa sử dụng mạo từ hoặc lượng từ gợi ý trong ngoặc (<em>no ⇔ not any, neither ⇔ not either, both, most of the, almost all, each/every, a little/little, a few/few</em>).",
+            type: "full",
+            questions: [
+                {
+                    prompt: "I have no money left. <span class='tag-badge'>not any</span>",
+                    hint: "Gợi ý: I don't have ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["i don't have any money left", "i do not have any money left"],
+                    displayAnswer: "I don't have any money left.",
+                    explanation: "'have no + N' = 'don't have any + N'."
+                },
+                {
+                    prompt: "There isn't any milk in the fridge. <span class='tag-badge'>no</span>",
+                    hint: "Gợi ý: There is ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["there is no milk in the fridge", "there's no milk in the fridge"],
+                    displayAnswer: "There is no milk in the fridge.",
+                    explanation: "'isn't any + N' = 'is no + N'."
+                },
+                {
+                    prompt: "I don't like either of the hotels. <span class='tag-badge'>neither</span>",
+                    hint: "Gợi ý: I like ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["i like neither of the hotels"],
+                    displayAnswer: "I like neither of the hotels.",
+                    explanation: "'don't like either of...' = 'like neither of...'."
+                },
+                {
+                    prompt: "She likes neither of the dresses. <span class='tag-badge'>not either</span>",
+                    hint: "Gợi ý: She doesn't like ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["she doesn't like either of the dresses", "she does not like either of the dresses"],
+                    displayAnswer: "She doesn't like either of the dresses.",
+                    explanation: "'likes neither of...' = 'doesn't like either of...'."
+                },
+                {
+                    prompt: "Tom is a student and Nam is a student too. <span class='tag-badge'>Both</span>",
+                    hint: "Gợi ý: Both Tom and Nam ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["both tom and nam are students"],
+                    displayAnswer: "Both Tom and Nam are students.",
+                    explanation: "'Both A and B' đi với động từ và danh từ số nhiều ('are students')."
+                },
+                {
+                    prompt: "Nearly all students in my class passed the exam. <span class='tag-badge'>Almost all</span>",
+                    hint: "Gợi ý: Almost all ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["almost all students in my class passed the exam", "almost all of the students in my class passed the exam"],
+                    displayAnswer: "Almost all students in my class passed the exam.",
+                    explanation: "'Nearly all' đồng nghĩa với 'Almost all'."
+                },
+                {
+                    prompt: "The majority of the people in this town are friendly. <span class='tag-badge'>Most of the</span>",
+                    hint: "Gợi ý: Most of the ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["most of the people in this town are friendly"],
+                    displayAnswer: "Most of the people in this town are friendly.",
+                    explanation: "'The majority of the' tương đương 'Most of the'."
+                },
+                {
+                    prompt: "All students in this school have a uniform. <span class='tag-badge'>Every</span>",
+                    hint: "Gợi ý: Every student ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["every student in this school has a uniform"],
+                    displayAnswer: "Every student in this school has a uniform.",
+                    explanation: "'All + N số nhiều + V số nhiều' = 'Every + N số ít + V số ít'."
+                },
+                {
+                    prompt: "We have almost no time to finish this. <span class='tag-badge'>little</span>",
+                    hint: "Gợi ý: We have ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["we have little time to finish this"],
+                    displayAnswer: "We have little time to finish this.",
+                    explanation: "'almost no + N không đếm được' = 'little + N không đếm được'."
+                },
+                {
+                    prompt: "She has almost no friends here. <span class='tag-badge'>few</span>",
+                    hint: "Gợi ý: She has ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["she has few friends here"],
+                    displayAnswer: "She has few friends here.",
+                    explanation: "'almost no + N đếm được số nhiều' = 'few + N đếm được số nhiều'."
+                }
+            ]
+        }
+    };
+
+    // =========================================================================
+    // 2. HÀM CHUẨN HÓA ĐÁP ÁN THÔNG MINH
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function expandContractions(str) {
+        return str
+            .replace(/\bdon't\b/g, "do not")
+            .replace(/\bdoesn't\b/g, "does not")
+            .replace(/\bisn't\b/g, "is not")
+            .replace(/\baren't\b/g, "are not")
+            .replace(/\bhasn't\b/g, "has not")
+            .replace(/\bhaven't\b/g, "have not")
+            .replace(/\bthere's\b/g, "there is")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function isAnswerMatch(userInput, acceptedAnswers) {
+        const normUser = normalizeText(userInput);
+        if (!normUser) return false;
+        const expUser = expandContractions(normUser);
+        return acceptedAnswers.some(ans => {
+            const normAns = normalizeText(ans);
+            const expAns = expandContractions(normAns);
+            return normUser === normAns || expUser === expAns;
+        });
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // Lưu trạng thái thứ tự câu hỏi riêng cho từng tab
+    const tabState = {};
+    Object.keys(TABS_DATA).forEach(tabId => {
+        tabState[tabId] = TABS_DATA[tabId].questions.map((_, idx) => idx);
+    });
+
+    // =========================================================================
+    // 3. RENDER TỪNG TAB
+    // =========================================================================
+    function renderTab(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const order = tabState[tabId];
+
+        let questionsHtml = "";
+        order.forEach((origIdx, displayIdx) => {
+            const q = data.questions[origIdx];
+            const num = displayIdx + 1;
+
+            if (data.type === "input") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-top">
+                            <div class="q-label">
+                                <span class="q-num">${num}</span>
+                                ${q.prompt}
+                                ${q.tag ? `<span class="tag-badge">${q.tag}</span>` : ""}
+                            </div>
+                            <input type="text" class="answer-input" placeholder="${q.placeholder}" autocomplete="off">
                         </div>
-                        <div class="explanation">${q.exp}</div>
+                        <div class="q-feedback"></div>
                     </div>
                 `;
-            });
-            form.innerHTML = html;
-        }
+            } else if (data.type === "full") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-label">
+                            <span class="q-num">${num}</span>
+                            ${q.prompt}
+                        </div>
+                        ${q.hint ? `<div class="q-hint">💡 ${q.hint}</div>` : ""}
+                        <input type="text" class="answer-input full-width" placeholder="${q.placeholder}" autocomplete="off">
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            } else if (data.type === "reorder") {
+                const inputId = `reorder-${tabId}-${origIdx}`;
+                const chipsHtml = q.words
+                    .map(word => `<button type="button" class="word-chip" data-target="${inputId}" data-word="${word}">${word}</button>`)
+                    .join("");
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-label">
+                            <span class="q-num">${num}</span>
+                            Sắp xếp các từ thành câu hoàn chỉnh:
+                            <div class="word-bank">${chipsHtml}</div>
+                        </div>
+                        <input type="text" id="${inputId}" class="answer-input full-width" placeholder="${q.placeholder}" autocomplete="off">
+                        <div class="chip-helper">
+                            <span>Click chip từ để ghép nhanh hoặc tự gõ câu.</span>
+                            <button type="button" class="chip-clear-btn" data-target="${inputId}">Xóa ô này</button>
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            }
+        });
 
-        // ===== Hàm chấm bài =====
-        function checkQuiz(tab) {
-            const container = document.getElementById(tab);
-            const form = container.querySelector('form');
-            const resultDiv = container.querySelector('.result-score');
-            const questions = form.querySelectorAll('.question');
-            let score = 0;
-            let total = questions.length;
+        container.innerHTML = `
+            <div class="exercise-card">
+                <div class="ex-header">
+                    <div class="ex-title">${data.title}</div>
+                    <span class="ex-count">Tổng: ${data.questions.length} câu</span>
+                </div>
+                <div class="ex-desc">${data.desc}</div>
+                <div class="questions-list">
+                    ${questionsHtml}
+                </div>
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">
+                        ✅ Kiểm tra đáp án
+                    </button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">
+                        🔄 Làm lại
+                    </button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">
+                        🔀 Xáo trộn
+                    </button>
+                </div>
+                <div class="score-banner" id="score-${tabId}"></div>
+            </div>
+        `;
 
-            questions.forEach((q) => {
-                const correctVal = parseInt(q.getAttribute('data-correct'));
-                const selected = q.querySelector('input[type="radio"]:checked');
-                const explanationDiv = q.querySelector('.explanation');
-                const labels = q.querySelectorAll('.option-label');
-
-                labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-                if (explanationDiv) explanationDiv.style.display = 'block';
-
-                if (selected) {
-                    const userVal = parseInt(selected.value);
-                    if (userVal === correctVal) {
-                        score++;
-                        selected.parentElement.classList.add('correct');
-                    } else {
-                        selected.parentElement.classList.add('incorrect');
-                        labels.forEach(label => {
-                            if (parseInt(label.querySelector('input').value) === correctVal) {
-                                label.classList.add('correct');
-                            }
-                        });
-                    }
+        // Sự kiện click cho các chip từ (Tab 3)
+        container.querySelectorAll(".word-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                const targetInput = document.getElementById(chip.getAttribute("data-target"));
+                const word = chip.getAttribute("data-word");
+                if (!targetInput) return;
+                const current = targetInput.value.trim();
+                if (word === "." || word === "?") {
+                    targetInput.value = current + word;
                 } else {
-                    labels.forEach(label => {
-                        if (parseInt(label.querySelector('input').value) === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
+                    targetInput.value = current ? `${current} ${word}` : word;
+                }
+                targetInput.focus();
+            });
+        });
+
+        container.querySelectorAll(".chip-clear-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const targetInput = document.getElementById(btn.getAttribute("data-target"));
+                if (targetInput) {
+                    targetInput.value = "";
+                    targetInput.focus();
                 }
             });
-
-            resultDiv.style.display = 'block';
-            let msg = '';
-            const pct = Math.round(score / total * 100);
-            if (pct >= 90) msg = '🏆 Xuất sắc! Bạn đã nắm vững kiến thức!';
-            else if (pct >= 70) msg = '🌟 Rất tốt! Hãy xem lại một số câu sai nhé!';
-            else if (pct >= 50) msg = '📖 Khá ổn. Bạn nên ôn lại lý thuyết.';
-            else msg = '💪 Đừng nản! Xem kỹ lý thuyết ở tab "Xem lý thuyết" nhé!';
-            resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng (${pct}%). ${msg}`;
-            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        // ===== Điều hướng tabs =====
-        function openTab(tabId) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(c => c.classList.remove('active'));
-            const btns = document.querySelectorAll('.tab-btn');
-            btns.forEach(btn => btn.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            const activeBtn = Array.from(btns).find(btn => btn.getAttribute('onclick').includes(tabId));
-            if (activeBtn) activeBtn.classList.add('active');
-        }
-
-        // ===== Khởi tạo câu hỏi =====
-        document.addEventListener('DOMContentLoaded', function() {
-            renderQuestions('articlesForm', articleQuestions, 'art');
-            renderQuestions('quantifiersForm', quantifierQuestions, 'quan');
-            renderQuestions('mixedForm', mixedQuestions, 'mix');
         });
-    </script>
+    }
+
+    // =========================================================================
+    // 4. KIỂM TRA, LÀM LẠI, XÁO TRỘN (ĐỘC LẬP TỪNG TAB)
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const items = container.querySelectorAll(".question-item");
+        let correctCount = 0;
+        const total = items.length;
+
+        items.forEach(item => {
+            const origIdx = Number(item.getAttribute("data-orig-idx"));
+            const q = data.questions[origIdx];
+            const inputEl = item.querySelector("input");
+            const feedback = item.querySelector(".q-feedback");
+
+            item.classList.remove("is-correct", "is-wrong");
+            feedback.classList.remove("show", "correct", "wrong");
+
+            if (isAnswerMatch(inputEl.value, q.answers)) {
+                correctCount++;
+                item.classList.add("is-correct");
+                feedback.classList.add("show", "correct");
+                feedback.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+            } else {
+                item.classList.add("is-wrong");
+                feedback.classList.add("show", "wrong");
+                feedback.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án gợi ý: <strong>${q.displayAnswer}</strong><br>📘 ${q.explanation}`;
+            }
+        });
+
+        const pct = Math.round((correctCount / total) * 100);
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "score-banner show";
+        if (correctCount === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🏆 <strong>Xuất sắc!</strong> Bạn trả lời đúng <strong>${correctCount}/${total} câu (${pct}%)</strong>!`;
+        } else if (pct >= 70) {
+            banner.classList.add("good");
+            banner.innerHTML = `🌟 <strong>Rất tốt!</strong> Bạn đúng <strong>${correctCount}/${total} câu (${pct}%)</strong>. Xem lại giải thích các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correctCount}/${total} câu (${pct}%)</strong>. Bấm <strong>Làm lại</strong> để luyện thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.resetTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => {
+            item.classList.remove("is-correct", "is-wrong");
+            const input = item.querySelector("input");
+            if (input) input.value = "";
+            const feedback = item.querySelector(".q-feedback");
+            if (feedback) {
+                feedback.className = "q-feedback";
+                feedback.innerHTML = "";
+            }
+        });
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "score-banner";
+            banner.innerHTML = "";
+        }
+    };
+
+    window.shuffleTab = function(tabId) {
+        tabState[tabId] = shuffleArray(tabState[tabId]);
+        if (TABS_DATA[tabId].type === "reorder") {
+            TABS_DATA[tabId].questions.forEach(q => {
+                q.words = shuffleArray(q.words);
+            });
+        }
+        renderTab(tabId);
+    };
+
+    // =========================================================================
+    // 5. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active-tab"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active-tab");
+        });
+    });
+
+    Object.keys(TABS_DATA).forEach(tabId => renderTab(tabId));
+})();
+</script>
 </body>
 </html>
