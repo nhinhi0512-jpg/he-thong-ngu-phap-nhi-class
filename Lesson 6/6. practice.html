@@ -2,8 +2,10 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài Tập Thực Hành: 6 Thì Tương Lai | Anh Ngữ Toàn Diện</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Bài 6: Future Tenses &amp; Các cấu trúc tương lai khác - Nhi's Class</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -14,653 +16,1357 @@
         :root {
             --primary: #1e293b;
             --secondary: #7c3aed;
+            --indigo: #4f46e5;
             --accent: #f59e0b;
             --success: #10b981;
             --danger: #ef4444;
             --light: #f8fafc;
-            --dark: #0f172a;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #7c3aed 0%, #4f46e5 100%);
             min-height: 100vh;
-            margin: 0;
-            padding: 0;
+            padding: 0 0 40px;
+            color: var(--primary);
         }
 
+        /* ===== HEADER / NAV-BAR ===== */
         .master-header {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-home, .nav-theory {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: all 0.25s ease;
+            color: #ffffff;
         }
 
         .nav-home {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255,255,255,0.15);
-            padding: 8px 20px;
-            border-radius: 60px;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            color: white;
-            font-weight: 600;
-            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.32);
         }
 
         .nav-home:hover {
-            background: white;
+            background: #ffffff;
             color: #7c3aed;
             transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
-        }
-
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: white;
-            transition: fill 0.2s;
-        }
-
-        .nav-home:hover svg {
-            fill: #7c3aed;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
         }
 
         .nav-theory {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             background: linear-gradient(135deg, #f59e0b, #d97706);
-            padding: 8px 24px;
-            border-radius: 60px;
-            text-decoration: none;
-            color: white;
             font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.2s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
         }
 
         .nav-theory:hover {
-            transform: scale(1.02);
             background: linear-gradient(135deg, #d97706, #b45309);
-            box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(180, 83, 9, 0.42);
         }
 
-        .title-section {
+        .header-title {
             text-align: center;
-            padding: 1.8rem 1rem 0.8rem;
+            color: #ffffff;
+            font-size: 1.35rem;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
         }
 
-        .title-section h1 {
-            font-size: 2.2rem;
-            background: linear-gradient(135deg, #fff, #e9d5ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            letter-spacing: -0.3px;
-        }
-
-        .title-section p {
-            color: rgba(255,255,255,0.9);
-            font-size: 1rem;
-            margin-top: 6px;
-        }
-
+        /* ===== MAIN CONTAINER ===== */
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1120px;
+            margin: 1.8rem auto 0;
             padding: 0 1.2rem;
         }
 
-        /* TABS */
+        /* ===== TABS ===== */
         .tabs {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            background: rgba(255,255,255,0.15);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(8px);
-            padding: 10px 16px;
-            border-radius: 80px;
-            margin-bottom: 2.5rem;
+            padding: 10px 14px;
+            border-radius: 36px;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
         }
 
         .tab-btn {
-            padding: 10px 22px;
+            flex: 1 1 auto;
+            min-width: 155px;
+            padding: 11px 16px;
             border: none;
-            border-radius: 40px;
+            border-radius: 30px;
             font-weight: 700;
-            font-size: 0.9rem;
-            color: white;
-            background: rgba(255,255,255,0.15);
+            font-size: 0.88rem;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
             cursor: pointer;
-            transition: 0.2s;
-            backdrop-filter: blur(4px);
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
         }
 
-        .tab-btn:hover {
-            background: rgba(255,255,255,0.35);
-            transform: translateY(-2px);
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
         }
 
         .tab-btn.active {
-            background: white;
+            background: #ffffff;
             color: #7c3aed;
-            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
         }
 
         .tab-content {
             display: none;
-            animation: fadeSlide 0.3s ease;
+            animation: fadeSlide 0.28s ease;
         }
 
-        .tab-content.active {
+        .tab-content.active-tab {
             display: block;
         }
 
         @keyframes fadeSlide {
-            0% { opacity: 0; transform: translateY(12px); }
-            100% { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .tab-header {
+        /* ===== EXERCISE CARD ===== */
+        .exercise-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .ex-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+
+        .ex-title {
+            color: var(--primary);
+            border-left: 6px solid var(--secondary);
+            padding-left: 14px;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .ex-count {
+            background: #f3edff;
+            color: #6d28d9;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .ex-desc {
+            background: #f5f3ff;
+            border-left: 5px solid #7c3aed;
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.92rem;
+            color: #334155;
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+
+        /* ===== QUESTIONS ===== */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-item {
+            background: #fafcff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 15px 18px;
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: #ecfdf5;
+            border-color: var(--success);
+        }
+
+        .question-item.is-wrong {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-label {
+            flex: 1 1 340px;
+            font-size: 0.97rem;
+            color: #0f172a;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #ede9fe;
+            color: #5b21b6;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .error-word {
+            color: #b91c1c;
+            font-weight: 700;
+            text-decoration: underline wavy #ef4444;
+            text-underline-offset: 3px;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 10px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            min-width: 220px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: #7c3aed;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+        }
+
+        .question-item.is-correct .answer-input {
+            border: 2px solid var(--success);
+            background: #ffffff;
+        }
+
+        .question-item.is-wrong .answer-input {
+            border: 2px solid var(--danger);
+            background: #ffffff;
+        }
+
+        /* Word chips for Tab 3 */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .word-chip {
+            background: #ede9fe;
+            color: #5b21b6;
+            border: 1px solid #c4b5fd;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 0.87rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+
+        .word-chip:hover {
+            background: #7c3aed;
+            color: #ffffff;
+            border-color: #7c3aed;
+            transform: translateY(-1px);
+        }
+
+        .word-chip:active {
+            transform: scale(0.95);
+        }
+
+        .chip-helper {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .chip-clear-btn {
+            background: none;
+            border: none;
+            color: #7c3aed;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        /* Explanation box */
+        .q-feedback {
+            display: none;
+            margin-top: 11px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.show {
+            display: block;
+        }
+
+        .q-feedback.correct {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+
+        .q-feedback.wrong {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--danger);
+        }
+
+        /* ===== ACTION BUTTONS PER TAB ===== */
+        .tab-actions {
+            display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 1.5rem;
-            padding: 0.8rem 1.5rem;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        .tab-header h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin: 0;
-        }
-
-        .tab-header .sub-desc {
-            color: #666;
-            font-style: italic;
-            margin: 0;
-        }
-
-        .quiz-container {
-            background: white;
-            border-radius: 32px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
-        }
-
-        .question {
-            background: #fafcff;
-            border-radius: 24px;
-            padding: 1.2rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid #e9edf2;
-            transition: all 0.2s;
-        }
-
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: #1f2a3e;
-        }
-
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px;
-        }
-
-        .option-label {
-            display: flex;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
             align-items: center;
-            gap: 12px;
-            background: #f1f5f9;
-            padding: 10px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
         }
 
-        .option-label:hover {
-            background: #e2e8f0;
-            transform: scale(0.98);
-        }
-
-        .option-label input {
-            margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
-        }
-
-        .correct {
-            background: #d1fae5 !important;
-            border-color: var(--success) !important;
-            color: #065f46;
-        }
-
-        .incorrect {
-            background: #fee2e2 !important;
-            border-color: var(--danger) !important;
-            color: #991b1b;
-        }
-
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #fffbeb;
-            border-left: 4px solid var(--accent);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
-        }
-
-        .submit-btn {
-            background: linear-gradient(135deg, #7c3aed, #5b21b6);
-            color: white;
-            padding: 14px 32px;
+        .btn {
             border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border-radius: 50px;
             cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
-            margin: 1rem 0 0;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #6d28d9, #4c1d95);
+        .btn:hover {
+            transform: translateY(-1px);
         }
 
-        .result-score {
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-top: 1.5rem;
-            background: #f3edff;
-            padding: 1rem;
-            border-radius: 40px;
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-reset {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-reset:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .score-banner {
             display: none;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            align-items: center;
+            gap: 10px;
         }
 
-        .result-score .detail {
-            font-weight: normal;
-            font-size: 0.95rem;
-            margin-top: 8px;
-            color: #4a4a4a;
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-banner.perfect {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .score-banner.good {
+            background: #ede9fe;
+            color: #5b21b6;
+            border: 1px solid #c4b5fd;
+        }
+
+        .score-banner.try-again {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .note-tip {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.5;
         }
 
         footer {
             text-align: center;
-            color: rgba(255,255,255,0.8);
-            padding: 1.5rem;
-            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.92);
+            padding: 1.8rem 1rem 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
-        @media (max-width: 700px) {
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 720px) {
             .master-header {
-                padding: 1rem;
+                padding: 0.9rem 1rem;
+                justify-content: center;
             }
-            .quiz-container {
-                padding: 1.2rem;
+            .header-title {
+                width: 100%;
+                order: -1;
+                font-size: 1.15rem;
             }
-            .options-route {
-                grid-template-columns: 1fr;
+            .nav-home, .nav-theory {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.86rem;
             }
             .tabs {
-                border-radius: 30px;
-                padding: 8px 10px;
+                border-radius: 22px;
+                padding: 8px;
             }
             .tab-btn {
-                padding: 6px 14px;
-                font-size: 0.75rem;
+                min-width: calc(50% - 6px);
+                font-size: 0.81rem;
+                padding: 9px 10px;
             }
-            .tab-header {
-                flex-direction: column;
-                align-items: flex-start;
+            .exercise-card {
+                padding: 1.25rem 1rem;
+                border-radius: 22px;
+            }
+            .ex-title {
+                font-size: 1.12rem;
+            }
+            .answer-input {
+                max-width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<div class="master-header">
-    <a href="../index.html" class="nav-home" title="Trang chủ">
-        <svg viewBox="0 0 24 24"><path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/></svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
-    <div class="title-section" style="padding:0;">
-        <h1 style="font-size:1.4rem; color:white; margin:0;">📝 Bài Tập 6 Thì Tương Lai</h1>
-    </div>
-    <a href="./6. future structures.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-    </a>
-</div>
-
-<div class="container">
-    <!-- TABS -->
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('tab1')">📘 Tab 1: TL Đơn + Tiếp diễn + Was/Were going to</button>
-        <button class="tab-btn" onclick="openTab('tab2')">📗 Tab 2: TL Hoàn thành + Hoàn thành Tiếp diễn</button>
-        <button class="tab-btn" onclick="openTab('tab3')">📙 Tab 3: Be going to + Present Continuous + Shall</button>
-        <button class="tab-btn" onclick="openTab('tab4')">🎯 Tab 4: Trắc nghiệm tổng hợp</button>
+    <!-- ===== HEADER ===== -->
+    <div class="master-header">
+        <a href="../index.html" class="nav-home">
+            <i class="fas fa-home"></i> Về trang chủ
+        </a>
+        <div class="header-title">⏳ Bài 6: Future Tenses &amp; Các cấu trúc tương lai khác</div>
+        <a href="./6. future structures.html" class="nav-theory">
+            <i class="fas fa-book-open"></i> Xem lý thuyết →
+        </a>
     </div>
 
-    <!-- ==================== TAB 1 ==================== -->
-    <div id="tab1" class="tab-content active">
-        <div class="tab-header">
-            <h2>📘 Tương lai Đơn + Tiếp diễn + Was/Were going to</h2>
-            <span class="sub-desc">30 câu trắc nghiệm</span>
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+        <!-- 5 TABS -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab1"><i class="fas fa-pen-to-square"></i> 1. Chia động từ (15)</button>
+            <button class="tab-btn" data-tab="tab2"><i class="fas fa-exchange-alt"></i> 2. Viết lại câu (12)</button>
+            <button class="tab-btn" data-tab="tab3"><i class="fas fa-sort-alpha-down"></i> 3. Sắp xếp từ (10)</button>
+            <button class="tab-btn" data-tab="tab4"><i class="fas fa-bug"></i> 4. Sửa lỗi sai (12)</button>
+            <button class="tab-btn" data-tab="tab5"><i class="fas fa-rocket"></i> 5. Cấu trúc mở rộng (12)</button>
         </div>
-        <div class="quiz-container" id="quizContainer1">
-            <form id="quizForm1"></form>
-            <button type="button" class="submit-btn" onclick="checkQuiz('quizForm1', 'result1')">🎯 Nộp bài & xem kết quả</button>
-            <div id="result1" class="result-score"></div>
+
+        <!-- TAB PANELS -->
+        <div id="tab1" class="tab-content active-tab"></div>
+        <div id="tab2" class="tab-content"></div>
+        <div id="tab3" class="tab-content"></div>
+        <div id="tab4" class="tab-content"></div>
+        <div id="tab5" class="tab-content"></div>
+
+        <div class="note-tip">
+            💡 Hệ thống tự động bỏ qua chữ hoa/thường, khoảng trắng thừa, dấu câu cuối câu và chấp nhận cả dạng rút gọn lẫn đầy đủ (ví dụ: <strong>'ll / will</strong>, <strong>won't / will not</strong>, <strong>'m / am</strong>, <strong>'s / is</strong>, <strong>'re / are</strong>).
         </div>
     </div>
 
-    <!-- ==================== TAB 2 ==================== -->
-    <div id="tab2" class="tab-content">
-        <div class="tab-header">
-            <h2>📗 Tương lai Hoàn thành + Hoàn thành Tiếp diễn</h2>
-            <span class="sub-desc">20 câu trắc nghiệm</span>
-        </div>
-        <div class="quiz-container" id="quizContainer2">
-            <form id="quizForm2"></form>
-            <button type="button" class="submit-btn" onclick="checkQuiz('quizForm2', 'result2')">🎯 Nộp bài & xem kết quả</button>
-            <div id="result2" class="result-score"></div>
-        </div>
-    </div>
-
-    <!-- ==================== TAB 3 ==================== -->
-    <div id="tab3" class="tab-content">
-        <div class="tab-header">
-            <h2>📙 Be going to + Present Continuous + Shall</h2>
-            <span class="sub-desc">30 câu trắc nghiệm</span>
-        </div>
-        <div class="quiz-container" id="quizContainer3">
-            <form id="quizForm3"></form>
-            <button type="button" class="submit-btn" onclick="checkQuiz('quizForm3', 'result3')">🎯 Nộp bài & xem kết quả</button>
-            <div id="result3" class="result-score"></div>
-        </div>
-    </div>
-
-    <!-- ==================== TAB 4 ==================== -->
-    <div id="tab4" class="tab-content">
-        <div class="tab-header">
-            <h2>🎯 Trắc nghiệm tổng hợp 6 thì tương lai</h2>
-            <span class="sub-desc">30 câu hỗn hợp</span>
-        </div>
-        <div class="quiz-container" id="quizContainer4">
-            <form id="quizForm4"></form>
-            <button type="button" class="submit-btn" onclick="checkQuiz('quizForm4', 'result4')">🎯 Nộp bài & xem kết quả</button>
-            <div id="result4" class="result-score"></div>
-        </div>
-    </div>
-</div>
-
-<footer>
-    ✨ Bài 6: Thực hành 6 thì tương lai (110 câu) | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
-</footer>
+    <footer>
+        ✨ Bài 6: Future Tenses &amp; Các cấu trúc tương lai khác | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
+    </footer>
 
 <script>
-    // ============ DỮ LIỆU CÂU HỎI ============
-    const questionsData = {
-        // TAB 1: 30 câu - TL Đơn, TL Tiếp diễn, Was/Were going to (xáo trộn)
-        tab1: [
-            { q: '1. A: "I\'m so tired." B: "I _______ you a cup of coffee."', opts: ['am going to make', 'make', "'ll make", 'am making'], correct: 'C', exp: '☕ Quyết định giúp đỡ tại thời điểm nói → Tương lai Đơn (will).' },
-            { q: '2. I think the new restaurant _______ very successful.', opts: ['is going to be', 'will be', 'is', 'shall be'], correct: 'B', exp: '💭 Dự đoán dựa trên suy nghĩ/niềm tin cá nhân → will.' },
-            { q: '3. I promise I _______ forget your birthday again.', opts: ["won't", 'am not going to', "don't", 'am not'], correct: 'A', exp: '🤝 Lời hứa → Tương lai Đơn (won\'t).' },
-            { q: '4. At 8 o\'clock tomorrow morning, I _______ a meeting with the boss.', opts: ['will have', 'have', 'am having', 'will be having'], correct: 'D', exp: '⏰ Hành động đang diễn ra tại thời điểm cụ thể trong tương lai → Tương lai Tiếp diễn.' },
-            { q: '5. "The phone is ringing!" - "I _______ answer it."', opts: ["'ll", "'m going to", 'am', "'m"], correct: 'A', exp: '📞 Quyết định tức thời tại thời điểm nói → will.' },
-            { q: '6. This time next week, we _______ on a beautiful beach.', opts: ['will lie', 'are lying', 'will be lying', 'lie'], correct: 'C', exp: '🏖️ Hành động đang xảy ra tại một thời điểm cụ thể trong tương lai → Tương lai Tiếp diễn.' },
-            { q: '7. Don\'t call me between 7 and 8 – I _______ dinner then.', opts: ['will have', 'will be having', 'have', 'am having'], correct: 'B', exp: '🍽️ Hành động đang diễn ra trong khoảng thời gian cụ thể → Tương lai Tiếp diễn.' },
-            { q: '8. A: "I can\'t do this math problem." B: "Don\'t worry, I _______ you."', opts: ["'ll help", 'am going to help', 'am helping', 'help'], correct: 'A', exp: '🧮 Ngỏ ý giúp đỡ tại thời điểm nói → will.' },
-            { q: '9. At 3 PM tomorrow, the students _______ their final exam.', opts: ['will take', 'take', 'will be taking', 'are taking'], correct: 'C', exp: '✍️ Hành động đang diễn ra tại thời điểm cụ thể → Tương lai Tiếp diễn.' },
-            { q: '10. She _______ not help me with the project. She\'s too busy.', opts: ['is', 'is going to', 'is being', 'will'], correct: 'D', exp: '❌ Từ chối (refuse) → will not (won\'t).' },
-            { q: '11. We _______ to Japan, but we changed our minds.', opts: ['were going to travel', 'are going to travel', 'will travel', 'would travel'], correct: 'A', exp: '🇯🇵 Định đi nhưng đổi ý → were going to.' },
-            { q: '12. She _______ call you, but she forgot her phone.', opts: ['is going to', 'was going to', 'will', 'would'], correct: 'B', exp: '📱 Định gọi nhưng quên điện thoại → was going to.' },
-            { q: '13. They _______ buy a house, but they decided to rent instead.', opts: ['were going to', 'are going to', 'will', 'would'], correct: 'A', exp: '🏠 Định mua nhưng đổi ý → were going to.' },
-            { q: '14. He _______ resign, but his boss convinced him to stay.', opts: ['is going to', 'was going to', 'will', 'would'], correct: 'B', exp: '💼 Định từ chức nhưng sếp thuyết phục → was going to.' },
-            { q: '15. My sister _______ to London, but she got a job in Paris.', opts: ['was going to move', 'is going to move', 'will move', 'would move'], correct: 'A', exp: '🇬🇧 Định chuyển đến London nhưng nhận việc ở Paris → was going to.' },
-            { q: '16. We _______ have a picnic, but it started to rain.', opts: ['are going to', 'were going to', 'will', 'would'], correct: 'B', exp: '🧺 Định đi dã ngoại nhưng trời mưa → were going to.' },
-            { q: '17. She _______ bake a cake, but she ran out of flour.', opts: ['was going to', 'is going to', 'will', 'would'], correct: 'A', exp: '🎂 Định làm bánh nhưng hết bột → was going to.' },
-            { q: '18. They _______ get married in June, but they postponed to September.', opts: ['were going to', 'are going to', 'will', 'would'], correct: 'A', exp: '💍 Định cưới tháng 6 nhưng dời sang tháng 9 → were going to.' },
-            { q: '19. I _______ tell you the secret, but I think I shouldn\'t.', opts: ['am going to', 'was going to', 'will', 'would'], correct: 'B', exp: '🤫 Định kể nhưng nghĩ không nên → was going to.' },
-            { q: '20. I _______ study medicine, but I chose engineering.', opts: ['was going to', 'am going to', 'will', 'would'], correct: 'A', exp: '🩺 Định học Y nhưng chọn Kỹ sư → was going to.' },
-            { q: '21. "I promise I _______ return the book tomorrow."', opts: ['will', 'am going to', 'shall', 'would'], correct: 'A', exp: '📚 Lời hứa → will.' },
-            { q: '22. At this time tomorrow, I _______ on a plane to Paris.', opts: ['will sit', 'am sitting', 'sit', 'will be sitting'], correct: 'D', exp: '✈️ Hành động đang xảy ra tại thời điểm cụ thể → Tương lai Tiếp diễn.' },
-            { q: '23. "_______ I help you carry those boxes?" - "Yes, please."', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '📦 Đề nghị giúp đỡ → Shall I.' },
-            { q: '24. I think it _______ rain tomorrow.', opts: ['is going to', 'will', 'is', 'shall'], correct: 'B', exp: '💭 Dự đoán chủ quan → will.' },
-            { q: '25. By the time we arrive, the concert _______.', opts: ['will start', 'starts', 'will have started', 'will be starting'], correct: 'C', exp: '🎵 Hoàn thành trước khi một hành động khác xảy ra → Tương lai Hoàn thành.' },
-            { q: '26. She _______ not attend the meeting because she\'s sick.', opts: ['will', 'is going to', 'is', 'shall'], correct: 'A', exp: '❌ Từ chối → will not (won\'t).' },
-            { q: '27. We _______ to the cinema, but we stayed home.', opts: ['were going to go', 'are going to go', 'will go', 'would go'], correct: 'A', exp: '🎬 Định đi nhưng ở nhà → were going to.' },
-            { q: '28. Don\'t phone me at 7 – I _______ dinner then.', opts: ['will have', 'will be having', 'have', 'am having'], correct: 'B', exp: '🍽️ Hành động đang diễn ra tại thời điểm cụ thể → Tương lai Tiếp diễn.' },
-            { q: '29. She _______ call you later, she promised.', opts: ['is going to', 'will', 'is', 'shall'], correct: 'B', exp: '📞 Lời hứa → will.' },
-            { q: '30. They _______ move to New York, but they changed their plan.', opts: ['were going to', 'are going to', 'will', 'would'], correct: 'A', exp: '🗽 Định chuyển nhưng đổi kế hoạch → were going to.' }
-        ],
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU 5 TAB BÀI TẬP (KHÔNG DÙNG TRẮC NGHIỆM / RADIO / SELECT)
+    // =========================================================================
+    const TABS_DATA = {
+        tab1: {
+            title: "📝 Tab 1: Chia động từ (Điền vào chỗ trống)",
+            desc: "Điền dạng đúng của động từ trong ngoặc: <strong>will + V</strong>, <strong>be going to + V</strong>, <strong>Present Continuous</strong> (kế hoạch đã sắp xếp), <strong>Present Simple</strong> (lịch trình cố định), <strong>will be + V-ing</strong>, <strong>will have + V3/ed</strong>, <strong>will have been + V-ing</strong>, hoặc <strong>was/were going to + V</strong>.",
+            type: "input",
+            questions: [
+                {
+                    prompt: "A: \"The phone is ringing!\" – B: \"I ____ (answer) it.\"",
+                    tag: "will + V",
+                    placeholder: "Nhập động từ...",
+                    answers: ["will answer", "'ll answer"],
+                    displayAnswer: "will answer ('ll answer)",
+                    explanation: "Quyết định tức thời ngay tại thời điểm nói → dùng Tương lai đơn (will + V)."
+                },
+                {
+                    prompt: "I promise I ____ (not / forget) your birthday again.",
+                    tag: "will / won't",
+                    placeholder: "Nhập động từ...",
+                    answers: ["won't forget", "will not forget"],
+                    displayAnswer: "won't forget (will not forget)",
+                    explanation: "Lời hứa trong tương lai → dùng will / won't + V."
+                },
+                {
+                    prompt: "Look at those black clouds! It ____ (rain) soon.",
+                    tag: "be going to",
+                    placeholder: "Nhập động từ...",
+                    answers: ["is going to rain", "'s going to rain"],
+                    displayAnswer: "is going to rain",
+                    explanation: "Dự đoán có căn cứ thực tế ở hiện tại (mây đen) → dùng be going to + V."
+                },
+                {
+                    prompt: "I've been saving money for months. I ____ (buy) a new laptop.",
+                    tag: "be going to",
+                    placeholder: "Nhập động từ...",
+                    answers: ["am going to buy", "'m going to buy"],
+                    displayAnswer: "am going to buy",
+                    explanation: "Dự định/ý định đã có từ trước (đã tiết kiệm tiền) → dùng be going to + V."
+                },
+                {
+                    prompt: "I ____ (see) the dentist at 3 p.m. on Friday. I've already made an appointment.",
+                    tag: "Present Continuous",
+                    placeholder: "Nhập động từ...",
+                    answers: ["am seeing", "'m seeing"],
+                    displayAnswer: "am seeing",
+                    explanation: "Kế hoạch cá nhân đã được sắp xếp cụ thể (đã đặt lịch hẹn) → dùng Present Continuous."
+                },
+                {
+                    prompt: "We ____ (fly) to Paris this weekend. We've already booked the tickets.",
+                    tag: "Present Continuous",
+                    placeholder: "Nhập động từ...",
+                    answers: ["are flying", "'re flying"],
+                    displayAnswer: "are flying",
+                    explanation: "Kế hoạch tương lai đã sắp xếp (đã đặt vé) → dùng Present Continuous."
+                },
+                {
+                    prompt: "The train ____ (leave) at 8 p.m. sharp tonight.",
+                    tag: "Present Simple",
+                    placeholder: "Nhập động từ...",
+                    answers: ["leaves"],
+                    displayAnswer: "leaves",
+                    explanation: "Lịch trình tàu xe cố định → dùng Present Simple mang nghĩa tương lai."
+                },
+                {
+                    prompt: "The conference ____ (start) at 9 a.m. tomorrow. Don't be late!",
+                    tag: "Present Simple",
+                    placeholder: "Nhập động từ...",
+                    answers: ["starts"],
+                    displayAnswer: "starts",
+                    explanation: "Lịch trình công cộng/sự kiện cố định → dùng Present Simple."
+                },
+                {
+                    prompt: "This time next week, we ____ (lie) on a beautiful beach.",
+                    tag: "TL Tiếp diễn",
+                    placeholder: "Nhập động từ...",
+                    answers: ["will be lying", "'ll be lying"],
+                    displayAnswer: "will be lying",
+                    explanation: "Hành động đang diễn ra tại một thời điểm xác định trong tương lai → will be + V-ing ('lie' → 'lying')."
+                },
+                {
+                    prompt: "Don't phone me between 7 and 8 – I ____ (have) dinner then.",
+                    tag: "TL Tiếp diễn",
+                    placeholder: "Nhập động từ...",
+                    answers: ["will be having", "'ll be having"],
+                    displayAnswer: "will be having",
+                    explanation: "Hành động đang diễn ra trong khoảng thời gian xác định ở tương lai → will be + V-ing."
+                },
+                {
+                    prompt: "By next Friday, I ____ (finish) the final report.",
+                    tag: "TL Hoàn thành",
+                    placeholder: "Nhập động từ...",
+                    answers: ["will have finished", "'ll have finished"],
+                    displayAnswer: "will have finished",
+                    explanation: "Hành động hoàn thành trước một mốc thời gian trong tương lai ('by next Friday') → will have + V3/ed."
+                },
+                {
+                    prompt: "By the time we get to the cinema, the film ____ (start).",
+                    tag: "TL Hoàn thành",
+                    placeholder: "Nhập động từ...",
+                    answers: ["will have started", "'ll have started"],
+                    displayAnswer: "will have started",
+                    explanation: "Hoàn thành trước một hành động khác trong tương lai ('by the time...') → will have + V3/ed."
+                },
+                {
+                    prompt: "By December, I ____ (work) here for 10 years.",
+                    tag: "TL Hoàn thành TD",
+                    placeholder: "Nhập động từ...",
+                    answers: ["will have been working", "'ll have been working"],
+                    displayAnswer: "will have been working",
+                    explanation: "Nhấn mạnh khoảng thời gian kéo dài đến một mốc trong tương lai ('by December... for 10 years') → will have been + V-ing."
+                },
+                {
+                    prompt: "By 8 p.m., she ____ (study) for 6 hours straight.",
+                    tag: "TL Hoàn thành TD",
+                    placeholder: "Nhập động từ...",
+                    answers: ["will have been studying", "'ll have been studying"],
+                    displayAnswer: "will have been studying",
+                    explanation: "Quá trình học kéo dài liên tục đến mốc 8 p.m. → will have been + V-ing."
+                },
+                {
+                    prompt: "We ____ (travel) to Japan, but we changed our minds.",
+                    tag: "was/were going to",
+                    placeholder: "Nhập động từ...",
+                    answers: ["were going to travel"],
+                    displayAnswer: "were going to travel",
+                    explanation: "Dự định trong quá khứ nhưng không thành (đã đổi ý) → was/were going to + V."
+                }
+            ]
+        },
 
-        // TAB 2: 20 câu - TL Hoàn thành & TL Hoàn thành Tiếp diễn
-        tab2: [
-            { q: '1. By the time you arrive, I _______ the dinner.', opts: ['will have cooked', 'will cook', 'will be cooking', 'cook'], correct: 'A', exp: '🍳 Hành động hoàn thành trước một thời điểm → Tương lai Hoàn thành.' },
-            { q: '2. By next year, I _______ English for 10 years.', opts: ['will study', 'will be studying', 'will have studied', 'will have been studying'], correct: 'D', exp: '📚 Nhấn mạnh khoảng thời gian đến một mốc → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '3. The movie _______ by the time we get to the cinema.', opts: ['will start', 'will have started', 'will be starting', 'starts'], correct: 'B', exp: '🎬 Hoàn thành trước khi một hành động khác xảy ra → Tương lai Hoàn thành.' },
-            { q: '4. By 2027, they _______ in this city for 20 years.', opts: ['will live', 'will be living', 'will have been living', 'live'], correct: 'C', exp: '🏙️ Nhấn mạnh thời gian sống đến một mốc → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '5. By the end of this month, I _______ my project.', opts: ['will have finished', 'will finish', 'will be finishing', 'finish'], correct: 'A', exp: '📄 Hoàn thành trước cuối tháng → Tương lai Hoàn thành.' },
-            { q: '6. By the time she gets here, we _______ for 2 hours.', opts: ['will wait', 'will be waiting', 'will have waited', 'will have been waiting'], correct: 'D', exp: '⏳ Nhấn mạnh thời gian chờ đợi đến một mốc → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '7. The construction _______ by next summer.', opts: ['will complete', 'will have been completed', 'will be completing', 'completes'], correct: 'B', exp: '🏗️ Hoàn thành trước mùa hè năm sau → Tương lai Hoàn thành (bị động).' },
-            { q: '8. She _______ here for 5 years next month.', opts: ['will have been working', 'will work', 'will be working', 'works'], correct: 'A', exp: '💼 Nhấn mạnh khoảng thời gian làm việc đến một mốc → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '9. By 2030, robots _______ most of our daily tasks.', opts: ['will do', 'will be doing', 'will have done', 'do'], correct: 'C', exp: '🤖 Hoàn thành trước năm 2030 → Tương lai Hoàn thành.' },
-            { q: '10. By the time we reach the top, we _______ for 3 hours.', opts: ['will climb', 'will have been climbing', 'will be climbing', 'climb'], correct: 'B', exp: '🧗 Nhấn mạnh thời gian leo núi đến lúc lên đỉnh → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '11. By next week, she _______ all the documents.', opts: ['will prepare', 'will have prepared', 'will be preparing', 'prepares'], correct: 'B', exp: '📑 Hoàn thành trước tuần sau → Tương lai Hoàn thành.' },
-            { q: '12. By 6 PM, I _______ for 8 hours straight.', opts: ['will work', 'will have worked', 'will have been working', 'will be working'], correct: 'C', exp: '⏰ Nhấn mạnh thời gian làm việc đến 6h → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '13. The train _______ by the time we get to the station.', opts: ['will leave', 'will have left', 'will be leaving', 'leaves'], correct: 'B', exp: '🚂 Hoàn thành trước khi đến ga → Tương lai Hoàn thành.' },
-            { q: '14. By the end of this year, my parents _______ for 30 years.', opts: ['will be married', 'will have been married', 'will have been marrying', 'will marry'], correct: 'B', exp: '💑 Hoàn thành trước cuối năm → Tương lai Hoàn thành.' },
-            { q: '15. I _______ this book by next Friday.', opts: ['will read', 'will have read', 'will be reading', 'read'], correct: 'B', exp: '📖 Hoàn thành trước thứ Sáu → Tương lai Hoàn thành.' },
-            { q: '16. By 2050, many species _______ extinct.', opts: ['will become', 'will have become', 'will be becoming', 'become'], correct: 'B', exp: '🦏 Hoàn thành trước năm 2050 → Tương lai Hoàn thành.' },
-            { q: '17. She _______ for 10 hours by the time she finishes.', opts: ['will study', 'will have been studying', 'will be studying', 'studies'], correct: 'B', exp: '📚 Nhấn mạnh thời gian học → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '18. By the end of the month, we _______ all the reports.', opts: ['will submit', 'will have submitted', 'will be submitting', 'submit'], correct: 'B', exp: '📊 Hoàn thành trước cuối tháng → Tương lai Hoàn thành.' },
-            { q: '19. He _______ here for 20 years by next May.', opts: ['will work', 'will have worked', 'will have been working', 'will be working'], correct: 'C', exp: '🏢 Nhấn mạnh thời gian làm việc → Tương lai Hoàn thành Tiếp diễn.' },
-            { q: '20. The play _______ by the time we arrive.', opts: ['will start', 'will have started', 'will be starting', 'starts'], correct: 'B', exp: '🎭 Hoàn thành trước khi đến → Tương lai Hoàn thành.' }
-        ],
+        tab2: {
+            title: "🔄 Tab 2: Viết lại câu tương đương",
+            desc: "Vận dụng đúng 5 công thức viết lại câu trong file lý thuyết: (1) <em>Present Continuous ⇔ have/has an arrangement to V</em>, (2) <em>be going to ⇔ intend(s)/plan(s) to V</em>, (3) <em>promise + will/won't ⇔ promise (not) to V</em>, (4) <em>Do you want/Would you like me to V? ⇔ Shall I V?</em>, (5) <em>will have V3/ed by + time ⇔ will V before + time</em>.",
+            type: "full",
+            questions: [
+                {
+                    prompt: "I'm meeting Emily tonight. <span class='tag-badge'>have an arrangement</span>",
+                    hint: "Gợi ý: I have an arrangement ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["i have an arrangement to meet emily tonight"],
+                    displayAnswer: "I have an arrangement to meet Emily tonight.",
+                    explanation: "Công thức 1: S + am/is/are + V-ing ⇔ S + have/has an arrangement to V."
+                },
+                {
+                    prompt: "She is seeing the doctor tomorrow morning. <span class='tag-badge'>has an arrangement</span>",
+                    hint: "Gợi ý: She has an arrangement ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["she has an arrangement to see the doctor tomorrow morning"],
+                    displayAnswer: "She has an arrangement to see the doctor tomorrow morning.",
+                    explanation: "Công thức 1: Chủ ngữ số ít 'She' dùng 'has an arrangement to see'."
+                },
+                {
+                    prompt: "They are flying to Hanoi next Monday. <span class='tag-badge'>have an arrangement</span>",
+                    hint: "Gợi ý: They have an arrangement ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["they have an arrangement to fly to hanoi next monday"],
+                    displayAnswer: "They have an arrangement to fly to Hanoi next Monday.",
+                    explanation: "Công thức 1: are flying → have an arrangement to fly."
+                },
+                {
+                    prompt: "She is going to buy a new car. <span class='tag-badge'>intend</span>",
+                    hint: "Gợi ý: She intends ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["she intends to buy a new car"],
+                    displayAnswer: "She intends to buy a new car.",
+                    explanation: "Công thức 2: S + am/is/are going to V ⇔ S + intend(s) to V."
+                },
+                {
+                    prompt: "We are going to open a coffee shop next year. <span class='tag-badge'>plan</span>",
+                    hint: "Gợi ý: We plan ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["we plan to open a coffee shop next year"],
+                    displayAnswer: "We plan to open a coffee shop next year.",
+                    explanation: "Công thức 2: are going to open → plan to open."
+                },
+                {
+                    prompt: "They are going to study abroad in 2027. <span class='tag-badge'>intend</span>",
+                    hint: "Gợi ý: They intend ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["they intend to study abroad in 2027"],
+                    displayAnswer: "They intend to study abroad in 2027.",
+                    explanation: "Công thức 2: are going to study → intend to study."
+                },
+                {
+                    prompt: "I promise I won't tell anyone. <span class='tag-badge'>promise not to</span>",
+                    hint: "Gợi ý: I promise not ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["i promise not to tell anyone"],
+                    displayAnswer: "I promise not to tell anyone.",
+                    explanation: "Công thức 3: promise + S + won't + V ⇔ promise not to V."
+                },
+                {
+                    prompt: "I promise to return the book tomorrow. <span class='tag-badge'>promise I will</span>",
+                    hint: "Gợi ý: I promise I ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["i promise i will return the book tomorrow", "i promise i'll return the book tomorrow"],
+                    displayAnswer: "I promise I will return the book tomorrow.",
+                    explanation: "Công thức 3 (ngược lại): promise to V ⇔ promise + S + will + V."
+                },
+                {
+                    prompt: "Do you want me to shut the door? <span class='tag-badge'>Shall I</span>",
+                    hint: "Gợi ý: Shall I ...",
+                    placeholder: "Viết lại câu hỏi hoàn chỉnh...",
+                    answers: ["shall i shut the door"],
+                    displayAnswer: "Shall I shut the door?",
+                    explanation: "Công thức 4: Do you want me to V? ⇔ Shall I V?"
+                },
+                {
+                    prompt: "Would you like me to carry your bag? <span class='tag-badge'>Shall I</span>",
+                    hint: "Gợi ý: Shall I ...",
+                    placeholder: "Viết lại câu hỏi hoàn chỉnh...",
+                    answers: ["shall i carry your bag"],
+                    displayAnswer: "Shall I carry your bag?",
+                    explanation: "Công thức 4: Would you like me to V? ⇔ Shall I V?"
+                },
+                {
+                    prompt: "I will have finished the report by Friday. <span class='tag-badge'>before Friday</span>",
+                    hint: "Gợi ý: I will finish ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["i will finish the report before friday", "i'll finish the report before friday"],
+                    displayAnswer: "I will finish the report before Friday.",
+                    explanation: "Công thức 5: will have V3/ed by + time ⇔ will V before + time."
+                },
+                {
+                    prompt: "She will have left the office by 5 p.m. <span class='tag-badge'>before 5 p.m.</span>",
+                    hint: "Gợi ý: She will leave ...",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["she will leave the office before 5 p.m", "she will leave the office before 5 p.m.", "she'll leave the office before 5 p.m", "she will leave the office before 5 pm", "she'll leave the office before 5 pm"],
+                    displayAnswer: "She will leave the office before 5 p.m.",
+                    explanation: "Công thức 5: will have left by 5 p.m. ⇔ will leave before 5 p.m."
+                }
+            ]
+        },
 
-        // TAB 3: 30 câu - Be going to, Present Continuous, Shall (xáo trộn)
-        tab3: [
-            { q: '1. I\'ve been saving money for months. I _______ a new laptop.', opts: ["'m going to buy", "'ll buy", 'buy', "'m buying"], correct: 'A', exp: '💻 Đã có ý định từ trước (để dành tiền) → Be going to.' },
-            { q: '2. I _______ the dentist at 3 PM on Friday. I\'ve already made an appointment.', opts: ['will see', 'see', 'am going to see', 'am seeing'], correct: 'D', exp: '🦷 Đã đặt lịch hẹn cụ thể → Present Continuous (tương lai).' },
-            { q: '3. Look at those black clouds! It _______ rain.', opts: ["'s going to", 'will', 'is', 'is raining'], correct: 'A', exp: '☁️ Dự đoán dựa trên dấu hiệu thực tế → Be going to.' },
-            { q: '4. My sister _______ abroad next year. She\'s already applied to universities.', opts: ['is going to study', 'will study', 'studies', 'is studying'], correct: 'A', exp: '🎓 Đã nộp đơn → đã có ý định → Be going to.' },
-            { q: '5. We _______ to the beach this weekend. We\'ve booked the hotel.', opts: ['will go', 'are going to go', 'go', 'are going'], correct: 'D', exp: '🏖️ Đã đặt khách sạn → sự sắp xếp cụ thể → Present Continuous.' },
-            { q: '6. The economy is very unstable. Many people _______ their jobs.', opts: ['will lose', 'are going to lose', 'lose', 'are losing'], correct: 'B', exp: '📉 Dựa trên dấu hiệu thực tế (kinh tế bất ổn) → Be going to.' },
-            { q: '7. I _______ my grandmother next Sunday. I\'ve already bought the train ticket.', opts: ['will visit', 'am going to visit', 'visit', 'am visiting'], correct: 'D', exp: '👵 Đã mua vé → sự sắp xếp cụ thể → Present Continuous.' },
-            { q: '8. I\'ve decided that I _______ a new language this year.', opts: ["'m going to learn", "'ll learn", 'learn', "'m learning"], correct: 'A', exp: '📚 Đã quyết định (ý định) → Be going to.' },
-            { q: '9. She _______ her new job next Monday. Everything is ready.', opts: ['will start', 'is going to start', 'starts', 'is starting'], correct: 'D', exp: '💼 Sự sắp xếp cụ thể → Present Continuous.' },
-            { q: '10. The economic situation looks bad. Many people _______ their jobs.', opts: ['are going to lose', 'will lose', 'lose', 'are losing'], correct: 'A', exp: '📈 Dựa trên dấu hiệu thực tế → Be going to.' },
-            { q: '11. _______ I help you with your luggage?', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '🧳 Đề nghị giúp đỡ → Shall I.' },
-            { q: '12. _______ we go to the park this afternoon?', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '🌳 Đề xuất hoạt động cho nhóm → Shall we.' },
-            { q: '13. "It\'s too cold in here." - "_______ I turn on the heater?"', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '🔥 Đề nghị giúp đỡ → Shall I.' },
-            { q: '14. What time _______ we meet tomorrow morning?', opts: ['will', 'shall', 'do', 'are'], correct: 'B', exp: '🕐 Hỏi ý kiến nhóm → Shall we.' },
-            { q: '15. "I\'m not sure what to wear." - "_______ I choose an outfit for you?"', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '👗 Đề nghị giúp đỡ → Shall I.' },
-            { q: '16. _______ we order pizza for dinner tonight?', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '🍕 Đề xuất ý tưởng cho nhóm → Shall we.' },
-            { q: '17. "I can\'t solve this math problem." - "_______ I explain it again?"', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '📖 Đề nghị giải thích lại → Shall I.' },
-            { q: '18. _______ we invite Tom to the party? He would love it.', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '🎉 Đề xuất mời ai đó → Shall we.' },
-            { q: '19. "The room is so messy." - "_______ I clean it up?"', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '🧹 Đề nghị dọn dẹp → Shall I.' },
-            { q: '20. _______ we go to the cinema instead of staying home?', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '🎬 Đề xuất đi xem phim → Shall we.' },
-            { q: '21. I _______ a new car next month. I\'ve been saving for it.', opts: ["'m going to buy", "'ll buy", 'buy', "'m buying"], correct: 'A', exp: '🚗 Đã có ý định từ trước → Be going to.' },
-            { q: '22. We _______ a party this Saturday. We\'ve already sent the invitations.', opts: ['will have', 'are going to have', 'have', 'are having'], correct: 'D', exp: '🎉 Đã gửi thiệp → sự sắp xếp cụ thể → Present Continuous.' },
-            { q: '23. Look at those dark clouds! It _______ rain soon.', opts: ['is going to', 'will', 'is', 'rains'], correct: 'A', exp: '⛈️ Dấu hiệu thực tế → Be going to.' },
-            { q: '24. They _______ a new house next year. They\'ve already talked to the bank.', opts: ['will buy', 'are going to buy', 'buy', 'are buying'], correct: 'B', exp: '🏡 Đã có ý định (nói chuyện với ngân hàng) → Be going to.' },
-            { q: '25. _______ I close the window? It\'s a bit cold.', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '❄️ Đề nghị giúp đỡ → Shall I.' },
-            { q: '26. She _______ to the doctor tomorrow. She already has an appointment.', opts: ['will go', 'is going to go', 'goes', 'is going'], correct: 'D', exp: '🏥 Đã có lịch hẹn → Present Continuous.' },
-            { q: '27. _______ we start the meeting now? Everyone is here.', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '💼 Đề xuất bắt đầu → Shall we.' },
-            { q: '28. I feel really tired. I _______ to bed early tonight.', opts: ["'m going to go", "'ll go", 'go', "'m going"], correct: 'A', exp: '😴 Quyết định dựa trên cảm giác hiện tại → Be going to.' },
-            { q: '29. We _______ to the museum this weekend. We\'ve already booked the tour.', opts: ['will go', 'are going to go', 'go', 'are going'], correct: 'D', exp: '🏛️ Đã đặt tour → sự sắp xếp cụ thể → Present Continuous.' },
-            { q: '30. "I\'m so hungry." - "_______ I make you a sandwich?"', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '🥪 Đề nghị giúp đỡ → Shall I.' }
-        ],
+        tab3: {
+            title: "🧩 Tab 3: Sắp xếp từ thành câu hoàn chỉnh",
+            desc: "Click vào các <strong>chip từ</strong> bên dưới để điền nhanh (hoặc tự gõ trực tiếp vào ô input) sao cho tạo thành câu hoàn chỉnh đúng ngữ pháp.",
+            type: "reorder",
+            questions: [
+                {
+                    words: ["will call", "you", "as soon as", "I", "get home", "I", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["i will call you as soon as i get home", "i'll call you as soon as i get home"],
+                    displayAnswer: "I will call you as soon as I get home.",
+                    explanation: "Mệnh đề chính dùng 'will call', mệnh đề thời gian 'as soon as' dùng hiện tại đơn 'get home'."
+                },
+                {
+                    words: ["the beach", "next week", "will be lying", "This time", "on", "we", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["this time next week we will be lying on the beach", "this time next week, we will be lying on the beach", "this time next week we'll be lying on the beach"],
+                    displayAnswer: "This time next week, we will be lying on the beach.",
+                    explanation: "Trạng ngữ 'This time next week' đặt đầu câu, theo sau là Tương lai tiếp diễn 'will be lying'."
+                },
+                {
+                    words: ["finished", "will have", "By next Friday", "I", "the report", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["by next friday i will have finished the report", "by next friday, i will have finished the report", "by next friday i'll have finished the report"],
+                    displayAnswer: "By next Friday, I will have finished the report.",
+                    explanation: "Mốc 'By next Friday' đi với Tương lai hoàn thành 'will have finished'."
+                },
+                {
+                    words: ["start", "The movie", "about to", "is", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["the movie is about to start"],
+                    displayAnswer: "The movie is about to start.",
+                    explanation: "Cấu trúc 'be about to + V' diễn tả hành động sắp sửa xảy ra ngay."
+                },
+                {
+                    words: ["miss", "the bus", "Unless", "you", "will", "hurry", "you", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["unless you hurry you will miss the bus", "unless you hurry, you will miss the bus", "unless you hurry you'll miss the bus"],
+                    displayAnswer: "Unless you hurry, you will miss the bus.",
+                    explanation: "Cấu trúc 'Unless + S + V (hiện tại đơn), S + will + V'."
+                },
+                {
+                    words: ["arrive", "due to", "The train", "at 10 a.m.", "is", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["the train is due to arrive at 10 a.m", "the train is due to arrive at 10 a.m.", "the train is due to arrive at 10 am"],
+                    displayAnswer: "The train is due to arrive at 10 a.m.",
+                    explanation: "Cấu trúc 'be due to + V' diễn tả lịch trình/dự kiến."
+                },
+                {
+                    words: ["go", "we", "now", "Shall", "?"],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["shall we go now"],
+                    displayAnswer: "Shall we go now?",
+                    explanation: "Câu đề xuất/gợi ý dùng 'Shall we + V?'."
+                },
+                {
+                    words: ["succeed", "He", "is", "bound to", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["he is bound to succeed", "he's bound to succeed"],
+                    displayAnswer: "He is bound to succeed.",
+                    explanation: "Cấu trúc 'be bound to + V' = chắc chắn sẽ xảy ra."
+                },
+                {
+                    words: ["stay", "at home", "If", "it rains", "I", "will", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["if it rains i will stay at home", "if it rains, i will stay at home", "if it rains i'll stay at home"],
+                    displayAnswer: "If it rains, I will stay at home.",
+                    explanation: "Câu điều kiện loại 1: If + S + V(s/es), S + will + V."
+                },
+                {
+                    words: ["been working", "here", "By December", "for 10 years", "I", "will have", "."],
+                    placeholder: "Gõ hoặc click các chip từ để ghép câu...",
+                    answers: ["by december i will have been working here for 10 years", "by december, i will have been working here for 10 years", "by december i'll have been working here for 10 years"],
+                    displayAnswer: "By December, I will have been working here for 10 years.",
+                    explanation: "Tương lai hoàn thành tiếp diễn: By December, I will have been working here for 10 years."
+                }
+            ]
+        },
 
-        // TAB 4: 30 câu tổng hợp (xáo trộn tất cả)
-        tab4: [
-            { q: '1. By the time you arrive, I _______ the dinner.', opts: ['will have cooked', 'will cook', 'will be cooking', 'cook'], correct: 'A', exp: '🍳 Tương lai Hoàn thành: hoàn thành trước một thời điểm.' },
-            { q: '2. I _______ to the dentist on Thursday. I\'ve already made an appointment.', opts: ['am going', 'go', 'will go', 'shall go'], correct: 'A', exp: '🦷 Present Continuous: kế hoạch đã sắp xếp.' },
-            { q: '3. Look at those black clouds! It _______.', opts: ["'s going to rain", 'will rain', 'rains', "'s raining"], correct: 'A', exp: '☁️ Be going to: dự đoán dựa trên dấu hiệu thực tế.' },
-            { q: '4. I promise I _______ be late again.', opts: ["am not going to", "won't", "don't", 'am not'], correct: 'B', exp: '🤝 Will: lời hứa.' },
-            { q: '5. At this time tomorrow, I _______ on a plane to Paris.', opts: ['will sit', 'am sitting', 'sit', 'will be sitting'], correct: 'D', exp: '✈️ Tương lai Tiếp diễn: hành động đang xảy ra tại thời điểm cụ thể.' },
-            { q: '6. By 2050, robots _______ most of the housework.', opts: ['will do', 'will have done', 'will be doing', 'are going to do'], correct: 'B', exp: '🤖 Tương lai Hoàn thành: hoàn thành trước năm 2050.' },
-            { q: '7. We _______ to Japan, but we changed our minds.', opts: ['were going to travel', 'are going to travel', 'will travel', 'would travel'], correct: 'A', exp: '🇯🇵 Was/Were going to: dự định trong quá khứ không thành.' },
-            { q: '8. _______ I help you with your luggage?', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '🧳 Shall I: đề nghị giúp đỡ.' },
-            { q: '9. She _______ her report by 5 p.m. today.', opts: ['will be finishing', 'is finishing', 'will finish', 'will have finished'], correct: 'D', exp: '📄 Tương lai Hoàn thành: hoàn thành trước 5h.' },
-            { q: '10. I _______ a new car next month. I\'ve been saving for it.', opts: ["'m going to buy", "'ll buy", 'buy', "'m buying"], correct: 'A', exp: '🚗 Be going to: ý định đã có từ trước.' },
-            { q: '11. The train _______ at 8 p.m. sharp.', opts: ['leaves', 'will leave', 'is leaving', 'will have left'], correct: 'A', exp: '🚂 Hiện tại Đơn: lịch trình cố định.' },
-            { q: '12. By next year, I _______ English for 10 years.', opts: ['will study', 'will have been studying', 'will have studied', 'will be studying'], correct: 'B', exp: '📚 TL Hoàn thành Tiếp diễn: nhấn mạnh khoảng thời gian.' },
-            { q: '13. Don\'t call me between 7 and 8 – I _______ dinner then.', opts: ['will have', 'will be having', 'have', 'am having'], correct: 'B', exp: '🍽️ Tương lai Tiếp diễn: hành động đang diễn ra trong khoảng thời gian.' },
-            { q: '14. They _______ buy a house, but they decided to rent instead.', opts: ['were going to', 'are going to', 'will', 'would'], correct: 'A', exp: '🏠 Was/Were going to: dự định trong quá khứ không thành.' },
-            { q: '15. _______ we invite Sarah to the party? She would love it.', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '🎉 Shall we: đề xuất với nhóm.' },
-            { q: '16. By the end of this month, they _______ in this house for 20 years.', opts: ['will live', 'will have been living', 'will have lived', 'will be living'], correct: 'B', exp: '🏠 TL Hoàn thành Tiếp diễn: nhấn mạnh khoảng thời gian.' },
-            { q: '17. A: "I\'m so tired." B: "I _______ you a cup of coffee."', opts: ["'m going to make", 'make', "'ll make", 'am making'], correct: 'C', exp: '☕ Will: quyết định tức thời tại thời điểm nói.' },
-            { q: '18. I _______ my grandmother this weekend. I\'ve already bought the bus ticket.', opts: ['will visit', 'am going to visit', 'visit', 'am visiting'], correct: 'D', exp: '👵 Present Continuous: kế hoạch đã sắp xếp.' },
-            { q: '19. I think the new restaurant _______ very successful.', opts: ['is going to be', 'will be', 'is', 'shall be'], correct: 'B', exp: '💭 Will: dự đoán dựa trên suy nghĩ cá nhân.' },
-            { q: '20. She _______ not help me with the project. She\'s too busy.', opts: ['is', 'is going to', 'is being', 'will'], correct: 'D', exp: '❌ Will not: từ chối.' },
-            { q: '21. The movie _______ by the time we get to the cinema.', opts: ['will start', 'will have started', 'will be starting', 'starts'], correct: 'B', exp: '🎬 Tương lai Hoàn thành: hoàn thành trước khi đến.' },
-            { q: '22. We _______ to the beach this weekend. We\'ve booked the hotel.', opts: ['will go', 'are going to go', 'go', 'are going'], correct: 'D', exp: '🏖️ Present Continuous: kế hoạch đã sắp xếp (đặt khách sạn).' },
-            { q: '23. She _______ call you, but she forgot her phone.', opts: ['is going to', 'was going to', 'will', 'would'], correct: 'B', exp: '📱 Was going to: dự định trong quá khứ không thành.' },
-            { q: '24. _______ I open the window? It\'s stuffy in here.', opts: ['Shall', 'Will', 'Can', 'Should'], correct: 'A', exp: '🪟 Shall I: đề nghị giúp đỡ.' },
-            { q: '25. By 2030, most cars _______ electric.', opts: ['will be', 'will have been', 'will have been being', 'are'], correct: 'A', exp: '🚗 Will: dự đoán cho tương lai.' },
-            { q: '26. I _______ study law, but I chose business instead.', opts: ['was going to', 'am going to', 'will', 'would'], correct: 'A', exp: '⚖️ Was going to: dự định trong quá khứ không thành.' },
-            { q: '27. The conference _______ at 9 AM sharp. Don\'t be late!', opts: ['is starting', 'will start', 'is going to start', 'starts'], correct: 'D', exp: '📅 Hiện tại Đơn: lịch trình cố định.' },
-            { q: '28. By the time we reach the top, we _______ for 3 hours.', opts: ['will climb', 'will have been climbing', 'will be climbing', 'climb'], correct: 'B', exp: '🧗 TL Hoàn thành Tiếp diễn: nhấn mạnh khoảng thời gian.' },
-            { q: '29. _______ we go to the park this afternoon?', opts: ['Will', 'Shall', 'Can', 'Should'], correct: 'B', exp: '🌳 Shall we: đề xuất với nhóm.' },
-            { q: '30. She _______ her new job next Monday. Everything is ready.', opts: ['will start', 'is going to start', 'starts', 'is starting'], correct: 'D', exp: '💼 Present Continuous: kế hoạch đã sắp xếp.' }
-        ]
+        tab4: {
+            title: "🛠️ Tab 4: Tìm và sửa lỗi sai",
+            desc: "Mỗi câu có 1 lỗi sai kinh điển (được gạch chân đỏ). Hãy gõ <strong>cụm từ đúng để sửa lỗi</strong> (hoặc viết lại <strong>cả câu đúng</strong> đều được chấp nhận).",
+            type: "full",
+            questions: [
+                {
+                    prompt: "The train <span class='error-word'>will leave</span> at 8 p.m. sharp every evening.",
+                    hint: "Gợi ý: Lịch trình tàu xe cố định.",
+                    placeholder: "Sửa 'will leave' hoặc viết lại cả câu...",
+                    answers: ["leaves", "the train leaves at 8 p.m. sharp every evening", "the train leaves at 8 pm sharp every evening"],
+                    displayAnswer: "leaves",
+                    explanation: "Lịch trình cố định dùng Hiện tại đơn ('leaves'), không dùng 'will'."
+                },
+                {
+                    prompt: "Look at those dark clouds! It <span class='error-word'>will rain</span> soon.",
+                    hint: "Gợi ý: Dự đoán có dấu hiệu thực tế trước mắt.",
+                    placeholder: "Sửa 'will rain' hoặc viết lại cả câu...",
+                    answers: ["is going to rain", "'s going to rain", "look at those dark clouds it is going to rain soon"],
+                    displayAnswer: "is going to rain",
+                    explanation: "Dự đoán dựa trên căn cứ thực tế hiện tại (mây đen) → dùng 'is going to rain'."
+                },
+                {
+                    prompt: "By next year, I <span class='error-word'>will be knowing</span> him for 10 years.",
+                    hint: "Gợi ý: 'know' là động từ trạng thái (stative verb).",
+                    placeholder: "Sửa cụm từ hoặc viết lại cả câu...",
+                    answers: ["will have known", "'ll have known", "by next year i will have known him for 10 years"],
+                    displayAnswer: "will have known",
+                    explanation: "Không dùng tiếp diễn với động từ tĩnh 'know'. Có 'By next year... for 10 years' → dùng 'will have known'."
+                },
+                {
+                    prompt: "This time tomorrow, she <span class='error-word'>will be liking</span> the new city.",
+                    hint: "Gợi ý: 'like' là động từ trạng thái (stative verb).",
+                    placeholder: "Sửa cụm từ hoặc viết lại cả câu...",
+                    answers: ["will like", "'ll like", "this time tomorrow she will like the new city"],
+                    displayAnswer: "will like",
+                    explanation: "Không dùng Tương lai tiếp diễn với động từ tĩnh 'like' → dùng Tương lai đơn 'will like'."
+                },
+                {
+                    prompt: "When I <span class='error-word'>will finish</span> work, I will call you.",
+                    hint: "Gợi ý: Mệnh đề thời gian bắt đầu bằng 'When'.",
+                    placeholder: "Sửa 'will finish' hoặc viết lại cả câu...",
+                    answers: ["finish", "when i finish work i will call you", "when i finish work, i will call you"],
+                    displayAnswer: "finish",
+                    explanation: "Trong mệnh đề thời gian (when/as soon as/until/before/after), LUÔN dùng Hiện tại đơn ('finish')."
+                },
+                {
+                    prompt: "I will wait here until you <span class='error-word'>will come</span> back.",
+                    hint: "Gợi ý: Mệnh đề thời gian bắt đầu bằng 'until'.",
+                    placeholder: "Sửa 'will come' hoặc viết lại cả câu...",
+                    answers: ["come", "i will wait here until you come back"],
+                    displayAnswer: "come",
+                    explanation: "Sau 'until' dùng Hiện tại đơn ('come'), không dùng 'will come'."
+                },
+                {
+                    prompt: "As soon as she <span class='error-word'>will arrive</span>, we will start the meeting.",
+                    hint: "Gợi ý: Mệnh đề thời gian 'As soon as' + chủ ngữ 'she'.",
+                    placeholder: "Sửa 'will arrive' hoặc viết lại cả câu...",
+                    answers: ["arrives", "as soon as she arrives we will start the meeting"],
+                    displayAnswer: "arrives",
+                    explanation: "Sau 'As soon as' dùng Hiện tại đơn. Chủ ngữ 'she' số ít → 'arrives'."
+                },
+                {
+                    prompt: "The movie is about <span class='error-word'>starting</span> in a few seconds.",
+                    hint: "Gợi ý: Cấu trúc be about to + ?",
+                    placeholder: "Sửa 'starting' hoặc viết lại cả câu...",
+                    answers: ["to start", "the movie is about to start in a few seconds"],
+                    displayAnswer: "to start",
+                    explanation: "Cấu trúc đúng là 'be about to + V nguyên mẫu' → 'is about to start'."
+                },
+                {
+                    prompt: "He is bound <span class='error-word'>succeeding</span> with that great attitude.",
+                    hint: "Gợi ý: Cấu trúc be bound to + ?",
+                    placeholder: "Sửa 'succeeding' hoặc viết lại cả câu...",
+                    answers: ["to succeed", "he is bound to succeed with that great attitude"],
+                    displayAnswer: "to succeed",
+                    explanation: "Cấu trúc đúng là 'be bound to + V nguyên mẫu' → 'is bound to succeed'."
+                },
+                {
+                    prompt: "It is likely <span class='error-word'>raining</span> tomorrow afternoon.",
+                    hint: "Gợi ý: Cấu trúc be likely to + ?",
+                    placeholder: "Sửa 'raining' hoặc viết lại cả câu...",
+                    answers: ["to rain", "it is likely to rain tomorrow afternoon"],
+                    displayAnswer: "to rain",
+                    explanation: "Cấu trúc đúng là 'be likely to + V nguyên mẫu' → 'is likely to rain'."
+                },
+                {
+                    prompt: "The flight is due <span class='error-word'>landing</span> at 6 p.m.",
+                    hint: "Gợi ý: Cấu trúc be due to + ?",
+                    placeholder: "Sửa 'landing' hoặc viết lại cả câu...",
+                    answers: ["to land", "the flight is due to land at 6 p.m.", "the flight is due to land at 6 pm"],
+                    displayAnswer: "to land",
+                    explanation: "Cấu trúc đúng là 'be due to + V nguyên mẫu' → 'is due to land'."
+                },
+                {
+                    prompt: "By 8 p.m., I <span class='error-word'>will have working</span> for 10 hours.",
+                    hint: "Gợi ý: Thiếu từ gì trong công thức Tương lai hoàn thành tiếp diễn?",
+                    placeholder: "Sửa cụm từ hoặc viết lại cả câu...",
+                    answers: ["will have been working", "'ll have been working", "by 8 p.m. i will have been working for 10 hours"],
+                    displayAnswer: "will have been working",
+                    explanation: "Công thức Tương lai hoàn thành tiếp diễn là 'will have been + V-ing' (thiếu 'been')."
+                }
+            ]
+        },
+
+        tab5: {
+            title: "🚀 Tab 5: Cấu trúc mở rộng & Điều kiện / Mệnh đề thời gian",
+            desc: "Điền từ/cụm từ phù hợp vào chỗ trống: <strong>may / might / could / should / shall</strong>, <strong>be about to</strong>, <strong>be due to</strong>, <strong>be bound to</strong>, <strong>be likely to</strong>, <strong>be to</strong>, <strong>unless</strong>, hoặc <strong>động từ ở Hiện tại đơn</strong>.",
+            type: "input",
+            questions: [
+                {
+                    prompt: "I'm not sure yet, but I ____ go to the party tonight. (khả năng không chắc chắn)",
+                    tag: "Modal Verb",
+                    placeholder: "may / might / could...",
+                    answers: ["may", "might"],
+                    displayAnswer: "may / might",
+                    explanation: "'may / might + V' diễn tả khả năng có thể xảy ra nhưng không chắc chắn."
+                },
+                {
+                    prompt: "It ____ snow later, though the chance is very small. (khả năng rất ít)",
+                    tag: "Modal Verb",
+                    placeholder: "may / might / could...",
+                    answers: ["could", "might"],
+                    displayAnswer: "could / might",
+                    explanation: "'could + V' diễn tả khả năng có thể xảy ra, thường ít chắc chắn hơn may/might."
+                },
+                {
+                    prompt: "You look very pale. You ____ see a doctor. (lời khuyên)",
+                    tag: "Modal Verb",
+                    placeholder: "Nhập 1 từ...",
+                    answers: ["should"],
+                    displayAnswer: "should",
+                    explanation: "'should + V' dùng để đưa ra lời khuyên nên làm gì."
+                },
+                {
+                    prompt: "____ we go out for dinner tonight? (đề nghị/gợi ý với we)",
+                    tag: "Modal Verb",
+                    placeholder: "Nhập 1 từ...",
+                    answers: ["shall"],
+                    displayAnswer: "Shall",
+                    explanation: "'Shall we + V?' dùng để đưa ra lời đề nghị hoặc gợi ý cho cả nhóm."
+                },
+                {
+                    prompt: "Hurry up! The train is ____ leave in 30 seconds! (sắp xảy ra ngay)",
+                    tag: "be about to",
+                    placeholder: "Nhập cụm từ...",
+                    answers: ["about to"],
+                    displayAnswer: "about to",
+                    explanation: "'be about to + V' diễn tả hành động sắp xảy ra ngay lập tức."
+                },
+                {
+                    prompt: "The flight is ____ arrive at 10 a.m. according to the timetable. (theo lịch trình)",
+                    tag: "be due to",
+                    placeholder: "Nhập cụm từ...",
+                    answers: ["due to"],
+                    displayAnswer: "due to",
+                    explanation: "'be due to + V' diễn tả sự việc theo lịch trình hoặc dự kiến."
+                },
+                {
+                    prompt: "She studied so hard that she is ____ pass the exam. (chắc chắn sẽ xảy ra)",
+                    tag: "be bound to",
+                    placeholder: "Nhập cụm từ...",
+                    answers: ["bound to"],
+                    displayAnswer: "bound to",
+                    explanation: "'be bound to + V' diễn tả điều chắc chắn sẽ xảy ra (có căn cứ)."
+                },
+                {
+                    prompt: "It is ____ rain tomorrow afternoon, so bring an umbrella. (có khả năng xảy ra)",
+                    tag: "be likely to",
+                    placeholder: "Nhập cụm từ...",
+                    answers: ["likely to"],
+                    displayAnswer: "likely to",
+                    explanation: "'be likely to + V' = có khả năng sẽ xảy ra."
+                },
+                {
+                    prompt: "The president is ____ visit Vietnam next month. (kế hoạch chính thức)",
+                    tag: "be to + V",
+                    placeholder: "Nhập 1 từ...",
+                    answers: ["to"],
+                    displayAnswer: "to",
+                    explanation: "'be to + V' dùng trong văn viết trang trọng/tin tức để nói về kế hoạch chính thức."
+                },
+                {
+                    prompt: "____ you hurry, you will miss the bus. (Trừ khi)",
+                    tag: "Điều kiện",
+                    placeholder: "Nhập 1 từ...",
+                    answers: ["unless"],
+                    displayAnswer: "Unless",
+                    explanation: "'Unless' có nghĩa là 'trừ khi' (nếu không)."
+                },
+                {
+                    prompt: "I will stay here until you ____ (come) back.",
+                    tag: "Mệnh đề thời gian",
+                    placeholder: "Chia động từ...",
+                    answers: ["come"],
+                    displayAnswer: "come",
+                    explanation: "Trong mệnh đề thời gian sau 'until', ta dùng Hiện tại đơn ('come')."
+                },
+                {
+                    prompt: "If it ____ (rain) tomorrow, we will stay at home.",
+                    tag: "Điều kiện loại 1",
+                    placeholder: "Chia động từ...",
+                    answers: ["rains"],
+                    displayAnswer: "rains",
+                    explanation: "Câu điều kiện loại 1: mệnh đề If chia Hiện tại đơn ('it rains')."
+                }
+            ]
+        }
     };
 
-    // ============ HÀM KHỞI TẠO QUIZ ============
-    function renderQuiz(formId, questions) {
-        const form = document.getElementById(formId);
-        if (!form) return;
-        let html = '';
-        questions.forEach((item, index) => {
-            const qNum = index + 1;
-            html += `
-                <div class="question" data-correct="${item.correct}">
-                    <p class="question-text">${qNum}. ${item.q}</p>
-                    <div class="options-route">
-                        ${item.opts.map((opt, idx) => {
-                            const val = String.fromCharCode(65 + idx);
-                            return `
-                                <label class="option-label">
-                                    <input type="radio" name="q${qNum}" value="${val}">
-                                    ${opt}
-                                </label>
-                            `;
-                        }).join('')}
-                    </div>
-                    <div class="explanation">${item.exp}</div>
-                </div>
-            `;
-        });
-        form.innerHTML = html;
+    // =========================================================================
+    // 2. HÀM CHUẨN HÓA ĐÁP ÁN THÔNG MINH
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
     }
 
-    // ============ HÀM CHẤM QUIZ ============
-    function checkQuiz(formId, resultId) {
-        const form = document.getElementById(formId);
-        const resultDiv = document.getElementById(resultId);
-        if (!form || !resultDiv) return;
+    function expandContractions(str) {
+        return str
+            .replace(/\bwon't\b/g, "will not")
+            .replace(/\b'll\b/g, " will")
+            .replace(/\bi'm\b/g, "i am")
+            .replace(/\byou're\b/g, "you are")
+            .replace(/\bwe're\b/g, "we are")
+            .replace(/\bthey're\b/g, "they are")
+            .replace(/\bhe's\b/g, "he is")
+            .replace(/\bshe's\b/g, "she is")
+            .replace(/\bit's\b/g, "it is")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
 
-        const questions = form.querySelectorAll('.question');
-        let total = questions.length;
-        let correct = 0;
+    function isAnswerMatch(userInput, acceptedAnswers) {
+        const normUser = normalizeText(userInput);
+        if (!normUser) return false;
+        const expUser = expandContractions(normUser);
+        return acceptedAnswers.some(ans => {
+            const normAns = normalizeText(ans);
+            const expAns = expandContractions(normAns);
+            return normUser === normAns || expUser === expAns;
+        });
+    }
 
-        questions.forEach((q) => {
-            const correctVal = q.getAttribute('data-correct');
-            const inputs = q.querySelectorAll('input[type="radio"]');
-            let selected = null;
-            inputs.forEach(input => {
-                if (input.checked) selected = input;
-            });
-            const explanation = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.option-label');
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
 
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (explanation) explanation.style.display = 'block';
+    // Lưu thứ tự câu hỏi độc lập cho từng tab
+    const tabState = {};
+    Object.keys(TABS_DATA).forEach(tabId => {
+        tabState[tabId] = TABS_DATA[tabId].questions.map((_, idx) => idx);
+    });
 
-            if (selected) {
-                if (selected.value === correctVal) {
-                    correct++;
-                    selected.parentElement.classList.add('correct');
-                } else {
-                    selected.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
-                }
-            } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
-                    }
-                });
+    // =========================================================================
+    // 3. RENDER TỪNG TAB
+    // =========================================================================
+    function renderTab(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const order = tabState[tabId];
+
+        let questionsHtml = "";
+        order.forEach((origIdx, displayIdx) => {
+            const q = data.questions[origIdx];
+            const num = displayIdx + 1;
+
+            if (data.type === "input") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-top">
+                            <div class="q-label">
+                                <span class="q-num">${num}</span>
+                                ${q.prompt}
+                                ${q.tag ? `<span class="tag-badge">${q.tag}</span>` : ""}
+                            </div>
+                            <input type="text" class="answer-input" placeholder="${q.placeholder}" autocomplete="off">
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            } else if (data.type === "full") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-label">
+                            <span class="q-num">${num}</span>
+                            ${q.prompt}
+                        </div>
+                        ${q.hint ? `<div class="q-hint">💡 ${q.hint}</div>` : ""}
+                        <input type="text" class="answer-input full-width" placeholder="${q.placeholder}" autocomplete="off">
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            } else if (data.type === "reorder") {
+                const inputId = `reorder-${tabId}-${origIdx}`;
+                const chipsHtml = q.words
+                    .map(word => `<button type="button" class="word-chip" data-target="${inputId}" data-word="${word}">${word}</button>`)
+                    .join("");
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-label">
+                            <span class="q-num">${num}</span>
+                            Sắp xếp các từ thành câu hoàn chỉnh:
+                            <div class="word-bank">${chipsHtml}</div>
+                        </div>
+                        <input type="text" id="${inputId}" class="answer-input full-width" placeholder="${q.placeholder}" autocomplete="off">
+                        <div class="chip-helper">
+                            <span>Click chip từ để ghép nhanh hoặc tự gõ câu.</span>
+                            <button type="button" class="chip-clear-btn" data-target="${inputId}">Xóa ô này</button>
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
             }
         });
 
-        const percent = Math.round((correct / total) * 100);
-        let msg = '';
-        if (percent === 100) msg = '🏆 Xuất sắc! Bạn đã làm đúng tất cả!';
-        else if (percent >= 80) msg = '🌟 Rất tốt! Hãy xem lại những câu sai nhé!';
-        else if (percent >= 60) msg = '📖 Khá ổn! Xem lại lý thuyết để cải thiện!';
-        else msg = '💪 Đừng nản! Xem kỹ lý thuyết và thử lại!';
-
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `
-            📊 Kết quả: ${correct} / ${total} câu đúng (${percent}%)
-            <div class="detail">${msg}</div>
+        container.innerHTML = `
+            <div class="exercise-card">
+                <div class="ex-header">
+                    <div class="ex-title">${data.title}</div>
+                    <span class="ex-count">Tổng: ${data.questions.length} câu</span>
+                </div>
+                <div class="ex-desc">${data.desc}</div>
+                <div class="questions-list">
+                    ${questionsHtml}
+                </div>
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">
+                        <i class="fas fa-check-circle"></i> Kiểm tra đáp án
+                    </button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">
+                        <i class="fas fa-rotate-left"></i> Làm lại
+                    </button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">
+                        <i class="fas fa-shuffle"></i> Xáo trộn
+                    </button>
+                </div>
+                <div class="score-banner" id="score-${tabId}"></div>
+            </div>
         `;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Gắn sự kiện click cho các chip từ (Tab 3)
+        container.querySelectorAll(".word-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                const targetInput = document.getElementById(chip.getAttribute("data-target"));
+                const word = chip.getAttribute("data-word");
+                if (!targetInput) return;
+                const current = targetInput.value.trim();
+                if (word === "." || word === "?") {
+                    targetInput.value = current + word;
+                } else {
+                    targetInput.value = current ? `${current} ${word}` : word;
+                }
+                targetInput.focus();
+            });
+        });
+
+        container.querySelectorAll(".chip-clear-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const targetInput = document.getElementById(btn.getAttribute("data-target"));
+                if (targetInput) {
+                    targetInput.value = "";
+                    targetInput.focus();
+                }
+            });
+        });
     }
 
-    // ============ HÀM CHUYỂN TAB ============
-    function openTab(tabId) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
-        if (btn) btn.classList.add('active');
-    }
+    // =========================================================================
+    // 4. KIỂM TRA, LÀM LẠI, XÁO TRỘN (ĐỘC LẬP TỪNG TAB)
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const items = container.querySelectorAll(".question-item");
+        let correctCount = 0;
+        const total = items.length;
 
-    // ============ KHỞI TẠO TẤT CẢ QUIZ ============
-    renderQuiz('quizForm1', questionsData.tab1);
-    renderQuiz('quizForm2', questionsData.tab2);
-    renderQuiz('quizForm3', questionsData.tab3);
-    renderQuiz('quizForm4', questionsData.tab4);
+        items.forEach(item => {
+            const origIdx = Number(item.getAttribute("data-orig-idx"));
+            const q = data.questions[origIdx];
+            const inputEl = item.querySelector("input");
+            const feedback = item.querySelector(".q-feedback");
+
+            item.classList.remove("is-correct", "is-wrong");
+            feedback.classList.remove("show", "correct", "wrong");
+
+            if (isAnswerMatch(inputEl.value, q.answers)) {
+                correctCount++;
+                item.classList.add("is-correct");
+                feedback.classList.add("show", "correct");
+                feedback.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+            } else {
+                item.classList.add("is-wrong");
+                feedback.classList.add("show", "wrong");
+                feedback.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án đúng: <strong>${q.displayAnswer}</strong><br>📘 ${q.explanation}`;
+            }
+        });
+
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "score-banner show";
+        if (correctCount === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🎉 <strong>Xuất sắc!</strong> Bạn trả lời đúng <strong>${correctCount}/${total}</strong> câu ở tab này!`;
+        } else if (correctCount >= Math.ceil(total * 0.6)) {
+            banner.classList.add("good");
+            banner.innerHTML = `👏 <strong>Làm tốt lắm!</strong> Bạn đúng <strong>${correctCount}/${total}</strong> câu. Hãy xem giải thích ở các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correctCount}/${total}</strong> câu. Bấm <strong>Làm lại</strong> để luyện tập thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.resetTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => {
+            item.classList.remove("is-correct", "is-wrong");
+            const input = item.querySelector("input");
+            if (input) input.value = "";
+            const feedback = item.querySelector(".q-feedback");
+            if (feedback) {
+                feedback.className = "q-feedback";
+                feedback.innerHTML = "";
+            }
+        });
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "score-banner";
+            banner.innerHTML = "";
+        }
+    };
+
+    window.shuffleTab = function(tabId) {
+        tabState[tabId] = shuffleArray(tabState[tabId]);
+        renderTab(tabId);
+    };
+
+    // =========================================================================
+    // 5. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active-tab"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active-tab");
+        });
+    });
+
+    Object.keys(TABS_DATA).forEach(tabId => renderTab(tabId));
+})();
 </script>
 </body>
 </html>
