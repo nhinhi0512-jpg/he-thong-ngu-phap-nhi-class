@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài 18: Luyện tập Conditional & Wish | Anh Ngữ Toàn Diện</title>
+    <title>Bài 18: Luyện tập Conditional &amp; Wish | Lớp Tiếng Anh Cô Quỳnh Nhi</title>
     <style>
+        /* ----- Reset & Biến màu đồng bộ 18. conditional and wish sentence.html ----- */
         * {
             margin: 0;
             padding: 0;
@@ -22,6 +23,14 @@
             --dark: #1a4032;
             --gradient-start: #e0f0e6;
             --gradient-end: #b8dac8;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --border-soft: #cce0d4;
+            --correct-bg: #d9efe2;
+            --correct-border: #1f6d47;
+            --correct-text: #123c27;
+            --wrong-bg: #f6e1dc;
+            --wrong-border: #a54242;
+            --wrong-text: #6b2a2a;
         }
 
         body {
@@ -30,12 +39,15 @@
             background: linear-gradient(145deg, #e0f0e6 0%, #c5e0d2 40%, #aacbbe 100%);
             min-height: 100vh;
             margin: 0;
-            padding: 0;
+            padding: 0 0 28px;
+            color: var(--dark);
         }
 
+        /* ----- HEADER ----- */
         .master-header {
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -47,47 +59,57 @@
         }
 
         .nav-home {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: rgba(45, 122, 90, 0.10);
-            padding: 8px 20px;
+            padding: 9px 20px;
             border-radius: 60px;
             transition: all 0.2s ease;
             text-decoration: none;
             color: var(--primary);
             font-weight: 600;
+            font-size: 0.94rem;
         }
 
         .nav-home:hover {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             transform: translateY(-2px);
             box-shadow: 0 6px 14px rgba(45, 122, 90, 0.3);
         }
 
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: var(--primary);
-            transition: fill 0.2s;
+        .title-section {
+            text-align: center;
+            padding: 0.2rem 1rem;
         }
 
-        .nav-home:hover svg {
-            fill: white;
+        .title-section h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(45, 122, 90, 0.10);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+
+        .title-section .sub {
+            color: var(--dark);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 2px;
         }
 
         .nav-theory {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #2d7a5a, #1a4a3a);
-            padding: 8px 24px;
+            padding: 9px 24px;
             border-radius: 60px;
             text-decoration: none;
-            color: white;
+            color: #ffffff;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.94rem;
             transition: all 0.2s;
             box-shadow: 0 4px 10px rgba(45, 122, 90, 0.25);
         }
@@ -98,69 +120,57 @@
             box-shadow: 0 8px 18px rgba(45, 122, 90, 0.35);
         }
 
-        .title-section {
-            text-align: center;
-            padding: 0.3rem 1rem;
-        }
-
-        .title-section h1 {
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-shadow: 0 2px 4px rgba(45, 122, 90, 0.10);
-            letter-spacing: -0.3px;
-        }
-
-        .title-section .sub {
-            color: var(--dark);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
+        /* ----- CONTAINER ----- */
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1180px;
+            margin: 1.6rem auto 1.5rem;
             padding: 0 1.2rem;
         }
 
+        /* ----- TABS dạng pill ----- */
         .tabs {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(4px);
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-radius: 60px;
             padding: 8px 12px;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
             flex-wrap: wrap;
             border: 1px solid #aacbbe;
         }
 
         .tab-btn {
-            padding: 12px 24px;
+            flex: 1 1 auto;
+            min-width: 165px;
+            padding: 11px 16px;
             border: none;
             background: rgba(45, 122, 90, 0.08);
-            font-weight: bold;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 0.87rem;
             color: var(--primary);
             cursor: pointer;
             border-radius: 40px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
+            font-family: inherit;
         }
 
-        .tab-btn:hover {
-            background: rgba(45, 122, 90, 0.20);
+        .tab-btn:hover:not(.active) {
+            background: rgba(45, 122, 90, 0.18);
             transform: translateY(-2px);
         }
 
         .tab-btn.active {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             box-shadow: 0 6px 12px rgba(45, 122, 90, 0.25);
         }
 
         .tab-content {
             display: none;
-            animation: fadeSlide 0.4s ease;
+            animation: fadeSlide 0.32s ease;
         }
 
         .tab-content.active {
@@ -168,1639 +178,990 @@
         }
 
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(10px);}
-            to { opacity: 1; transform: translateY(0);}
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ----- CARD CONTAINER ----- */
         .quiz-container {
-            background: rgba(255, 255, 255, 0.92);
+            background: var(--card-bg);
             backdrop-filter: blur(4px);
             border-radius: 32px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(45, 122, 90, 0.12);
-            border: 1px solid #cce0d4;
-        }
-
-        h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 1rem;
-        }
-
-        .question {
-            background: #f3faf6;
-            border-radius: 24px;
-            padding: 1.2rem;
             margin-bottom: 1.5rem;
-            border: 1px solid #cce0d4;
-            transition: all 0.2s;
+            box-shadow: 0 20px 35px -12px rgba(45, 122, 90, 0.12);
+            border: 1px solid var(--border-soft);
         }
 
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-        }
-
-        .option-label {
+        .card-header-row {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
             gap: 12px;
-            background: #ecf6f0;
-            padding: 10px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
+            margin-bottom: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px dashed #b8d4c4;
         }
 
-        .option-label:hover {
-            background: #d8ebe0;
-            transform: scale(0.98);
-        }
-
-        .option-label input {
+        .card-header-row h2 {
+            color: var(--primary);
+            border-left: 6px solid var(--secondary);
+            padding-left: 14px;
+            font-size: 1.32rem;
             margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
         }
 
-        .correct {
-            background: #c2e0d0 !important;
-            border-color: var(--success) !important;
-            color: #143e28;
+        .count-badge {
+            background: var(--light);
+            color: var(--primary);
+            border: 1px solid #aacbbe;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
         }
 
-        .incorrect {
-            background: #f5d0d0 !important;
-            border-color: var(--danger) !important;
-            color: #752a2a;
+        .tab-desc {
+            background: var(--light);
+            border-left: 5px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.92rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.58;
         }
 
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #ecf6f0;
-            border-left: 4px solid var(--accent);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
+        /* ----- PROGRESS BAR ----- */
+        .progress-wrap {
+            margin-bottom: 1.4rem;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, #2d7a5a, #1a4a3a);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(45, 122, 90, 0.25);
-        }
-
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #1f6d47, #0f3a2a);
-            box-shadow: 0 8px 18px rgba(45, 122, 90, 0.35);
-        }
-
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #ecf6f0;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
-            border: 2px solid #aacbbe;
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
         }
 
         .progress-bar {
             width: 100%;
-            height: 8px;
+            height: 10px;
             background: #e0ebe4;
-            border-radius: 4px;
-            margin-bottom: 1.5rem;
+            border-radius: 10px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, #2d7a5a, #3fa07a);
-            border-radius: 4px;
-            transition: width 0.3s ease;
+            border-radius: 10px;
+            transition: width 0.35s ease;
             width: 0%;
+        }
+
+        /* ----- QUESTION ITEMS ----- */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-item {
+            background: #f3faf6;
+            border-radius: 20px;
+            padding: 1.15rem 1.3rem;
+            border: 1.5px solid var(--border-soft);
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+
+        .question-item.is-wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-label {
+            flex: 1 1 300px;
+            font-weight: 600;
+            font-size: 0.97rem;
+            color: var(--dark);
+            line-height: 1.55;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2d7a5a, #1e4a3a);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #d8ebe0;
+            color: var(--primary);
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.84rem;
+            color: var(--primary);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .inputs-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .inline-input-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1 1 180px;
+            max-width: 260px;
+        }
+
+        .blank-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--secondary);
+            white-space: nowrap;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 10px 14px;
+            border: 1.5px solid #a8cbb8;
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--dark);
+            font-family: inherit;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .answer-input.short-right {
+            min-width: 170px;
+            max-width: 230px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(45, 122, 90, 0.22);
+        }
+
+        .question-item.is-correct .answer-input {
+            border: 2px solid var(--correct-border);
+        }
+
+        .question-item.is-wrong .answer-input {
+            border: 2px solid var(--wrong-border);
+        }
+
+        /* ----- FEEDBACK ----- */
+        .q-feedback {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.89rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.show {
+            display: block;
+        }
+
+        .q-feedback.correct {
+            background: #c5e6d3;
+            color: var(--correct-text);
+            border-left: 4px solid var(--correct-border);
+        }
+
+        .q-feedback.wrong {
+            background: #f0d0d0;
+            color: var(--wrong-text);
+            border-left: 4px solid var(--wrong-border);
+        }
+
+        /* ----- ACTION BUTTONS ----- */
+        .tab-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #cce0d4;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #2d7a5a, #1e4a3a);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(45, 122, 90, 0.28);
+        }
+
+        .btn-reset {
+            background: var(--light);
+            color: var(--primary);
+            border: 1.5px solid #a8cbb8;
+        }
+
+        .btn-reset:hover {
+            background: #d8ebe0;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #3fa07a, #2d7a5a);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(45, 122, 90, 0.25);
+        }
+
+        .score-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 1rem;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #aacbbe;
+        }
+
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-banner.perfect {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            border-color: var(--correct-border);
+        }
+
+        .score-banner.good {
+            background: var(--light);
+            color: var(--primary);
+            border-color: var(--secondary);
+        }
+
+        .score-banner.try-again {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+            border-color: var(--wrong-border);
         }
 
         footer {
             text-align: center;
             color: var(--dark);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.8;
+            padding: 1.5rem 1rem 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            opacity: 0.88;
         }
 
-        @media (max-width: 700px) {
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 720px) {
             .master-header {
-                padding: 1rem;
+                padding: 0.9rem 1rem;
+                justify-content: center;
+            }
+            .title-section {
+                width: 100%;
+                order: -1;
+            }
+            .title-section h1 {
+                font-size: 1.18rem;
+            }
+            .nav-home, .nav-theory {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.86rem;
+            }
+            .tabs {
+                border-radius: 26px;
+                padding: 8px;
             }
             .tab-btn {
-                padding: 8px 16px;
-                font-size: 0.8rem;
+                min-width: calc(50% - 6px);
+                font-size: 0.79rem;
+                padding: 9px 10px;
             }
             .quiz-container {
-                padding: 1.2rem;
+                padding: 1.25rem 1rem;
+                border-radius: 24px;
+            }
+            .card-header-row h2 {
+                font-size: 1.1rem;
+            }
+            .answer-input.short-right,
+            .inline-input-group {
+                max-width: 100%;
+                width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="master-header">
-    <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/>
-        </svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
-    <div class="title-section">
-        <h1>✍️ Bài 18: Luyện tập Conditional & Wish</h1>
-        <div class="sub">Câu điều kiện và câu ước - Practice</div>
-    </div>
-    <a href="./18. conditional and wish sentence.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-    </a>
-</div>
-
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('if_types')">📘 1. Câu điều kiện</button>
-        <button class="tab-btn" onclick="openTab('if_inversion')">🔄 2. Đảo ngữ câu điều kiện</button>
-        <button class="tab-btn" onclick="openTab('wish_types')">✨ 3. Câu Wish</button>
-        <button class="tab-btn" onclick="openTab('mixed_quiz')">🎯 4. Tổng hợp</button>
-    </div>
-
-    <!-- TAB 1: CÂU ĐIỀU KIỆN (30 câu) -->
-    <div id="if_types" class="tab-content active">
-        <div class="quiz-container">
-            <h2>📘 Luyện tập: Các loại câu điều kiện</h2>
-            <p>✅ Chọn đáp án đúng cho câu điều kiện loại 0, 1, 2, 3.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress1"></div></div>
-            <form id="quizForm1">
-                <div class="question" data-correct="C">
-                    <p class="question-text">1. If you ______ water, it ______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_1" value="A"> heat / freeze</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="B"> heated / freezes</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="C"> heat / boils</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="D"> heat / will freeze</label>
-                    </div>
-                    <div class="explanation">🔬 Loại 0: hiện tại đơn + hiện tại đơn (sự thật hiển nhiên).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">2. If she ______ hard, she ______ the exam.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_2" value="A"> study / pass</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="B"> studies / will pass</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="C"> studied / would pass</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="D"> had studied / would have passed</label>
-                    </div>
-                    <div class="explanation">📚 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">3. If I ______ you, I ______ that job.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_3" value="A"> am / will take</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="B"> were / will take</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="C"> was / would take</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="D"> were / would take</label>
-                    </div>
-                    <div class="explanation">💼 Loại 2: If + were (giả định), would + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">4. If he ______ earlier, he ______ the train.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_4" value="A"> comes / would catch</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="B"> came / will catch</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="C"> had come / would have caught</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="D"> come / catch</label>
-                    </div>
-                    <div class="explanation">🚂 Loại 3: if + had + V3, would have + V3.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">5. If I ______ more time, I ______ a new language.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_5" value="A"> have / would learn</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="B"> had / will learn</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="C"> had / would have learned</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="D"> had / would learn</label>
-                    </div>
-                    <div class="explanation">🗣️ Loại 2: If + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">6. If it ______ tomorrow, we ______ the picnic.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_6" value="A"> rains / would cancel</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="B"> rains / will cancel</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="C"> rained / would cancel</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="D"> had rained / would have canceled</label>
-                    </div>
-                    <div class="explanation">☔ Loại 1: if + hiện tại đơn, will + V (dự đoán tương lai).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">7. If she ______ the truth, she ______ so upset.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_7" value="A"> knows / won't be</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="B"> knew / wouldn't be</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="C"> had known / wouldn't be</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="D"> had known / wouldn't have been</label>
-                    </div>
-                    <div class="explanation">😢 Loại 3: if + had known, wouldn't have been (trái với quá khứ).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">8. If you ______ a ticket, you ______ the show.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_8" value="A"> buy / can see</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="B"> bought / could see</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="C"> buy / will see</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="D"> had bought / would have seen</label>
-                    </div>
-                    <div class="explanation">🎭 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">9. If I ______ his number, I ______ him.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_9" value="A"> know / will call</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="B"> knew / will call</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="C"> had known / would call</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="D"> knew / would call</label>
-                    </div>
-                    <div class="explanation">📞 Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">10. If you ______ the door, the thief ______ in.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_10" value="A"> lock / won't get</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="B"> had locked / wouldn't have got</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="C"> locked / wouldn't get</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="D"> lock / wouldn't get</label>
-                    </div>
-                    <div class="explanation">🔒 Loại 3: if + had locked, wouldn't have got.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">11. If he ______ the exam, he ______ a job.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_11" value="A"> passes / would find</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="B"> passed / will find</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="C"> passes / will find</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="D"> had passed / would have found</label>
-                    </div>
-                    <div class="explanation">💼 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">12. If I ______ more money, I ______ a car.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_12" value="A"> have / will buy</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="B"> had / will buy</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="C"> had / would have bought</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="D"> had / would buy</label>
-                    </div>
-                    <div class="explanation">🚗 Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. If she ______ earlier, she ______ the meeting.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_13" value="A"> comes / would catch</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="B"> had come / would have caught</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="C"> came / would catch</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="D"> come / will catch</label>
-                    </div>
-                    <div class="explanation">📅 Loại 3: if + had come, would have caught.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">14. If it ______ sunny, we ______ to the beach.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_14" value="A"> is / would go</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="B"> was / will go</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="C"> had been / would have gone</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="D"> is / will go</label>
-                    </div>
-                    <div class="explanation">🏖️ Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">15. If I ______ a bird, I ______ around the world.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_15" value="A"> am / will fly</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="B"> was / would fly</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="C"> were / would fly</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="D"> had been / would have flown</label>
-                    </div>
-                    <div class="explanation">🦅 Loại 2: if + were, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">16. If you ______ harder, you ______ better results.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_16" value="A"> try / will get</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="B"> tried / would get</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="C"> had tried / would have got</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="D"> try / will get</label>
-                    </div>
-                    <div class="explanation">📈 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">17. If he ______ the bus, he ______ late.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_17" value="A"> misses / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="B"> had missed / would have been</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="C"> missed / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="D"> miss / will be</label>
-                    </div>
-                    <div class="explanation">🚌 Loại 3: if + had missed, would have been.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">18. If I ______ a millionaire, I ______ a big house.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_18" value="A"> am / will buy</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="B"> was / will buy</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="C"> were / would buy</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="D"> had been / would have bought</label>
-                    </div>
-                    <div class="explanation">💰 Loại 2: if + were, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">19. If she ______ the job, she ______ very happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_19" value="A"> gets / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="B"> got / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="C"> gets / will be</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="D"> gets / will be</label>
-                    </div>
-                    <div class="explanation">😊 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">20. If you ______ the answer, you ______ me.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_20" value="A"> know / would tell</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="B"> knew / would tell</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="C"> had known / would have told</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="D"> know / will tell</label>
-                    </div>
-                    <div class="explanation">💡 Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">21. If he ______ the course, he ______ a certificate.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_21" value="A"> completes / would get</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="B"> completed / would get</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="C"> completes / will get</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="D"> completes / will get</label>
-                    </div>
-                    <div class="explanation">🎓 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">22. If I ______ you, I ______ a different decision.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_22" value="A"> am / will make</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="B"> was / would make</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="C"> were / would make</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="D"> had been / would have made</label>
-                    </div>
-                    <div class="explanation">🤔 Loại 2: if + were, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">23. If she ______ the message, she ______ angry.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_23" value="A"> reads / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="B"> read / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="C"> reads / will be</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="D"> had read / would have been</label>
-                    </div>
-                    <div class="explanation">📱 Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">24. If they ______ a map, they ______ lost.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_24" value="A"> have / won't get</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="B"> had / wouldn't get</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="C"> had / would get</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="D"> have / won't get</label>
-                    </div>
-                    <div class="explanation">🗺️ Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">25. If I ______ that mistake, I ______ it.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_25" value="A"> know / will correct</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="B"> knew / would correct</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="C"> had known / would have corrected</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="D"> know / would correct</label>
-                    </div>
-                    <div class="explanation">❌ Loại 3: if + had known, would have corrected.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">26. If you ______ the light, you ______ the room.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_26" value="A"> turn on / see</label>
-                        <label class="option-label"><input type="radio" name="q1_26" value="B"> turned on / would see</label>
-                        <label class="option-label"><input type="radio" name="q1_26" value="C"> turn on / will see</label>
-                        <label class="option-label"><input type="radio" name="q1_26" value="D"> turn on / will see</label>
-                    </div>
-                    <div class="explanation">💡 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">27. If he ______ the exam, he ______ disappointed.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_27" value="A"> fails / will be</label>
-                        <label class="option-label"><input type="radio" name="q1_27" value="B"> had failed / would have been</label>
-                        <label class="option-label"><input type="radio" name="q1_27" value="C"> failed / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_27" value="D"> fails / would be</label>
-                    </div>
-                    <div class="explanation">😞 Loại 3: if + had failed, would have been.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">28. If I ______ more exercise, I ______ healthier.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_28" value="A"> do / will be</label>
-                        <label class="option-label"><input type="radio" name="q1_28" value="B"> did / will be</label>
-                        <label class="option-label"><input type="radio" name="q1_28" value="C"> did / would be</label>
-                        <label class="option-label"><input type="radio" name="q1_28" value="D"> had done / would have been</label>
-                    </div>
-                    <div class="explanation">🏋️ Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">29. If it ______ next week, we ______ the outdoor concert.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_29" value="A"> rains / will cancel</label>
-                        <label class="option-label"><input type="radio" name="q1_29" value="B"> rained / would cancel</label>
-                        <label class="option-label"><input type="radio" name="q1_29" value="C"> rains / would cancel</label>
-                        <label class="option-label"><input type="radio" name="q1_29" value="D"> rains / will cancel</label>
-                    </div>
-                    <div class="explanation">🎵 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">30. If she ______ the piano well, she ______ the concert.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_30" value="A"> plays / will perform</label>
-                        <label class="option-label"><input type="radio" name="q1_30" value="B"> played / would perform</label>
-                        <label class="option-label"><input type="radio" name="q1_30" value="C"> had played / would have performed</label>
-                        <label class="option-label"><input type="radio" name="q1_30" value="D"> plays / would perform</label>
-                    </div>
-                    <div class="explanation">🎹 Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm1', 'progress1', 'result1')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result1" class="result-score"></div>
+    <!-- ===== HEADER ===== -->
+    <div class="master-header">
+        <a href="../index.html" class="nav-home" title="Quay về trang chủ">
+            <span>🏠 Về trang chủ</span>
+        </a>
+        <div class="title-section">
+            <h1>✍️ Bài 18: Luyện tập Conditional &amp; Wish</h1>
+            <div class="sub">Câu điều kiện &amp; câu ước – Lớp Tiếng Anh Cô Quỳnh Nhi</div>
         </div>
+        <a href="./18. conditional and wish sentence.html" class="nav-theory">
+            <span>📖 Xem lý thuyết</span>
+        </a>
     </div>
 
-    <!-- TAB 2: ĐẢO NGỮ CÂU ĐIỀU KIỆN (30 câu) -->
-    <div id="if_inversion" class="tab-content">
-        <div class="quiz-container">
-            <h2>🔄 Luyện tập: Đảo ngữ câu điều kiện</h2>
-            <p>✅ Chọn đáp án đúng cho câu đảo ngữ của câu điều kiện.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress2"></div></div>
-            <form id="quizForm2">
-                <div class="question" data-correct="C">
-                    <p class="question-text">1. ______ you need help, call me immediately.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_1" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="C"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">2. ______ I you, I would take the job.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_2" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="C"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="D"> Were</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + (to V).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">3. ______ I known, I would have helped you.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_3" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="C"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="D"> Were</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">4. ______ she arrive early, she would catch the train.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_4" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="D"> Should</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">5. ______ it rain tomorrow, we will cancel the trip.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_5" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="D"> Should</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">6. ______ he worked harder, he would succeed.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_6" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">7. ______ you need anything, let me know.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_7" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="D"> Should</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">8. ______ she more careful, she wouldn't have made that mistake.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_8" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">9. ______ you see him, give him my message.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_9" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="D"> Should</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">10. ______ I a millionaire, I would travel the world.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_10" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">11. ______ he missed the bus, he would have been late.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_11" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">12. ______ you have any questions, feel free to ask.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_12" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="D"> Should</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. ______ they arrive sooner, they would get good seats.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_13" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">14. ______ it stop raining, we could go out.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_14" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="C"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="D"> Were</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">15. ______ I known about the meeting, I would have attended.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_15" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">16. ______ you need more information, contact our office.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_16" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="D"> Should</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">17. ______ she more careful, she wouldn't have broken the vase.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_17" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">18. ______ I you, I would reconsider that offer.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_18" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="B"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">19. ______ the weather be fine, we will go to the park.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_19" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="D"> Should</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">20. ______ he known the truth, he would have acted differently.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_20" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">21. ______ we miss the train, we'll take a taxi.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_21" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="C"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">22. ______ he to apologize, she would forgive him.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_22" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="D"> Were</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">23. ______ you have any trouble, call this number.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_23" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="B"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">24. ______ I more time, I would read more books.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_24" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="D"> Were</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">25. ______ she not been so tired, she would have finished the work.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_25" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">26. ______ you need a ride, I can pick you up.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_26" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_26" value="B"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_26" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_26" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">27. ______ he to become president, he would change many laws.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_27" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_27" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_27" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_27" value="D"> Were</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">28. ______ we arrived earlier, we would have seen the show.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_28" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_28" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_28" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_28" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">29. ______ you have any questions, please ask.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_29" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_29" value="B"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_29" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q2_29" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">30. ______ I younger, I would learn to play the guitar.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_30" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q2_30" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q2_30" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_30" value="D"> Were</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm2', 'progress2', 'result2')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result2" class="result-score"></div>
+    <div class="container">
+        <!-- ===== 5 TABS ===== -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab1">📘 1. Chia động từ (If 0, 1, 2, 3)</button>
+            <button class="tab-btn" data-tab="tab2">🔄 2. Đảo ngữ câu điều kiện</button>
+            <button class="tab-btn" data-tab="tab3">🔀 3. Unless / Without / But for...</button>
+            <button class="tab-btn" data-tab="tab4">✨ 4. Câu Wish &amp; Could</button>
+            <button class="tab-btn" data-tab="tab5">🎯 5. Tổng hợp thực hành</button>
         </div>
+
+        <div id="tab1" class="tab-content active"></div>
+        <div id="tab2" class="tab-content"></div>
+        <div id="tab3" class="tab-content"></div>
+        <div id="tab4" class="tab-content"></div>
+        <div id="tab5" class="tab-content"></div>
     </div>
 
-    <!-- TAB 3: WISH (30 câu) -->
-    <div id="wish_types" class="tab-content">
-        <div class="quiz-container">
-            <h2>✨ Luyện tập: Câu Wish</h2>
-            <p>✅ Chọn đáp án đúng cho câu wish các loại.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress3"></div></div>
-            <form id="quizForm3">
-                <div class="question" data-correct="C">
-                    <p class="question-text">1. I wish I ______ more free time.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_1" value="A"> have</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="B"> will have</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="C"> had</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="D"> would have</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">2. She wishes she ______ taller.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_2" value="A"> is</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="B"> was</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="C"> had been</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="D"> were</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: were cho tất cả ngôi.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">3. I wish I ______ how to swim.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_3" value="A"> know</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="B"> knew</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="C"> had known</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="D"> would know</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">4. He wishes he ______ the accident.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_4" value="A"> didn't cause</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="B"> wouldn't cause</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="C"> hadn't caused</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="D"> doesn't cause</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had + V3.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">5. I wish you ______ so loudly. It's annoying!</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_5" value="A"> don't talk</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="B"> didn't talk</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="C"> hadn't talked</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="D"> wouldn't talk</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: phàn nàn về hành động lặp lại.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">6. She wishes she ______ that rude comment.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_6" value="A"> didn't make</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="B"> hadn't made</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="C"> wouldn't make</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="D"> doesn't make</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: hadn't made.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">7. I wish it ______ so cold today.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_7" value="A"> isn't</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="B"> wasn't</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="C"> weren't</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="D"> hasn't been</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: were cho tất cả ngôi.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">8. I wish I ______ more about science.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_8" value="A"> know</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="B"> will know</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="C"> had known</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="D"> knew</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">9. I wish you ______ me earlier. I could have helped.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_9" value="A"> tell</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="B"> had told</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="C"> would tell</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="D"> told</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had told.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">10. I wish the weather ______ nicer tomorrow.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_10" value="A"> will be</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="B"> is</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="C"> would be</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="D"> were</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: mong muốn thay đổi trong tương lai.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">11. I wish I ______ a car.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_11" value="A"> have</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="B"> will have</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="C"> would have</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="D"> had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">12. She wishes she ______ to the party last night.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_12" value="A"> went</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="B"> had gone</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="C"> would go</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="D"> goes</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had gone.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">13. I wish I ______ play the piano.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_13" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="B"> would</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="C"> could</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="D"> could have</label>
-                    </div>
-                    <div class="explanation">✨ Wish + could: mong muốn có khả năng ở hiện tại.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">14. I wish I ______ to the concert, but I was too busy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_14" value="A"> could go</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="B"> can go</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="C"> would go</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="D"> could have gone</label>
-                    </div>
-                    <div class="explanation">✨ Wish + could have: mong muốn có khả năng trong quá khứ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">15. I wish I ______ a better job.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_15" value="A"> have</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="B"> had</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="C"> would have</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="D"> had had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">16. He wishes he ______ that mistake.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_16" value="A"> didn't make</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="B"> wouldn't make</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="C"> hadn't made</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="D"> doesn't make</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: hadn't made.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">17. I wish it ______ raining.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_17" value="A"> stops</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="B"> stopped</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="C"> had stopped</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="D"> would stop</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: mong muốn thay đổi.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">18. She wishes she ______ more friends.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_18" value="A"> has</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="B"> had</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="C"> would have</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="D"> had had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">19. I wish I ______ that TV show last night.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_19" value="A"> watched</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="B"> would watch</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="C"> had watched</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="D"> watch</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had watched.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">20. I wish you ______ smoking in here.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_20" value="A"> stop</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="B"> stopped</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="C"> had stopped</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="D"> would stop</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: phàn nàn về hành vi.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">21. He wishes he ______ a better singer.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_21" value="A"> is</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="B"> were</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="C"> had been</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="D"> would be</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: were cho tất cả ngôi.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">22. I wish I ______ the answer to that question.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_22" value="A"> know</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="B"> will know</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="C"> knew</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="D"> had known</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">23. She wishes she ______ that expensive dress.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_23" value="A"> didn't buy</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="B"> wouldn't buy</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="C"> doesn't buy</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="D"> hadn't bought</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: hadn't bought.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">24. I wish we ______ more time together.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_24" value="A"> have</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="B"> had</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="C"> would have</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="D"> had had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">25. I wish he ______ me the truth yesterday.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_25" value="A"> told</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="B"> would tell</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="C"> had told</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="D"> tells</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had told.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">26. I wish you ______ so much noise.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_26" value="A"> don't make</label>
-                        <label class="option-label"><input type="radio" name="q3_26" value="B"> didn't make</label>
-                        <label class="option-label"><input type="radio" name="q3_26" value="C"> hadn't made</label>
-                        <label class="option-label"><input type="radio" name="q3_26" value="D"> wouldn't make</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: phàn nàn về hành động.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">27. She wishes she ______ a bigger house.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_27" value="A"> has</label>
-                        <label class="option-label"><input type="radio" name="q3_27" value="B"> had</label>
-                        <label class="option-label"><input type="radio" name="q3_27" value="C"> would have</label>
-                        <label class="option-label"><input type="radio" name="q3_27" value="D"> had had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">28. I wish I ______ more carefully.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_28" value="A"> drive</label>
-                        <label class="option-label"><input type="radio" name="q3_28" value="B"> drove</label>
-                        <label class="option-label"><input type="radio" name="q3_28" value="C"> had driven</label>
-                        <label class="option-label"><input type="radio" name="q3_28" value="D"> would drive</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had driven.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">29. I wish it ______ snowing.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_29" value="A"> stops</label>
-                        <label class="option-label"><input type="radio" name="q3_29" value="B"> stopped</label>
-                        <label class="option-label"><input type="radio" name="q3_29" value="C"> had stopped</label>
-                        <label class="option-label"><input type="radio" name="q3_29" value="D"> would stop</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: mong muốn thay đổi.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">30. He wishes he ______ that car.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_30" value="A"> can afford</label>
-                        <label class="option-label"><input type="radio" name="q3_30" value="B"> could afford</label>
-                        <label class="option-label"><input type="radio" name="q3_30" value="C"> could have afforded</label>
-                        <label class="option-label"><input type="radio" name="q3_30" value="D"> afford</label>
-                    </div>
-                    <div class="explanation">✨ Wish + could: mong muốn có khả năng.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm3', 'progress3', 'result3')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result3" class="result-score"></div>
-        </div>
-    </div>
-
-    <!-- TAB 4: TỔNG HỢP (30 câu) -->
-    <div id="mixed_quiz" class="tab-content">
-        <div class="quiz-container">
-            <h2>🎯 Luyện tập tổng hợp: Conditional & Wish</h2>
-            <p>✅ Chọn đáp án đúng cho câu điều kiện và wish các loại.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress4"></div></div>
-            <form id="quizForm4">
-                <div class="question" data-correct="D">
-                    <p class="question-text">1. If I ______ you, I ______ accept that offer.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_1" value="A"> am / will</label>
-                        <label class="option-label"><input type="radio" name="q4_1" value="B"> was / would</label>
-                        <label class="option-label"><input type="radio" name="q4_1" value="C"> had been / would have</label>
-                        <label class="option-label"><input type="radio" name="q4_1" value="D"> were / would</label>
-                    </div>
-                    <div class="explanation">📘 Loại 2: If + were, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">2. ______ I known about the party, I ______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_2" value="A"> If / come</label>
-                        <label class="option-label"><input type="radio" name="q4_2" value="B"> Had / would have come</label>
-                        <label class="option-label"><input type="radio" name="q4_2" value="C"> Should / will come</label>
-                        <label class="option-label"><input type="radio" name="q4_2" value="D"> Were / would come</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3 + kết quả.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">3. I wish I ______ more time to spend with my family.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_3" value="A"> have</label>
-                        <label class="option-label"><input type="radio" name="q4_3" value="B"> would have</label>
-                        <label class="option-label"><input type="radio" name="q4_3" value="C"> had</label>
-                        <label class="option-label"><input type="radio" name="q4_3" value="D"> had had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">4. If she ______ the train, she ______ late.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_4" value="A"> misses / will be</label>
-                        <label class="option-label"><input type="radio" name="q4_4" value="B"> missed / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_4" value="C"> misses / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_4" value="D"> misses / will be</label>
-                    </div>
-                    <div class="explanation">📘 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">5. ______ you need any help, don't hesitate to ask.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_5" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q4_5" value="B"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_5" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_5" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">6. I wish I ______ to the concert last weekend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_6" value="A"> went</label>
-                        <label class="option-label"><input type="radio" name="q4_6" value="B"> would go</label>
-                        <label class="option-label"><input type="radio" name="q4_6" value="C"> had gone</label>
-                        <label class="option-label"><input type="radio" name="q4_6" value="D"> go</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had gone.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">7. If he ______ harder, he ______ his goals.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_7" value="A"> try / will achieve</label>
-                        <label class="option-label"><input type="radio" name="q4_7" value="B"> tried / would achieve</label>
-                        <label class="option-label"><input type="radio" name="q4_7" value="C"> tries / would achieve</label>
-                        <label class="option-label"><input type="radio" name="q4_7" value="D"> tries / will achieve</label>
-                    </div>
-                    <div class="explanation">📘 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">8. ______ she more careful, she wouldn't have had that accident.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_8" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_8" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q4_8" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_8" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">9. I wish you ______ so loudly in the library.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_9" value="A"> don't talk</label>
-                        <label class="option-label"><input type="radio" name="q4_9" value="B"> didn't talk</label>
-                        <label class="option-label"><input type="radio" name="q4_9" value="C"> wouldn't talk</label>
-                        <label class="option-label"><input type="radio" name="q4_9" value="D"> hadn't talked</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: phàn nàn.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">10. If I ______ more money, I ______ a bigger house.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_10" value="A"> have / will buy</label>
-                        <label class="option-label"><input type="radio" name="q4_10" value="B"> had / will buy</label>
-                        <label class="option-label"><input type="radio" name="q4_10" value="C"> had / would have bought</label>
-                        <label class="option-label"><input type="radio" name="q4_10" value="D"> had / would buy</label>
-                    </div>
-                    <div class="explanation">📘 Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">11. ______ I known about the meeting, I would have attended.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_11" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_11" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q4_11" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_11" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">12. She wishes she ______ a better job.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_12" value="A"> has</label>
-                        <label class="option-label"><input type="radio" name="q4_12" value="B"> would have</label>
-                        <label class="option-label"><input type="radio" name="q4_12" value="C"> had</label>
-                        <label class="option-label"><input type="radio" name="q4_12" value="D"> had had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">13. If you ______ ice, it ______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_13" value="A"> heat / will melt</label>
-                        <label class="option-label"><input type="radio" name="q4_13" value="B"> heated / melted</label>
-                        <label class="option-label"><input type="radio" name="q4_13" value="C"> heat / would melt</label>
-                        <label class="option-label"><input type="radio" name="q4_13" value="D"> heat / melts</label>
-                    </div>
-                    <div class="explanation">🔬 Loại 0: hiện tại đơn + hiện tại đơn.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">14. ______ I you, I would take a break.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_14" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_14" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_14" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q4_14" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">15. I wish it ______ raining so I could go out.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_15" value="A"> stops</label>
-                        <label class="option-label"><input type="radio" name="q4_15" value="B"> stopped</label>
-                        <label class="option-label"><input type="radio" name="q4_15" value="C"> would stop</label>
-                        <label class="option-label"><input type="radio" name="q4_15" value="D"> had stopped</label>
-                    </div>
-                    <div class="explanation">✨ Wish + would: mong muốn thay đổi.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">16. If he ______ the exam, he will be happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_16" value="A"> passes / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_16" value="B"> passed / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_16" value="C"> passes / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_16" value="D"> passes / will be</label>
-                    </div>
-                    <div class="explanation">📘 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">17. ______ you have any trouble, call this number.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_17" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q4_17" value="B"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_17" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_17" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">18. He wishes he ______ that mistake in the report.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_18" value="A"> didn't make</label>
-                        <label class="option-label"><input type="radio" name="q4_18" value="B"> wouldn't make</label>
-                        <label class="option-label"><input type="radio" name="q4_18" value="C"> hadn't made</label>
-                        <label class="option-label"><input type="radio" name="q4_18" value="D"> doesn't make</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: hadn't made.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">19. If I ______ her number, I ______ her.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_19" value="A"> know / will call</label>
-                        <label class="option-label"><input type="radio" name="q4_19" value="B"> knew / will call</label>
-                        <label class="option-label"><input type="radio" name="q4_19" value="C"> had known / would call</label>
-                        <label class="option-label"><input type="radio" name="q4_19" value="D"> knew / would call</label>
-                    </div>
-                    <div class="explanation">📘 Loại 2: if + quá khứ đơn, would + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">20. ______ she to apologize, I would forgive her.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_20" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_20" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_20" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q4_20" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">21. I wish I ______ play a musical instrument.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_21" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="q4_21" value="B"> would</label>
-                        <label class="option-label"><input type="radio" name="q4_21" value="C"> could</label>
-                        <label class="option-label"><input type="radio" name="q4_21" value="D"> could have</label>
-                    </div>
-                    <div class="explanation">✨ Wish + could: mong muốn khả năng hiện tại.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">22. If it ______ sunny, we ______ to the park.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_22" value="A"> is / would go</label>
-                        <label class="option-label"><input type="radio" name="q4_22" value="B"> was / will go</label>
-                        <label class="option-label"><input type="radio" name="q4_22" value="C"> had been / would have gone</label>
-                        <label class="option-label"><input type="radio" name="q4_22" value="D"> is / will go</label>
-                    </div>
-                    <div class="explanation">📘 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">23. ______ I known, I would have acted differently.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_23" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_23" value="B"> Had</label>
-                        <label class="option-label"><input type="radio" name="q4_23" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_23" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 3: Had + S + V3.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">24. She wishes she ______ that comment in front of everyone.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_24" value="A"> didn't say</label>
-                        <label class="option-label"><input type="radio" name="q4_24" value="B"> wouldn't say</label>
-                        <label class="option-label"><input type="radio" name="q4_24" value="C"> hadn't said</label>
-                        <label class="option-label"><input type="radio" name="q4_24" value="D"> doesn't say</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: hadn't said.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">25. If you ______ the door, the cat ______ out.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_25" value="A"> leave / will get</label>
-                        <label class="option-label"><input type="radio" name="q4_25" value="B"> left / would get</label>
-                        <label class="option-label"><input type="radio" name="q4_25" value="C"> leave / would get</label>
-                        <label class="option-label"><input type="radio" name="q4_25" value="D"> leave / will get</label>
-                    </div>
-                    <div class="explanation">📘 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">26. ______ it rain tomorrow, we will stay home.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_26" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q4_26" value="B"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_26" value="C"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_26" value="D"> Had</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 1: Should + S + V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">27. I wish I ______ more time to relax.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_27" value="A"> have</label>
-                        <label class="option-label"><input type="radio" name="q4_27" value="B"> would have</label>
-                        <label class="option-label"><input type="radio" name="q4_27" value="C"> had</label>
-                        <label class="option-label"><input type="radio" name="q4_27" value="D"> had had</label>
-                    </div>
-                    <div class="explanation">✨ Wish hiện tại: quá khứ đơn.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">28. If she ______ the job, she ______ very happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_28" value="A"> gets / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_28" value="B"> got / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_28" value="C"> gets / would be</label>
-                        <label class="option-label"><input type="radio" name="q4_28" value="D"> gets / will be</label>
-                    </div>
-                    <div class="explanation">📘 Loại 1: if + hiện tại đơn, will + V.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">29. ______ I younger, I would travel more.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_29" value="A"> Should</label>
-                        <label class="option-label"><input type="radio" name="q4_29" value="B"> Were</label>
-                        <label class="option-label"><input type="radio" name="q4_29" value="C"> Had</label>
-                        <label class="option-label"><input type="radio" name="q4_29" value="D"> If</label>
-                    </div>
-                    <div class="explanation">🔄 Đảo ngữ loại 2: Were + S + to V.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">30. I wish I ______ to that concert. I heard it was amazing.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_30" value="A"> went</label>
-                        <label class="option-label"><input type="radio" name="q4_30" value="B"> would go</label>
-                        <label class="option-label"><input type="radio" name="q4_30" value="C"> had gone</label>
-                        <label class="option-label"><input type="radio" name="q4_30" value="D"> go</label>
-                    </div>
-                    <div class="explanation">✨ Wish quá khứ: had gone.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm4', 'progress4', 'result4')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result4" class="result-score"></div>
-        </div>
-    </div>
-</div>
-
-<footer>
-    ✨ Bài 18: Luyện tập Conditional & Wish | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
-</footer>
+    <footer>
+        ✨ Bài 18: Luyện tập Conditional &amp; Wish | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
+    </footer>
 
 <script>
-    function openTab(tabId) {
-        const contents = document.querySelectorAll('.tab-content');
-        contents.forEach(c => c.classList.remove('active'));
-        const btns = document.querySelectorAll('.tab-btn');
-        btns.forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        const activeBtn = Array.from(btns).find(btn => btn.getAttribute('onclick').includes(tabId));
-        if (activeBtn) activeBtn.classList.add('active');
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU 5 TAB BÀI TẬP (TỔNG CỘNG 61 CÂU - ACTIVE RECALL)
+    // =========================================================================
+
+    // Tab 1: 15 câu chia động từ (If 0, 1, 2, 3) - hỗ trợ 1 hoặc 2 ô nhập
+    const TAB1_QUESTIONS = [
+        {
+            prompt: "If you (1) ______ (heat) ice, it (2) ______ (melt).",
+            tag: "Loại 0",
+            blanks: [
+                { label: "(1)", placeholder: "heat", answers: ["heat"] },
+                { label: "(2)", placeholder: "melts", answers: ["melts"] }
+            ],
+            display: "heat / melts",
+            explanation: "Câu ĐK loại 0 diễn tả sự thật hiển nhiên: If + S + V(s/es), S + V(s/es)."
+        },
+        {
+            prompt: "If you heat water to 100°C, it ______ (boil).",
+            tag: "Loại 0",
+            blanks: [
+                { label: "", placeholder: "Chia động từ...", answers: ["boils"] }
+            ],
+            display: "boils",
+            explanation: "Sự thật khoa học (loại 0) nên chia hiện tại đơn: 'boils'."
+        },
+        {
+            prompt: "If it (1) ______ (rain) tomorrow, we (2) ______ (stay) at home.",
+            tag: "Loại 1",
+            blanks: [
+                { label: "(1)", placeholder: "rains", answers: ["rains"] },
+                { label: "(2)", placeholder: "will stay", answers: ["will stay", "'ll stay"] }
+            ],
+            display: "rains / will stay",
+            explanation: "Câu ĐK loại 1 (có thể xảy ra ở tương lai): If + hiện tại đơn, S + will + V."
+        },
+        {
+            prompt: "If she (1) ______ (not hurry), she (2) ______ (miss) the bus.",
+            tag: "Loại 1",
+            blanks: [
+                { label: "(1)", placeholder: "doesn't hurry", answers: ["doesn't hurry", "does not hurry"] },
+                { label: "(2)", placeholder: "will miss", answers: ["will miss", "'ll miss"] }
+            ],
+            display: "doesn't hurry / will miss",
+            explanation: "Loại 1 phủ định ở mệnh đề If: doesn't hurry / will miss."
+        },
+        {
+            prompt: "If you go straight ahead, you ______ (see) the bank on your left.",
+            tag: "Loại 1",
+            blanks: [
+                { label: "", placeholder: "will see", answers: ["will see", "'ll see"] }
+            ],
+            display: "will see",
+            explanation: "Chỉ đường ở hiện tại/tương lai (loại 1): will + V."
+        },
+        {
+            prompt: "If I (1) ______ (be) you, I (2) ______ (study) harder.",
+            tag: "Loại 2",
+            blanks: [
+                { label: "(1)", placeholder: "were", answers: ["were"] },
+                { label: "(2)", placeholder: "would study", answers: ["would study", "'d study"] }
+            ],
+            display: "were / would study",
+            explanation: "Câu ĐK loại 2 (giả định hiện tại): dùng 'were' cho mọi ngôi, mệnh đề chính dùng 'would + V'."
+        },
+        {
+            prompt: "If I (1) ______ (have) a lot of money, I (2) ______ (travel) around the world.",
+            tag: "Loại 2",
+            blanks: [
+                { label: "(1)", placeholder: "had", answers: ["had"] },
+                { label: "(2)", placeholder: "would travel", answers: ["would travel", "'d travel"] }
+            ],
+            display: "had / would travel",
+            explanation: "Không có thật ở hiện tại (loại 2): If + V2/ed, would + V."
+        },
+        {
+            prompt: "If she (1) ______ (know) his number, she (2) ______ (call) him now.",
+            tag: "Loại 2",
+            blanks: [
+                { label: "(1)", placeholder: "knew", answers: ["knew"] },
+                { label: "(2)", placeholder: "would call", answers: ["would call", "'d call"] }
+            ],
+            display: "knew / would call",
+            explanation: "Trạng từ 'now' cho thấy giả định không có thật ở hiện tại (loại 2)."
+        },
+        {
+            prompt: "If I weren't so busy today, I ______ (not stay) in the office.",
+            tag: "Loại 2",
+            blanks: [
+                { label: "", placeholder: "wouldn't stay", answers: ["wouldn't stay", "would not stay"] }
+            ],
+            display: "wouldn't stay (would not stay)",
+            explanation: "Mệnh đề chính loại 2 phủ định: wouldn't + V."
+        },
+        {
+            prompt: "If she (1) ______ (study) harder, she (2) ______ (pass) the exam last year.",
+            tag: "Loại 3",
+            blanks: [
+                { label: "(1)", placeholder: "had studied", answers: ["had studied", "'d studied"] },
+                { label: "(2)", placeholder: "would have passed", answers: ["would have passed", "'d have passed"] }
+            ],
+            display: "had studied / would have passed",
+            explanation: "'last year' → câu ĐK loại 3 (quá khứ): If + had + V3, would have + V3."
+        },
+        {
+            prompt: "If I had known about the problem, I ______ (help) you.",
+            tag: "Loại 3",
+            blanks: [
+                { label: "", placeholder: "would have helped", answers: ["would have helped", "'d have helped"] }
+            ],
+            display: "would have helped",
+            explanation: "Loại 3: mệnh đề chính chia 'would have + V3'."
+        },
+        {
+            prompt: "If they (1) ______ (leave) earlier, they (2) ______ (not miss) the flight.",
+            tag: "Loại 3",
+            blanks: [
+                { label: "(1)", placeholder: "had left", answers: ["had left", "'d left"] },
+                { label: "(2)", placeholder: "wouldn't have missed", answers: ["wouldn't have missed", "would not have missed"] }
+            ],
+            display: "had left / wouldn't have missed",
+            explanation: "Loại 3: If + had left, wouldn't have missed."
+        },
+        {
+            prompt: "If you had locked the door, the thief ______ (not get) in.",
+            tag: "Loại 3",
+            blanks: [
+                { label: "", placeholder: "wouldn't have got", answers: ["wouldn't have got", "would not have got", "wouldn't have gotten", "would not have gotten"] }
+            ],
+            display: "wouldn't have got (gotten)",
+            explanation: "Loại 3 phủ định ở mệnh đề chính: wouldn't have + V3."
+        },
+        {
+            prompt: "If we (1) ______ (not forget) the map, we (2) ______ (not get) lost yesterday.",
+            tag: "Loại 3",
+            blanks: [
+                { label: "(1)", placeholder: "hadn't forgotten", answers: ["hadn't forgotten", "had not forgotten"] },
+                { label: "(2)", placeholder: "wouldn't have got", answers: ["wouldn't have got", "would not have got", "wouldn't have gotten", "would not have gotten"] }
+            ],
+            display: "hadn't forgotten / wouldn't have got",
+            explanation: "'yesterday' → loại 3 phủ định cả hai mệnh đề."
+        },
+        {
+            prompt: "If it (1) ______ (not rain) tonight, we (2) ______ (go) for a walk.",
+            tag: "Loại 1",
+            blanks: [
+                { label: "(1)", placeholder: "doesn't rain", answers: ["doesn't rain", "does not rain"] },
+                { label: "(2)", placeholder: "will go", answers: ["will go", "'ll go"] }
+            ],
+            display: "doesn't rain / will go",
+            explanation: "Loại 1 nói về kế hoạch tối nay nếu thời tiết thuận lợi."
+        }
+    ];
+
+    // Tab 2: 12 câu viết lại đảo ngữ câu điều kiện (Should / Were / Had)
+    const TAB2_QUESTIONS = [
+        { prompt: "If you need any help, call me.", hint: "Đảo ngữ loại 1 (Should)", answers: ["should you need any help, call me", "should you need any help call me"], display: "Should you need any help, call me.", explanation: "Loại 1: bỏ 'If', đưa 'Should' lên đầu câu: Should + S + V." },
+        { prompt: "If it rains tomorrow, we will cancel the trip.", hint: "Đảo ngữ loại 1 (Should)", answers: ["should it rain tomorrow, we will cancel the trip", "should it rain tomorrow we will cancel the trip", "should it rain tomorrow, we'll cancel the trip"], display: "Should it rain tomorrow, we will cancel the trip.", explanation: "Loại 1: Should + it + rain (giữ động từ nguyên thể)." },
+        { prompt: "If you see him, give him my message.", hint: "Đảo ngữ loại 1 (Should)", answers: ["should you see him, give him my message", "should you see him give him my message"], display: "Should you see him, give him my message.", explanation: "Loại 1: Should you see him, give him my message." },
+        { prompt: "If you have any questions, feel free to ask.", hint: "Đảo ngữ loại 1 (Should)", answers: ["should you have any questions, feel free to ask", "should you have any questions feel free to ask"], display: "Should you have any questions, feel free to ask.", explanation: "Loại 1: Should + S + V nguyên mẫu." },
+        { prompt: "If I were you, I would not do that.", hint: "Đảo ngữ loại 2 (Were)", answers: ["were i you, i would not do that", "were i you i would not do that", "were i you, i wouldn't do that", "were i you i wouldn't do that"], display: "Were I you, I would not do that.", explanation: "Loại 2 với to be: bỏ 'If', đảo 'Were' lên trước chủ ngữ." },
+        { prompt: "If he were to come, we would be surprised.", hint: "Đảo ngữ loại 2 (Were)", answers: ["were he to come, we would be surprised", "were he to come we would be surprised", "were he to come, we'd be surprised"], display: "Were he to come, we would be surprised.", explanation: "Loại 2: Were + S + to V, S + would + V." },
+        { prompt: "If she were here, she would know what to do.", hint: "Đảo ngữ loại 2 (Were)", answers: ["were she here, she would know what to do", "were she here she would know what to do"], display: "Were she here, she would know what to do.", explanation: "Loại 2 với to be: Were she here, ..." },
+        { prompt: "If I knew the truth, I would tell you.", hint: "Đảo ngữ loại 2 (Were ... to V)", answers: ["were i to know the truth, i would tell you", "were i to know the truth i would tell you"], display: "Were I to know the truth, I would tell you.", explanation: "Với động từ thường ở loại 2, dùng công thức: Were + S + to V." },
+        { prompt: "If I had known, I would have helped you.", hint: "Đảo ngữ loại 3 (Had)", answers: ["had i known, i would have helped you", "had i known i would have helped you"], display: "Had I known, I would have helped you.", explanation: "Loại 3: bỏ 'If', đảo 'Had' lên trước chủ ngữ." },
+        { prompt: "If she had studied harder, she would have passed.", hint: "Đảo ngữ loại 3 (Had)", answers: ["had she studied harder, she would have passed", "had she studied harder she would have passed"], display: "Had she studied harder, she would have passed.", explanation: "Loại 3: Had + she + studied harder, ..." },
+        { prompt: "If we had arrived earlier, we would have seen the opening ceremony.", hint: "Đảo ngữ loại 3 (Had)", answers: ["had we arrived earlier, we would have seen the opening ceremony", "had we arrived earlier we would have seen the opening ceremony"], display: "Had we arrived earlier, we would have seen the opening ceremony.", explanation: "Loại 3: Had + we + arrived earlier, ..." },
+        { prompt: "If she hadn't been so tired, she would have finished the work.", hint: "Đảo ngữ loại 3 phủ định (Had S not ...)", answers: ["had she not been so tired, she would have finished the work", "had she not been so tired she would have finished the work"], display: "Had she not been so tired, she would have finished the work.", explanation: "Đảo ngữ loại 3 phủ định đặt 'not' sau chủ ngữ: Had + S + not + V3." }
+    ];
+
+    // Tab 3: 12 câu kết hợp điền từ nối & viết lại câu (Unless / Without / But for / As long as / Provided / In case)
+    const TAB3_QUESTIONS = [
+        { type: "rewrite", prompt: "If you don't study, you will fail.", tag: "Dùng Unless", answers: ["unless you study, you will fail", "unless you study you will fail", "unless you study, you'll fail"], display: "Unless you study, you will fail.", explanation: "Unless = If ... not, nên không lặp lại 'don't' ở mệnh đề chứa Unless." },
+        { type: "rewrite", prompt: "I won't go if you don't come with me.", tag: "Dùng Unless", answers: ["i won't go unless you come with me", "i will not go unless you come with me"], display: "I won't go unless you come with me.", explanation: "Thay 'if you don't come' bằng 'unless you come'." },
+        { type: "rewrite", prompt: "If there is no water, we cannot live.", tag: "Dùng Without", answers: ["without water, we cannot live", "without water we cannot live", "without water, we can't live"], display: "Without water, we cannot live.", explanation: "Without + danh từ = If there is no + danh từ." },
+        { type: "rewrite", prompt: "If it weren't for the rain, we would go out.", tag: "Dùng But for", answers: ["but for the rain, we would go out", "but for the rain we would go out", "but for the rain, we'd go out"], display: "But for the rain, we would go out.", explanation: "But for + danh từ = If it weren't for + danh từ." },
+        { type: "rewrite", prompt: "If it hadn't been for your help, I wouldn't have finished.", tag: "Dùng But for", answers: ["but for your help, i wouldn't have finished", "but for your help i wouldn't have finished", "but for your help, i would not have finished"], display: "But for your help, I wouldn't have finished.", explanation: "But for + danh từ = If it hadn't been for + danh từ." },
+        { type: "fill", prompt: "You can go out ______ you finish your homework.", tag: "miễn là", answers: ["as long as", "so long as"], display: "as long as (hoặc so long as)", explanation: "As long as / So long as = miễn là (= if and only if)." },
+        { type: "fill", prompt: "Take an umbrella ______ it rains.", tag: "phòng khi", answers: ["in case"], display: "in case", explanation: "In case = phòng khi (làm việc gì để dự phòng)." },
+        { type: "fill", prompt: "We will go ______ the weather is nice.", tag: "với điều kiện là", answers: ["provided that", "providing that", "provided", "providing"], display: "provided (that) / providing (that)", explanation: "Provided / Providing (that) = với điều kiện là (= if)." },
+        { type: "fill", prompt: "______ water, no living creature can survive.", tag: "nếu không có", answers: ["without"], display: "Without", explanation: "Without + N = nếu không có." },
+        { type: "fill", prompt: "I'll lend you the money ______ you pay it back next week.", tag: "miễn là / với ĐK là", answers: ["as long as", "so long as", "provided", "provided that", "providing", "providing that"], display: "providing (that) / as long as", explanation: "Diễn tả điều kiện để hành động xảy ra." },
+        { type: "fill", prompt: "I'll call you ______ I need help.", tag: "phòng khi", answers: ["in case"], display: "in case", explanation: "In case = phòng khi." },
+        { type: "fill", prompt: "______ you apologize, she won't forgive you.", tag: "nếu không", answers: ["unless"], display: "Unless", explanation: "Unless = If ... not (nếu bạn không xin lỗi, cô ấy sẽ không tha thứ)." }
+    ];
+
+    // Tab 4: 12 câu Wish & Could
+    const TAB4_QUESTIONS = [
+        { prompt: "I wish I ______ (know) the answer now.", tag: "Wish hiện tại", answers: ["knew"], display: "knew", explanation: "Wish trái với hiện tại: dùng quá khứ đơn (V2/ed)." },
+        { prompt: "She wishes she ______ (be) taller.", tag: "Wish hiện tại", answers: ["were"], display: "were", explanation: "Với động từ 'to be' trong câu Wish hiện tại, dùng 'were' cho mọi ngôi." },
+        { prompt: "I wish I ______ (have) more time to travel.", tag: "Wish hiện tại", answers: ["had"], display: "had", explanation: "Wish hiện tại: had." },
+        { prompt: "I wish I ______ (not say) that yesterday.", tag: "Wish quá khứ", answers: ["hadn't said", "had not said"], display: "hadn't said (had not said)", explanation: "'yesterday' → Wish trái với quá khứ: had + V3." },
+        { prompt: "He wishes he ______ (study) harder for the exam last week.", tag: "Wish quá khứ", answers: ["had studied", "'d studied"], display: "had studied", explanation: "'last week' → Wish quá khứ: had studied." },
+        { prompt: "She wishes she ______ (not make) that mistake.", tag: "Wish quá khứ", answers: ["hadn't made", "had not made"], display: "hadn't made", explanation: "Hối tiếc điều đã làm trong quá khứ: hadn't made." },
+        { prompt: "I wish it ______ (stop) raining soon.", tag: "Wish mong muốn thay đổi", answers: ["would stop"], display: "would stop", explanation: "Wish + would: mong muốn sự việc thay đổi trong tương lai." },
+        { prompt: "I wish you ______ (not talk) so loudly! It's annoying.", tag: "Wish phàn nàn", answers: ["wouldn't talk", "would not talk"], display: "wouldn't talk (would not talk)", explanation: "Wish + wouldn't: phàn nàn về hành động gây khó chịu." },
+        { prompt: "I wish they ______ (turn down) the music.", tag: "Wish mong muốn thay đổi", answers: ["would turn down"], display: "would turn down", explanation: "Mong ai đó làm khác đi / dừng làm phiền: wish + S + would + V." },
+        { prompt: "I wish I ______ (can) fly.", tag: "Wish + could (hiện tại)", answers: ["could", "could fly"], display: "could", explanation: "Ước có khả năng ở hiện tại: wish + S + could + V." },
+        { prompt: "I wish I ______ (can go) to the party last night, but I was too busy.", tag: "Wish + could have (quá khứ)", answers: ["could have gone"], display: "could have gone", explanation: "Ước đã có khả năng làm gì trong quá khứ: could have + V3." },
+        { prompt: "We wish we ______ (not be) late for the meeting today.", tag: "Wish hiện tại", answers: ["weren't", "were not"], display: "weren't (were not)", explanation: "Wish hiện tại phủ định với 'to be': weren't." }
+    ];
+
+    // Tab 5: 10 câu tổng hợp (mix câu điều kiện, đảo ngữ, viết lại, wish)
+    const TAB5_QUESTIONS = [
+        { prompt: "If I had studied harder, I would have passed the exam. (Viết lại dùng đảo ngữ 'Had')", hint: "Đảo ngữ loại 3", answers: ["had i studied harder, i would have passed the exam", "had i studied harder i would have passed the exam"], display: "Had I studied harder, I would have passed the exam.", explanation: "Đảo ngữ loại 3: Had + S + V3, S + would have + V3." },
+        { prompt: "If you don't hurry, you will miss the train. (Viết lại dùng 'Unless')", hint: "Unless = If not", answers: ["unless you hurry, you will miss the train", "unless you hurry you will miss the train", "unless you hurry, you'll miss the train"], display: "Unless you hurry, you will miss the train.", explanation: "Thay 'If you don't hurry' bằng 'Unless you hurry'." },
+        { prompt: "I don't have a car, so I have to take the bus. (Viết lại dùng 'I wish')", hint: "Wish hiện tại", answers: ["i wish i had a car"], display: "I wish I had a car.", explanation: "Trái với hiện tại 'don't have' → 'I wish I had a car.'" },
+        { prompt: "I didn't tell her the truth yesterday. (Viết lại dùng 'I wish')", hint: "Wish quá khứ", answers: ["i wish i had told her the truth yesterday", "i wish i had told her the truth", "i wish i'd told her the truth yesterday", "i wish i'd told her the truth"], display: "I wish I had told her the truth (yesterday).", explanation: "Trái với quá khứ 'didn't tell' → 'had told'." },
+        { prompt: "If I were you, I would accept that job. (Viết lại dùng đảo ngữ 'Were')", hint: "Đảo ngữ loại 2", answers: ["were i you, i would accept that job", "were i you i would accept that job", "were i you, i'd accept that job"], display: "Were I you, I would accept that job.", explanation: "Đảo ngữ loại 2: Were I you, ..." },
+        { prompt: "If it hadn't been for his advice, I would have made a big mistake. (Viết lại dùng 'But for')", hint: "But for + N", answers: ["but for his advice, i would have made a big mistake", "but for his advice i would have made a big mistake"], display: "But for his advice, I would have made a big mistake.", explanation: "But for his advice = If it hadn't been for his advice." },
+        { prompt: "If you need more details, please contact us. (Viết lại dùng đảo ngữ 'Should')", hint: "Đảo ngữ loại 1", answers: ["should you need more details, please contact us", "should you need more details please contact us"], display: "Should you need more details, please contact us.", explanation: "Đảo ngữ loại 1: Should + S + V nguyên mẫu." },
+        { prompt: "Take a jacket ______ it gets cold tonight.", hint: "Điền liên từ (phòng khi)", answers: ["in case"], display: "in case", explanation: "In case = phòng khi." },
+        { prompt: "I'll help you ______ you promise to try your best.", hint: "Điền liên từ (miễn là)", answers: ["as long as", "so long as", "provided", "provided that", "providing", "providing that"], display: "as long as / so long as / provided (that)", explanation: "Diễn tả điều kiện để hành động xảy ra." },
+        { prompt: "I wish you ______ (stop) interrupting me while I'm speaking!", hint: "Chia động từ (phàn nàn)", answers: ["would stop"], display: "would stop", explanation: "Wish + would: phàn nàn / mong muốn ai đó dừng làm điều khó chịu." }
+    ];
+
+    // =========================================================================
+    // 2. HÀM TIỆN ÍCH CHUẨN HÓA, KIỂM TRA & XÁO TRỘN
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
     }
 
-    function checkQuiz(formId, progressId, resultId) {
-        const form = document.getElementById(formId);
-        const questions = form.querySelectorAll('.question');
-        let score = 0;
-        questions.forEach((q, idx) => {
-            const correctVal = q.getAttribute('data-correct');
-            const selected = q.querySelector('input[type="radio"]:checked');
-            const explanationDiv = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.option-label');
-            
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            
-            if (selected) {
-                const userVal = selected.value;
-                if (userVal === correctVal) {
-                    score++;
-                    selected.parentElement.classList.add('correct');
-                } else {
-                    selected.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
-                }
-            } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
+    function isMatch(userVal, accepted) {
+        const nu = normalizeText(userVal);
+        if (!nu) return false;
+        return accepted.some(a => normalizeText(a) === nu);
+    }
+
+    function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function updateProgress(tabId, correct, total) {
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById(`prog-fill-${tabId}`).style.width = `${pct}%`;
+        document.getElementById(`prog-text-${tabId}`).textContent = `Kết quả: ${correct}/${total} câu đúng`;
+        document.getElementById(`prog-pct-${tabId}`).textContent = `${pct}%`;
+
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "score-banner show";
+        if (correct === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🏆 <strong>Xuất sắc!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>!`;
+        } else if (pct >= 75) {
+            banner.classList.add("good");
+            banner.innerHTML = `🌟 <strong>Rất tốt!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Xem lại giải thích các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Bấm <strong>Làm lại</strong> để luyện thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function clearProgress(tabId) {
+        document.getElementById(`prog-fill-${tabId}`).style.width = "0%";
+        document.getElementById(`prog-text-${tabId}`).textContent = "Chưa chấm điểm";
+        document.getElementById(`prog-pct-${tabId}`).textContent = "0%";
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "score-banner";
+            banner.innerHTML = "";
+        }
+    }
+
+    function shellHtml(tabId, title, count, desc, bodyHtml) {
+        return `
+            <div class="quiz-container">
+                <div class="card-header-row">
+                    <h2>${title}</h2>
+                    <span class="count-badge">Tổng: ${count} câu</span>
+                </div>
+                <div class="tab-desc">${desc}</div>
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="prog-text-${tabId}">Chưa chấm điểm</span>
+                        <span id="prog-pct-${tabId}">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-fill-${tabId}"></div>
+                    </div>
+                </div>
+                ${bodyHtml}
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">✅ Kiểm tra đáp án</button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">🔄 Làm lại</button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">🔀 Xáo trộn</button>
+                </div>
+                <div class="score-banner" id="score-${tabId}"></div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 3. RENDER 5 TABS
+    // =========================================================================
+    const orderState = {
+        tab1: TAB1_QUESTIONS.map((_, i) => i),
+        tab2: TAB2_QUESTIONS.map((_, i) => i),
+        tab3: TAB3_QUESTIONS.map((_, i) => i),
+        tab4: TAB4_QUESTIONS.map((_, i) => i),
+        tab5: TAB5_QUESTIONS.map((_, i) => i)
+    };
+
+    function renderTab1() {
+        const rows = orderState.tab1.map((origIdx, i) => {
+            const q = TAB1_QUESTIONS[origIdx];
+            const inputsHtml = q.blanks.map((b, bIdx) => `
+                <div class="inline-input-group">
+                    ${b.label ? `<span class="blank-label">${b.label}</span>` : ""}
+                    <input type="text" class="answer-input" data-blank="${bIdx}" placeholder="${b.placeholder}" autocomplete="off">
+                </div>
+            `).join("");
+
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                        <span class="tag-badge">${q.tag}</span>
+                    </div>
+                    <div class="inputs-row">${inputsHtml}</div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById("tab1").innerHTML = shellHtml(
+            "tab1",
+            "📘 1. Chia động từ (If 0, 1, 2, 3)",
+            TAB1_QUESTIONS.length,
+            "Điền dạng đúng của động từ trong ngoặc. Chấp nhận dạng rút gọn như <em>won't, wouldn't, hadn't, doesn't, 'll, 'd</em>.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab2() {
+        const rows = orderState.tab2.map((origIdx, i) => {
+            const q = TAB2_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                    </div>
+                    <div class="q-hint">💡 Gợi ý: ${q.hint}</div>
+                    <input type="text" class="answer-input full-width" placeholder="Viết lại câu bằng đảo ngữ (Should / Were / Had)..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById("tab2").innerHTML = shellHtml(
+            "tab2",
+            "🔄 2. Đảo ngữ câu điều kiện",
+            TAB2_QUESTIONS.length,
+            "Viết lại câu điều kiện sang dạng đảo ngữ trang trọng sử dụng <strong>Should</strong> (loại 1), <strong>Were</strong> (loại 2) hoặc <strong>Had</strong> (loại 3).",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab3() {
+        const rows = orderState.tab3.map((origIdx, i) => {
+            const q = TAB3_QUESTIONS[origIdx];
+            if (q.type === "fill") {
+                return `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-top">
+                            <div class="q-label">
+                                <span class="q-num">${i + 1}</span>
+                                ${q.prompt}
+                                <span class="tag-badge">${q.tag}</span>
+                            </div>
+                            <input type="text" class="answer-input short-right" placeholder="Điền liên từ..." autocomplete="off">
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                        <span class="tag-badge">${q.tag}</span>
+                    </div>
+                    <input type="text" class="answer-input full-width" placeholder="Viết lại câu hoàn chỉnh..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById("tab3").innerHTML = shellHtml(
+            "tab3",
+            "🔀 3. Viết lại với Unless / Without / But for / As long as / In case",
+            TAB3_QUESTIONS.length,
+            "Kết hợp điền từ nối và viết lại câu điều kiện tương đương bằng <em>unless, without, but for, as long as, provided (that), in case</em>.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab4() {
+        const rows = orderState.tab4.map((origIdx, i) => {
+            const q = TAB4_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-top">
+                        <div class="q-label">
+                            <span class="q-num">${i + 1}</span>
+                            ${q.prompt}
+                            <span class="tag-badge">${q.tag}</span>
+                        </div>
+                        <input type="text" class="answer-input short-right" placeholder="Chia động từ..." autocomplete="off">
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById("tab4").innerHTML = shellHtml(
+            "tab4",
+            "✨ 4. Câu Wish & Could",
+            TAB4_QUESTIONS.length,
+            "Điền dạng đúng của động từ trong câu ước <strong>Wish</strong> (hiện tại, quá khứ, phàn nàn <em>would</em>, khả năng <em>could / could have</em>).",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab5() {
+        const rows = orderState.tab5.map((origIdx, i) => {
+            const q = TAB5_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                    </div>
+                    <div class="q-hint">💡 Gợi ý: ${q.hint}</div>
+                    <input type="text" class="answer-input full-width" placeholder="Gõ đáp án của bạn..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById("tab5").innerHTML = shellHtml(
+            "tab5",
+            "🎯 5. Tổng hợp thực hành",
+            TAB5_QUESTIONS.length,
+            "10 câu tổng hợp thực hành kết hợp câu điều kiện, đảo ngữ, viết lại câu tương đương và câu ước Wish.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    // =========================================================================
+    // 4. KIỂM TRA, LÀM LẠI, XÁO TRỘN
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        const dataMap = {
+            tab1: TAB1_QUESTIONS,
+            tab2: TAB2_QUESTIONS,
+            tab3: TAB3_QUESTIONS,
+            tab4: TAB4_QUESTIONS,
+            tab5: TAB5_QUESTIONS
+        };
+        const questions = dataMap[tabId];
+        const container = document.getElementById(tabId);
+        let correct = 0;
+
+        container.querySelectorAll(".question-item").forEach(item => {
+            const origIdx = Number(item.dataset.origIdx);
+            const q = questions[origIdx];
+            const fb = item.querySelector(".q-feedback");
+            item.classList.remove("is-correct", "is-wrong");
+            fb.classList.remove("show", "correct", "wrong");
+
+            let allOk = true;
+            if (tabId === "tab1") {
+                const inputs = item.querySelectorAll("input");
+                q.blanks.forEach((b, bIdx) => {
+                    if (!isMatch(inputs[bIdx].value, b.answers)) {
+                        allOk = false;
                     }
                 });
+            } else {
+                const input = item.querySelector("input");
+                allOk = isMatch(input.value, q.answers);
+            }
+
+            if (allOk) {
+                correct++;
+                item.classList.add("is-correct");
+                fb.classList.add("show", "correct");
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+            } else {
+                item.classList.add("is-wrong");
+                fb.classList.add("show", "wrong");
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án đúng: <strong>${q.display}</strong><br>📘 ${q.explanation}`;
             }
         });
-        
-        const resultDiv = document.getElementById(resultId);
-        resultDiv.style.display = 'block';
-        const total = questions.length;
-        const progressFill = document.getElementById(progressId);
-        progressFill.style.width = (score / total * 100) + '%';
-        
-        let message = '';
-        if (score === total) {
-            message = '🏆 Hoàn hảo! Bạn đã nắm vững kiến thức!';
-        } else if (score >= 24) {
-            message = '🌟 Rất tốt! Bạn hiểu rõ về câu điều kiện và wish!';
-        } else if (score >= 18) {
-            message = '📖 Khá ổn. Xem lại lý thuyết để chắc chắn hơn!';
-        } else {
-            message = '💪 Đừng nản! Hãy học kỹ lý thuyết và thử lại nhé!';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-</script>
 
+        updateProgress(tabId, correct, questions.length);
+    };
+
+    window.resetTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => {
+            item.classList.remove("is-correct", "is-wrong");
+            item.querySelectorAll("input").forEach(inp => inp.value = "");
+            const fb = item.querySelector(".q-feedback");
+            if (fb) {
+                fb.className = "q-feedback";
+                fb.innerHTML = "";
+            }
+        });
+        clearProgress(tabId);
+    };
+
+    window.shuffleTab = function(tabId) {
+        orderState[tabId] = shuffle(orderState[tabId]);
+        if (tabId === "tab1") renderTab1();
+        else if (tabId === "tab2") renderTab2();
+        else if (tabId === "tab3") renderTab3();
+        else if (tabId === "tab4") renderTab4();
+        else if (tabId === "tab5") renderTab5();
+    };
+
+    // =========================================================================
+    // 5. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active");
+        });
+    });
+
+    renderTab1();
+    renderTab2();
+    renderTab3();
+    renderTab4();
+    renderTab5();
+})();
+</script>
 </body>
 </html>
