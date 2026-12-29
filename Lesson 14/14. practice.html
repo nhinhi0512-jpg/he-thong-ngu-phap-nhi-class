@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài tập Phrasal Verbs | Anh Ngữ Toàn Diện</title>
+    <title>Bài 14: Luyện tập Phrasal Verbs | Lớp Tiếng Anh Cô Quỳnh Nhi</title>
     <style>
+        /* ----- Reset & Biến màu vàng trầm – kem ấm áp đồng bộ file lý thuyết ----- */
         * {
             margin: 0;
             padding: 0;
@@ -21,20 +22,29 @@
             --dark: #4f4228;
             --card-bg: rgba(255, 251, 240, 0.92);
             --border-soft: #ddd0b6;
+            --correct-bg: #e7eed8;
+            --correct-border: #5a7a3e;
+            --correct-text: #2e431c;
+            --wrong-bg: #f6e1dc;
+            --wrong-border: #a5524a;
+            --wrong-text: #6a2822;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, sans-serif;
+            font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             background: linear-gradient(145deg, #f5edd9 0%, #e3d5b0 40%, #d4c29a 100%);
             min-height: 100vh;
             margin: 0;
-            padding: 0;
+            padding: 0 0 28px;
+            color: var(--dark);
         }
 
+        /* ----- HEADER ----- */
         .master-header {
             background: rgba(255, 251, 240, 0.88);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -46,751 +56,1303 @@
         }
 
         .nav-home {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
-            background: rgba(179, 152, 90, 0.12);
-            padding: 8px 20px;
+            gap: 10px;
+            background: rgba(179, 152, 90, 0.14);
+            padding: 9px 20px;
             border-radius: 60px;
             transition: all 0.2s ease;
             text-decoration: none;
             color: var(--primary);
             font-weight: 600;
+            font-size: 0.94rem;
         }
+
         .nav-home:hover {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             transform: translateY(-2px);
             box-shadow: 0 6px 14px rgba(179, 152, 90, 0.3);
         }
-        .nav-home svg { width: 22px; height: 22px; fill: var(--primary); transition: fill 0.2s; }
-        .nav-home:hover svg { fill: white; }
+
+        .title-section {
+            text-align: center;
+            padding: 0.2rem 1rem;
+        }
+
+        .title-section h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(122, 107, 61, 0.10);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+
+        .title-section .sub {
+            color: var(--dark);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 2px;
+        }
 
         .nav-theory {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #b3985a, #7a6b3d);
-            padding: 8px 24px;
+            padding: 9px 24px;
             border-radius: 60px;
             text-decoration: none;
-            color: white;
+            color: #ffffff;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.94rem;
             transition: all 0.2s;
             box-shadow: 0 4px 10px rgba(179, 152, 90, 0.25);
         }
+
         .nav-theory:hover {
             transform: scale(1.02);
             background: linear-gradient(135deg, #9e854a, #5f522f);
             box-shadow: 0 8px 18px rgba(179, 152, 90, 0.35);
         }
 
-        .title-section {
-            text-align: center;
-            padding: 0.3rem 1rem;
-        }
-        .title-section h1 { font-size: 1.6rem; color: var(--primary); }
-        .title-section .sub { color: var(--dark); font-size: 0.9rem; font-weight: 500; }
-
+        /* ----- CONTAINER ----- */
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1180px;
+            margin: 1.6rem auto 1.5rem;
             padding: 0 1.2rem;
         }
 
+        /* ----- TABS dạng pill ----- */
         .tabs {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            background: rgba(255, 251, 240, 0.7);
-            backdrop-filter: blur(4px);
+            gap: 10px;
+            background: rgba(255, 251, 240, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-radius: 60px;
             padding: 8px 12px;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
             flex-wrap: wrap;
             border: 1px solid #d4c29a;
         }
+
         .tab-btn {
-            padding: 12px 24px;
+            flex: 1 1 auto;
+            min-width: 170px;
+            padding: 11px 16px;
             border: none;
-            background: rgba(179, 152, 90, 0.08);
-            font-weight: bold;
-            font-size: 0.95rem;
+            background: rgba(179, 152, 90, 0.10);
+            font-weight: 700;
+            font-size: 0.88rem;
             color: var(--primary);
             cursor: pointer;
             border-radius: 40px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
+            font-family: inherit;
         }
-        .tab-btn:hover { background: rgba(179, 152, 90, 0.20); transform: translateY(-2px); }
-        .tab-btn.active { background: var(--secondary); color: white; box-shadow: 0 6px 12px rgba(179, 152, 90, 0.25); }
 
-        .tab-content { display: none; animation: fadeSlide 0.4s ease; }
-        .tab-content.active { display: block; }
-        @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .tab-btn:hover:not(.active) {
+            background: rgba(179, 152, 90, 0.22);
+            transform: translateY(-2px);
+        }
 
-        .card {
+        .tab-btn.active {
+            background: var(--secondary);
+            color: #ffffff;
+            box-shadow: 0 6px 12px rgba(179, 152, 90, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.32s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ----- CARD CONTAINER ----- */
+        .quiz-container {
             background: var(--card-bg);
             backdrop-filter: blur(4px);
             border-radius: 32px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(122, 107, 61, 0.12);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(122, 107, 61, 0.14);
             border: 1px solid var(--border-soft);
         }
 
-        h2 { color: var(--primary); border-left: 6px solid var(--secondary); padding-left: 18px; margin-bottom: 1rem; }
-        h3 { color: var(--secondary); margin: 1.5rem 0 0.8rem; }
-
-        .exercise-box {
-            background: #fcf7ec;
-            border-radius: 24px;
-            padding: 1.5rem;
-            margin-bottom: 1.8rem;
-            border: 1px solid #ddd0b6;
+        .card-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px dashed #d4c29a;
         }
-        .exercise-title {
+
+        .card-header-row h2 {
+            color: var(--primary);
+            border-left: 6px solid var(--secondary);
+            padding-left: 14px;
+            font-size: 1.32rem;
+            margin: 0;
+        }
+
+        .count-badge {
+            background: #f5edd9;
+            color: var(--primary);
+            border: 1px solid #d4c29a;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .tab-desc {
+            background: #f5edd9;
+            border-left: 5px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.92rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.58;
+        }
+
+        /* ----- PROGRESS BAR ----- */
+        .progress-wrap {
+            margin-bottom: 1.4rem;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9dec4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #b3985a, #7a6b3d);
+            border-radius: 10px;
+            transition: width 0.35s ease;
+            width: 0%;
+        }
+
+        /* ----- TAB 1: MATCH GROUPS ----- */
+        .match-group {
+            background: var(--light);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 1.25rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .match-group-title {
             font-weight: 700;
             color: var(--primary);
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
+            font-size: 1.02rem;
+            margin-bottom: 0.7rem;
             display: flex;
-            gap: 12px;
             align-items: center;
+            gap: 8px;
         }
+
         .word-bank {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin: 12px 0 16px;
-        }
-        .word-bank .drag-word {
-            background: #ede3c8;
-            padding: 8px 18px;
-            border-radius: 40px;
-            cursor: grab;
-            font-weight: 600;
-            color: var(--dark);
-            border: 2px solid #d4c29a;
-            transition: 0.15s;
-            user-select: none;
-        }
-        .word-bank .drag-word:active { cursor: grabbing; opacity: 0.6; }
-        .word-bank .drag-word.dragging { opacity: 0.4; }
-        .word-bank .drag-word.placed { background: #c9d4b0; border-color: var(--success); cursor: default; opacity: 0.7; }
-
-        .match-item, .fill-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 8px 0;
-            padding: 8px 12px;
+            gap: 8px;
+            margin: 8px 0 14px;
+            padding: 10px 12px;
             background: #f5edd9;
             border-radius: 16px;
+            border: 1px dashed #c9b07b;
+            min-height: 48px;
+        }
+
+        .word-chip {
+            background: #fffbf0;
+            color: var(--primary);
+            border: 1.5px solid #c9b07b;
+            padding: 7px 14px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+            user-select: none;
+        }
+
+        .word-chip:hover:not(.used) {
+            background: #ede3c8;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .word-chip.selected {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(122, 107, 61, 0.25);
+        }
+
+        .word-chip.used {
+            opacity: 0.38;
+            background: #e9dec4;
+            cursor: default;
+            text-decoration: line-through;
+        }
+
+        .match-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .question-item {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 1.1rem 1.25rem;
+            border: 1.5px solid var(--border-soft);
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+
+        .question-item.is-wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        .match-row-top {
+            display: flex;
             flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
         }
-        .match-item .def {
-            flex: 1;
-            min-width: 150px;
+
+        .q-label {
+            flex: 1 1 300px;
+            font-weight: 600;
+            font-size: 0.97rem;
             color: var(--dark);
+            line-height: 1.55;
         }
-        .match-item .drop-zone, .fill-item .drop-zone {
-            min-width: 140px;
-            min-height: 44px;
-            border: 2px dashed #b3985a;
-            border-radius: 40px;
-            padding: 6px 16px;
-            background: #fcf7ec;
+
+        .q-num {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: 0.2s;
-            font-weight: 500;
-            color: var(--dark);
-        }
-        .match-item .drop-zone.drag-over, .fill-item .drop-zone.drag-over {
-            background: #ede3c8;
-            border-color: var(--success);
-            transform: scale(1.02);
-        }
-        .match-item .drop-zone.filled, .fill-item .drop-zone.filled {
-            border-style: solid;
-            border-color: var(--success);
-            background: #e6f0d6;
-        }
-        .match-item .drop-zone.wrong, .fill-item .drop-zone.wrong {
-            border-color: var(--danger);
-            background: #f5d6d6;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b3985a, #7a6b3d);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
         }
 
-        .fill-item .sentence {
-            flex: 1;
-            min-width: 200px;
+        .match-slot {
+            min-width: 175px;
+            min-height: 42px;
+            padding: 7px 16px;
+            border: 2px dashed #b3985a;
+            border-radius: 24px;
+            background: #fffdf7;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .match-slot:hover {
+            background: #f5edd9;
+            border-color: var(--primary);
+        }
+
+        .match-slot.has-value {
+            border-style: solid;
+            background: #ede3c8;
             color: var(--dark);
         }
-        .fill-item .sentence .blank {
+
+        /* ----- INPUT QUESTIONS (Tab 2, 4, 5) ----- */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .tag-badge {
             display: inline-block;
-            min-width: 120px;
-            border-bottom: 2px dashed var(--secondary);
-            margin: 0 4px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #ede3c8;
+            color: var(--primary);
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.84rem;
+            color: var(--primary);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .error-text {
+            color: #7d2c24;
+            background: #f5d8d2;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: underline wavy #a5524a;
+            text-underline-offset: 3px;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 10px 14px;
+            border: 1.5px solid #c9b07b;
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--dark);
+            font-family: inherit;
+            transition: all 0.2s ease;
+            min-width: 170px;
+            width: 100%;
+            max-width: 240px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(179, 152, 90, 0.25);
+        }
+
+        .question-item.is-correct .answer-input {
+            border: 2px solid var(--correct-border);
+        }
+
+        .question-item.is-wrong .answer-input {
+            border: 2px solid var(--wrong-border);
+        }
+
+        /* ----- TAB 3: REORDER ANSWER ZONE ----- */
+        .answer-zone {
+            min-height: 50px;
+            background: #fffdf7;
+            border: 2px dashed #c9b07b;
+            border-radius: 16px;
+            padding: 8px 12px;
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .answer-zone .placeholder-text {
+            color: #9b8c6b;
+            font-size: 0.88rem;
+            font-style: italic;
+        }
+
+        .selected-chip {
+            background: var(--secondary);
+            color: #ffffff;
+            border: none;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 0.9rem;
             font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+
+        .selected-chip:hover {
+            background: var(--primary);
+            transform: scale(0.96);
+        }
+
+        .chip-tools {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 7px;
+            font-size: 0.82rem;
             color: var(--primary);
         }
 
-        .check-btn {
-            background: var(--secondary);
-            color: white;
-            padding: 10px 28px;
+        .chip-action-btn {
+            background: none;
             border: none;
-            border-radius: 60px;
-            font-weight: bold;
+            color: var(--primary);
+            font-weight: 700;
             cursor: pointer;
-            transition: 0.2s;
-            margin-top: 12px;
+            font-size: 0.82rem;
+            text-decoration: underline;
+            font-family: inherit;
         }
-        .check-btn:hover { background: #7a6b3d; transform: scale(1.02); }
 
-        .result-msg {
-            margin-top: 12px;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 30px;
-            display: inline-block;
+        /* ----- FEEDBACK ----- */
+        .q-feedback {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.89rem;
+            line-height: 1.5;
         }
-        .result-msg.correct { background: #d4c9a8; color: #3f351e; }
-        .result-msg.wrong { background: #ecd6c0; color: #5f3d2b; }
 
-        .quiz-container .question {
-            background: #fcf7ec;
-            border-radius: 24px;
-            padding: 1.2rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid #d4c29a;
+        .q-feedback.show {
+            display: block;
         }
-        .question-text { font-weight: 700; color: var(--primary); margin-bottom: 0.8rem; }
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 10px;
+
+        .q-feedback.correct {
+            background: #d7e4c1;
+            color: var(--correct-text);
+            border-left: 4px solid var(--correct-border);
         }
-        .option-label {
+
+        .q-feedback.wrong {
+            background: #f0cfc9;
+            color: var(--wrong-text);
+            border-left: 4px solid var(--wrong-border);
+        }
+
+        /* ----- ACTION BUTTONS ----- */
+        .tab-actions {
             display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #d4c29a;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #8f7a3e, #66562b);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(122, 107, 61, 0.28);
+        }
+
+        .btn-reset {
+            background: var(--light);
+            color: var(--primary);
+            border: 1.5px solid #c9b07b;
+        }
+
+        .btn-reset:hover {
+            background: #ede3c8;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #b3985a, #7a6b3d);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(179, 152, 90, 0.28);
+        }
+
+        .score-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 1rem;
             align-items: center;
             gap: 10px;
-            background: #f5edd9;
-            padding: 8px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: 0.15s;
-        }
-        .option-label:hover { background: #ede3c8; }
-        .option-label input { accent-color: var(--secondary); width: 18px; height: 18px; }
-        .option-label.correct { background: #d4c9a8 !important; border-color: var(--success); }
-        .option-label.incorrect { background: #ecd6c0 !important; border-color: var(--danger); }
-
-        .submit-btn {
-            background: linear-gradient(135deg, #b3985a, #7a6b3d);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(179, 152, 90, 0.25);
-        }
-        .submit-btn:hover { transform: scale(1.02); background: linear-gradient(135deg, #9e854a, #5f522f); }
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #f5edd9;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
             border: 2px solid #d4c29a;
         }
-        .pagination {
+
+        .score-banner.show {
             display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 1rem 0;
         }
-        .page-btn {
-            padding: 6px 16px;
-            border-radius: 30px;
-            border: 1px solid #d4c29a;
-            background: #fcf7ec;
-            cursor: pointer;
-            transition: 0.15s;
+
+        .score-banner.perfect {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            border-color: var(--correct-border);
         }
-        .page-btn.active { background: var(--secondary); color: white; border-color: var(--secondary); }
-        .page-btn:hover { background: #ede3c8; }
+
+        .score-banner.good {
+            background: #f5edd9;
+            color: var(--primary);
+            border-color: var(--secondary);
+        }
+
+        .score-banner.try-again {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+            border-color: var(--wrong-border);
+        }
 
         footer {
             text-align: center;
             color: var(--dark);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.8;
+            padding: 1.5rem 1rem 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            opacity: 0.9;
         }
 
-        @media (max-width: 700px) {
-            .master-header { padding: 1rem; }
-            .tab-btn { padding: 8px 16px; font-size: 0.8rem; }
-            .card { padding: 1.2rem; }
-            .match-item, .fill-item { flex-direction: column; align-items: stretch; }
-            .word-bank .drag-word { font-size: 0.85rem; padding: 6px 14px; }
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 720px) {
+            .master-header {
+                padding: 0.9rem 1rem;
+                justify-content: center;
+            }
+            .title-section {
+                width: 100%;
+                order: -1;
+            }
+            .title-section h1 {
+                font-size: 1.18rem;
+            }
+            .nav-home, .nav-theory {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.86rem;
+            }
+            .tabs {
+                border-radius: 26px;
+                padding: 8px;
+            }
+            .tab-btn {
+                min-width: calc(50% - 6px);
+                font-size: 0.8rem;
+                padding: 9px 10px;
+            }
+            .quiz-container {
+                padding: 1.25rem 1rem;
+                border-radius: 24px;
+            }
+            .card-header-row h2 {
+                font-size: 1.1rem;
+            }
+            .answer-input, .match-slot {
+                max-width: 100%;
+                width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="master-header">
-    <a href="../index.html" class="nav-home" title="Quay về trang chủ">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/>
-        </svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
-    <div class="title-section">
-        <h1>📝 Bài tập Phrasal Verbs</h1>
-        <div class="sub">Giúp ghi nhớ hơn 100 cụm động từ phổ biến</div>
-    </div>
-    <a href="./14. phrasal verbs.html" class="nav-theory">
-        📘 Xem lý thuyết
-    </a>
-</div>
-
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('tab1')">🔗 1. Ghép định nghĩa</button>
-        <button class="tab-btn" onclick="openTab('tab2')">✍️ 2. Hoàn thành câu</button>
-        <button class="tab-btn" onclick="openTab('tab3')">🎯 3. Trắc nghiệm (60 câu)</button>
-    </div>
-
-    <!-- TAB 1: GHÉP ĐỊNH NGHĨA -->
-    <div id="tab1" class="tab-content active">
-        <div class="card">
-            <h2>🔗 Ghép phrasal verb với định nghĩa</h2>
-            <p style="margin-bottom: 1rem;">📌 Kéo thả từ cho sẵn vào nghĩa tiếng Việt phù hợp</p>
-            <div id="matchContainer"></div>
+    <!-- ===== HEADER ===== -->
+    <div class="master-header">
+        <a href="../index.html" class="nav-home" title="Quay về trang chủ">
+            <span>← Về trang chủ</span>
+        </a>
+        <div class="title-section">
+            <h1>📝 Bài 14: Luyện tập Phrasal Verbs</h1>
+            <div class="sub">Cụm động từ – Lớp Tiếng Anh Cô Quỳnh Nhi</div>
         </div>
+        <a href="./14. phrasal verbs.html" class="nav-theory">
+            <span>📘 Xem lý thuyết</span>
+        </a>
     </div>
 
-    <!-- TAB 2: HOÀN THÀNH CÂU -->
-    <div id="tab2" class="tab-content">
-        <div class="card">
-            <h2>✍️ Điền phrasal verb vào câu</h2>
-            <p style="margin-bottom: 1rem;">📌 Kéo thả từ cho sẵn vào mô tả phù hợp</p>
-            <div id="fillContainer"></div>
+    <div class="container">
+        <!-- ===== 5 TABS ===== -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab1">🔗 1. Ghép nghĩa (20 câu)</button>
+            <button class="tab-btn" data-tab="tab2">🧩 2. Điền tiểu từ (15 câu)</button>
+            <button class="tab-btn" data-tab="tab3">🔤 3. Sắp xếp từ (10 câu)</button>
+            <button class="tab-btn" data-tab="tab4">🔍 4. Tìm &amp; sửa lỗi (12 câu)</button>
+            <button class="tab-btn" data-tab="tab5">✍️ 5. Viết lại câu (10 câu)</button>
         </div>
+
+        <div id="tab1" class="tab-content active"></div>
+        <div id="tab2" class="tab-content"></div>
+        <div id="tab3" class="tab-content"></div>
+        <div id="tab4" class="tab-content"></div>
+        <div id="tab5" class="tab-content"></div>
     </div>
 
-    <!-- TAB 3: TRẮC NGHIỆM 60 CÂU -->
-    <div id="tab3" class="tab-content">
-        <div class="card">
-            <h2>🎯 Trắc nghiệm Phrasal Verbs</h2>
-            <p>✅ Chọn đáp án đúng. Hệ thống sẽ chấm điểm sau khi nộp.</p>
-            <div id="quizContainer"></div>
-        </div>
-    </div>
-</div>
-
-<footer>
-    ✨ Bài tập Phrasal Verbs | Luyện tập chủ động – Nắm chắc kiến thức | Lớp Tiếng Anh cô Quỳnh Nhi ✨
-</footer>
+    <footer>
+        ✨ Bài 14: Phrasal Verbs | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
+    </footer>
 
 <script>
-    // ===== DỮ LIỆU =====
-    const exerciseWords = [
-        { verb: "break down", meaning: "bị hư hỏng", paraphrase: "My car stopped working on the highway." },
-        { verb: "bring up", meaning: "nuôi nấng", paraphrase: "She raised three children on her own." },
-        { verb: "call off", meaning: "hủy bỏ", paraphrase: "They canceled the meeting due to rain." },
-        { verb: "carry out", meaning: "thực hiện", paraphrase: "We need to execute the plan carefully." },
-        { verb: "come across", meaning: "tình cờ gặp", paraphrase: "I unexpectedly met an old friend." },
-        { verb: "cut down on", meaning: "cắt giảm", paraphrase: "You should reduce the amount of sugar you eat." },
-        { verb: "deal with", meaning: "giải quyết", paraphrase: "We have to handle this problem immediately." },
-        { verb: "drop by", meaning: "ghé qua", paraphrase: "Feel free to visit my office anytime." },
-        { verb: "figure out", meaning: "tìm ra", paraphrase: "I can't understand why she did that." },
-        { verb: "get over", meaning: "vượt qua", paraphrase: "She finally recovered from her fear of heights." },
-        { verb: "give up", meaning: "từ bỏ", paraphrase: "Never abandon your dreams." },
-        { verb: "look after", meaning: "chăm sóc", paraphrase: "Can you take care of my cat while I'm away?" },
-        { verb: "look up", meaning: "tra cứu", paraphrase: "Find the meaning of this word in the dictionary." },
-        { verb: "put off", meaning: "trì hoãn", paraphrase: "Don't postpone your homework until the last minute." },
-        { verb: "put up with", meaning: "chịu đựng", paraphrase: "I can't tolerate this noise anymore." },
-        { verb: "run into", meaning: "tình cờ gặp", paraphrase: "I unexpectedly met an old classmate at the mall." },
-        { verb: "set up", meaning: "thành lập", paraphrase: "They established a new business last year." },
-        { verb: "show off", meaning: "khoe khoang", paraphrase: "He loves to boast about his new car." },
-        { verb: "take after", meaning: "giống ai", paraphrase: "She resembles her grandmother in looks." },
-        { verb: "turn down", meaning: "từ chối", paraphrase: "She rejected the job offer because it was low-paying." }
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU 5 TAB BÀI TẬP (TỔNG CỘNG 67 CÂU)
+    // =========================================================================
+    const MATCH_GROUPS = [
+        [
+            { verb: "break down", meaning: "bị hư hỏng (xe cộ, máy móc)", explanation: "'break down' = hỏng hóc, ngưng hoạt động (VD: My car broke down on the highway)." },
+            { verb: "bring up", meaning: "nuôi nấng, dạy dỗ", explanation: "'bring up' = nuôi nấng trẻ nhỏ hoặc đề cập một vấn đề." },
+            { verb: "call off", meaning: "hủy bỏ", explanation: "'call off' = cancel (hủy bỏ cuộc họp, sự kiện)." },
+            { verb: "carry out", meaning: "thực hiện, tiến hành", explanation: "'carry out' = execute/conduct (tiến hành kế hoạch, nghiên cứu)." },
+            { verb: "come across", meaning: "tình cờ gặp, tình cờ thấy", explanation: "'come across' = vô tình bắt gặp ai hoặc thứ gì." }
+        ],
+        [
+            { verb: "cut down on", meaning: "cắt giảm (lượng tiêu thụ)", explanation: "'cut down on' = reduce (giảm bớt đường, chi tiêu...)." },
+            { verb: "deal with", meaning: "giải quyết, đối phó", explanation: "'deal with' = handle (xử lý vấn đề)." },
+            { verb: "drop by", meaning: "ghé qua, tạt vào thăm", explanation: "'drop by' = ghé thăm ngắn không hẹn trước." },
+            { verb: "figure out", meaning: "tìm ra, hiểu ra", explanation: "'figure out' = suy nghĩ để tìm ra đáp án/cách giải quyết." },
+            { verb: "get over", meaning: "vượt qua, hồi phục (bệnh/nỗi buồn)", explanation: "'get over' = recover from (khỏi bệnh, vượt qua cú sốc)." }
+        ],
+        [
+            { verb: "give up", meaning: "từ bỏ", explanation: "'give up' = stop trying / abandon (từ bỏ thói quen, ước mơ)." },
+            { verb: "look after", meaning: "chăm sóc, trông nom", explanation: "'look after' = take care of (không tách được)." },
+            { verb: "look up", meaning: "tra cứu (từ điển, thông tin)", explanation: "'look up' = tìm nghĩa từ mới hoặc thông tin." },
+            { verb: "put off", meaning: "trì hoãn, hoãn lại", explanation: "'put off' = postpone (dời sang lúc khác)." },
+            { verb: "put up with", meaning: "chịu đựng", explanation: "'put up with' = tolerate (chịu đựng tiếng ồn, ai đó...)." }
+        ],
+        [
+            { verb: "run into", meaning: "tình cờ chạm trán, gặp ai", explanation: "'run into' = tình cờ gặp người quen trên đường." },
+            { verb: "set up", meaning: "thành lập, thiết lập", explanation: "'set up' = establish (mở công ty, cài đặt hệ thống)." },
+            { verb: "show off", meaning: "khoe khoang", explanation: "'show off' = boast / phô trương đồ đạc hoặc tài năng." },
+            { verb: "take after", meaning: "giống ai (ngoại hình/tính cách)", explanation: "'take after' = resemble (giống bố/mẹ/ông/bà)." },
+            { verb: "turn down", meaning: "từ chối; vặn nhỏ", explanation: "'turn down' = reject (từ chối lời mời) hoặc giảm âm lượng." }
+        ]
     ];
 
-    // 60 câu trắc nghiệm - TẤT CẢ ĐÁP ÁN ĐỀU LÀ PHRASAL VERBS KHÁC NHAU
-    const quizData = [
-        // Câu 1-41: giữ nguyên (mỗi câu 4 đáp án khác nhau)
-        { q: "My car _____ on the highway.", a: "broke down", b: "broke up", c: "broke in", d: "broke out", correct: "a" },
-        { q: "She _____ three children on her own.", a: "brought up", b: "brought in", c: "brought out", d: "brought over", correct: "a" },
-        { q: "They _____ the meeting due to bad weather.", a: "called off", b: "called on", c: "called out", d: "called up", correct: "a" },
-        { q: "We need to _____ the plan carefully.", a: "carry out", b: "carry on", c: "carry over", d: "carry off", correct: "a" },
-        { q: "I _____ an old photo while cleaning.", a: "came across", b: "came over", c: "came up", d: "came out", correct: "a" },
-        { q: "You should _____ sugar to stay healthy.", a: "cut down on", b: "cut off", c: "cut in", d: "cut out", correct: "a" },
-        { q: "We need to _____ this issue immediately.", a: "deal with", b: "deal in", c: "deal out", d: "deal up", correct: "a" },
-        { q: "Feel free to _____ my office anytime.", a: "drop by", b: "drop off", c: "drop out", d: "drop in", correct: "a" },
-        { q: "I can't _____ why she did that.", a: "figure out", b: "figure in", c: "figure on", d: "figure up", correct: "a" },
-        { q: "She finally _____ her fear of heights.", a: "got over", b: "got along", c: "got away", d: "got back", correct: "a" },
-        { q: "Never _____ on your dreams.", a: "give up", b: "give in", c: "give out", d: "give off", correct: "a" },
-        { q: "Can you _____ my cat while I'm away?", a: "look after", b: "look for", c: "look up", d: "look over", correct: "a" },
-        { q: "_____ this word in the dictionary.", a: "Look up", b: "Look after", c: "Look for", d: "Look into", correct: "a" },
-        { q: "Don't _____ your homework until the last minute.", a: "put off", b: "put on", c: "put out", d: "put up", correct: "a" },
-        { q: "I can't _____ this noise anymore.", a: "put up with", b: "put up", c: "put on", d: "put off", correct: "a" },
-        { q: "I _____ an old classmate at the mall.", a: "ran into", b: "ran out", c: "ran over", d: "ran after", correct: "a" },
-        { q: "They _____ a new business last year.", a: "set up", b: "set off", c: "set out", d: "set in", correct: "a" },
-        { q: "He loves to _____ his new car.", a: "show off", b: "show up", c: "show out", d: "show in", correct: "a" },
-        { q: "She _____ her grandmother in looks.", a: "takes after", b: "takes over", c: "takes up", d: "takes on", correct: "a" },
-        { q: "She _____ the job offer because it was low-paying.", a: "turned down", b: "turned up", c: "turned off", d: "turned on", correct: "a" },
-        { q: "We need to _____ the old building.", a: "pull down", b: "pull off", c: "pull over", d: "pull through", correct: "a" },
-        { q: "The plane _____ at 6 p.m.", a: "took off", b: "took on", c: "took over", d: "took up", correct: "a" },
-        { q: "He _____ his father in personality.", a: "takes after", b: "takes over", c: "takes on", d: "takes up", correct: "a" },
-        { q: "Please _____ your shoes before entering.", a: "take off", b: "take on", c: "take over", d: "take up", correct: "a" },
-        { q: "The company _____ 20 new staff.", a: "took on", b: "took off", c: "took over", d: "took up", correct: "a" },
-        { q: "He _____ the business after his father.", a: "took over", b: "took on", c: "took off", d: "took up", correct: "a" },
-        { q: "The teacher _____ the student for being late.", a: "told off", b: "told on", c: "told out", d: "told up", correct: "a" },
-        { q: "I need to _____ the offer before deciding.", a: "think over", b: "think about", c: "think up", d: "think out", correct: "a" },
-        { q: "_____ the lights when you leave.", a: "Turn off", b: "Turn on", c: "Turn up", d: "Turn down", correct: "a" },
-        { q: "He _____ late again this morning.", a: "turned up", b: "turned on", c: "turned off", d: "turned down", correct: "a" },
-        { q: "I _____ at 6 a.m. every day.", a: "wake up", b: "wake off", c: "wake on", d: "wake out", correct: "a" },
-        { q: "_____ before the match to avoid injury.", a: "Warm up", b: "Warm down", c: "Warm over", d: "Warm in", correct: "a" },
-        { q: "These shoes are _____ out.", a: "worn out", b: "wearing out", c: "wear out", d: "wears out", correct: "a" },
-        { q: "I _____ at the gym every morning.", a: "work out", b: "work on", c: "work in", d: "work over", correct: "a" },
-        { q: "She _____ a solution to the problem.", a: "came up with", b: "came up", c: "came over", d: "came out", correct: "a" },
-        { q: "We need to _____ the facts.", a: "check out", b: "check in", c: "check over", d: "check up", correct: "a" },
-        { q: "He _____ a story to explain his absence.", a: "made up", b: "made out", c: "made over", d: "made off", correct: "a" },
-        { q: "The tradition was _____ down.", a: "passed down", b: "passing down", c: "pass down", d: "passes down", correct: "a" },
-        { q: "I'll _____ you up at 7.", a: "pick up", b: "pick out", c: "pick on", d: "pick over", correct: "a" },
-        { q: "_____ your toys away.", a: "Put away", b: "Put up", c: "Put off", d: "Put on", correct: "a" },
-        { q: "_____ your name here.", a: "Put down", b: "Put up", c: "Put on", d: "Put off", correct: "a" },
-        // Câu 42-60: MỖI CÂU 4 ĐÁP ÁN LÀ 4 PHRASAL VERBS KHÁC NHAU
-        { q: "The power was _____ off.", a: "cut off", b: "put on", c: "turn down", d: "get in", correct: "a" },
-        { q: "We _____ out of milk.", a: "ran out", b: "got up", c: "put off", d: "gave in", correct: "a" },
-        { q: "They _____ the old rules.", a: "did away with", b: "looked after", c: "broke into", d: "carried on", correct: "a" },
-        { q: "She _____ down on sugar.", a: "cut down", b: "took up", c: "set off", d: "ran into", correct: "a" },
-        { q: "I _____ on you to help me.", a: "count on", b: "give up", c: "turn off", d: "look for", correct: "a" },
-        { q: "He _____ down on the bed.", a: "lay down", b: "stood up", c: "sat in", d: "went out", correct: "a" },
-        { q: "She _____ out the candles.", a: "blew out", b: "took off", c: "put on", d: "ran away", correct: "a" },
-        { q: "We _____ off early in the morning.", a: "set off", b: "got in", c: "put down", d: "looked up", correct: "a" },
-        { q: "He _____ out to be a doctor.", a: "ended up", b: "started out", c: "gave up", d: "took over", correct: "a" },
-        { q: "I _____ along with my classmates.", a: "get along", b: "run into", c: "put up", d: "turn down", correct: "a" },
-        { q: "She _____ in the car.", a: "got in", b: "put on", c: "took off", d: "set up", correct: "a" },
-        { q: "_____ off at the next stop.", a: "Get off", b: "Put on", c: "Look up", d: "Give in", correct: "a" },
-        { q: "He _____ on the bus.", a: "got on", b: "took off", c: "put down", d: "ran out", correct: "a" },
-        { q: "They _____ on with their project.", a: "got on", b: "gave up", c: "took over", d: "set off", correct: "a" },
-        { q: "_____ out of here!", a: "Get out", b: "Put on", c: "Look up", d: "Give in", correct: "a" },
-        { q: "She _____ the flu.", a: "got over", b: "gave up", c: "took after", d: "ran into", correct: "a" },
-        { q: "_____ rid of old clothes.", a: "Get rid of", b: "Put on", c: "Look up", d: "Give in", correct: "a" },
-        { q: "I _____ up at 6.", a: "get up", b: "put on", c: "take off", d: "run out", correct: "a" },
-        { q: "The alarm _____ off.", a: "went off", b: "put on", c: "took off", d: "ran out", correct: "a" }
+    const PARTICLE_QUESTIONS = [
+        { prompt: "Can you look ____ this word in the dictionary?", hint: "tra cứu", answers: ["up"], display: "up", explanation: "'look up' = tra cứu thông tin / từ vựng." },
+        { prompt: "Never give ____ on your dreams.", hint: "từ bỏ", answers: ["up"], display: "up", explanation: "'give up' = từ bỏ." },
+        { prompt: "She turned ____ the job offer because the salary was low.", hint: "từ chối", answers: ["down"], display: "down", explanation: "'turn down' = từ chối." },
+        { prompt: "We ran ____ of milk, so I need to buy some.", hint: "hết, cạn kiệt", answers: ["out"], display: "out", explanation: "'run out of' = cạn kiệt, hết thứ gì." },
+        { prompt: "I can't put ____ with this loud noise anymore.", hint: "chịu đựng", answers: ["up"], display: "up", explanation: "'put up with' = chịu đựng." },
+        { prompt: "My car broke ____ on the highway yesterday.", hint: "bị hư hỏng", answers: ["down"], display: "down", explanation: "'break down' = hỏng máy, hư xe." },
+        { prompt: "Please take ____ your shoes before entering the house.", hint: "cởi ra", answers: ["off"], display: "off", explanation: "'take off' = cởi (giày, áo) / máy bay cất cánh." },
+        { prompt: "They decided to call ____ the outdoor concert due to heavy rain.", hint: "hủy bỏ", answers: ["off"], display: "off", explanation: "'call off' = hủy bỏ." },
+        { prompt: "The scientists will carry ____ a new experiment next week.", hint: "tiến hành, thực hiện", answers: ["out"], display: "out", explanation: "'carry out' = thực hiện, tiến hành." },
+        { prompt: "It took her two weeks to get ____ the flu.", hint: "vượt qua, khỏi bệnh", answers: ["over"], display: "over", explanation: "'get over' = hồi phục sau bệnh / vượt qua nỗi buồn." },
+        { prompt: "She came ____ with a brilliant solution to the problem.", hint: "nghĩ ra (ý tưởng)", answers: ["up"], display: "up", explanation: "'come up with' = nghĩ ra ý tưởng, giải pháp." },
+        { prompt: "You should cut ____ on sugar to stay healthy.", hint: "cắt giảm", answers: ["down"], display: "down", explanation: "'cut down on' = cắt giảm lượng tiêu thụ." },
+        { prompt: "They set ____ a small coffee shop near the university.", hint: "thành lập, mở ra", answers: ["up"], display: "up", explanation: "'set up' = thành lập, thiết lập." },
+        { prompt: "I can't figure ____ how to fix this printer.", hint: "tìm ra, hiểu ra", answers: ["out"], display: "out", explanation: "'figure out' = tìm ra cách giải quyết." },
+        { prompt: "Feel free to drop ____ my house whenever you are free.", hint: "ghé qua thăm", answers: ["by", "in"], display: "by (hoặc in)", explanation: "'drop by / drop in' = ghé qua thăm ngắn." }
     ];
 
-    // Đảm bảo đúng 60 câu
-    console.log('Tổng số câu quiz:', quizData.length);
+    const REORDER_QUESTIONS = [
+        { words: ["the", "music", "Turn", "down."], answers: ["turn the music down", "turn down the music"], display: "Turn the music down. (hoặc Turn down the music.)", explanation: "'turn down' là separable phrasal verb nên danh từ 'the music' có thể đứng giữa hoặc sau." },
+        { words: ["Turn", "down.", "it"], answers: ["turn it down"], display: "Turn it down.", explanation: "Khi tân ngữ là đại từ ('it'), BẮT BUỘC phải đặt đại từ ở GIỮA 'turn' và 'down'." },
+        { words: ["the", "after", "children.", "Look"], answers: ["look after the children"], display: "Look after the children.", explanation: "'look after' là inseparable (không tách được) nên 'the children' luôn đứng sau." },
+        { words: ["up", "the", "dictionary.", "in", "word", "Look"], answers: ["look up the word in the dictionary", "look the word up in the dictionary"], display: "Look up the word in the dictionary.", explanation: "'look up' tách được với danh từ 'the word'." },
+        { words: ["off", "your", "Put", "coat.", "don't", "take", "it"], hint: "Chỉ cần sắp xếp đúng câu: Don't take your coat off.", words: ["Don't", "coat", "off.", "take", "your"], answers: ["don't take your coat off", "don't take off your coat"], display: "Don't take your coat off.", explanation: "'take off' tách được khi đi với cụm danh từ 'your coat'." },
+        { words: ["give", "up.", "Never", "it"], answers: ["never give it up"], display: "Never give it up.", explanation: "Đại từ 'it' đứng giữa 'give' và 'up'." },
+        { words: ["meeting", "called", "off.", "They", "the"], answers: ["they called off the meeting", "they called the meeting off"], display: "They called off the meeting.", explanation: "'call off' là separable phrasal verb." },
+        { words: ["shoes", "Put", "on.", "your"], answers: ["put your shoes on", "put on your shoes"], display: "Put your shoes on.", explanation: "'put on' (mặc/đi vào) có thể tách được với danh từ." },
+        { words: ["down", "She", "turned", "offer.", "the"], answers: ["she turned down the offer", "she turned the offer down"], display: "She turned down the offer.", explanation: "'turn down' (từ chối) tách được với danh từ 'the offer'." },
+        { words: ["up", "Please", "the", "pick", "book."], answers: ["please pick up the book", "please pick the book up"], display: "Please pick up the book.", explanation: "'pick up' (nhặt lên) tách được với danh từ 'the book'." }
+    ];
 
-    function chunkArray(arr, size) {
-        const result = [];
-        for (let i = 0; i < arr.length; i += size) {
-            result.push(arr.slice(i, i + size));
-        }
-        return result;
+    const ERROR_QUESTIONS = [
+        { prompt: "I don't like this job, so I will <span class='error-text'>turn down it</span>.", hint: "Đại từ 'it' với separable phrasal verb.", answers: ["turn it down"], display: "turn it down", explanation: "Tân ngữ là đại từ ('it') bắt buộc đứng GIỮA: 'turn it down'." },
+        { prompt: "If you don't know this word, <span class='error-text'>look up it</span>.", hint: "Vị trí đại từ 'it'.", answers: ["look it up"], display: "look it up", explanation: "Phải đặt đại từ 'it' giữa 'look' và 'up': 'look it up'." },
+        { prompt: "We <span class='error-text'>run out milk</span> every weekend.", hint: "Thiếu giới từ đi sau 'run out'.", answers: ["run out of milk", "run out of"], display: "run out of milk", explanation: "Cấu trúc đầy đủ: 'run out OF + N'." },
+        { prompt: "I look forward to <span class='error-text'>meet</span> you tomorrow.", hint: "Dạng động từ sau 'look forward to'.", answers: ["meeting", "look forward to meeting you", "look forward to meeting you tomorrow"], display: "meeting", explanation: "Sau 'look forward to' là V-ing (danh động từ): 'meeting'." },
+        { prompt: "I can't <span class='error-text'>put up the noise</span> anymore.", hint: "Thiếu giới từ của 'put up with'.", answers: ["put up with the noise", "put up with"], display: "put up with the noise", explanation: "'chịu đựng' là 'put up WITH + N'." },
+        { prompt: "He <span class='error-text'>looks his little brother after</span>.", hint: "'look after' không tách được.", answers: ["looks after his little brother", "look after his little brother"], display: "looks after his little brother", explanation: "'look after' là inseparable phrasal verb nên không được chen tân ngữ vào giữa." },
+        { prompt: "We need to <span class='error-text'>cut down sugar</span>.", hint: "Thiếu giới từ sau 'cut down'.", answers: ["cut down on sugar", "cut down on"], display: "cut down on sugar", explanation: "Cắt giảm thứ gì: 'cut down ON + N'." },
+        { prompt: "This radio is too loud. Please <span class='error-text'>turn off it</span>.", hint: "Vị trí đại từ 'it'.", answers: ["turn it off"], display: "turn it off", explanation: "Đại từ 'it' đứng giữa 'turn' và 'off': 'turn it off'." },
+        { prompt: "She <span class='error-text'>takes her mother after</span>.", hint: "'take after' không tách được.", answers: ["takes after her mother"], display: "takes after her mother", explanation: "'take after' (giống ai) là cụm động từ không tách được." },
+        { prompt: "We have to <span class='error-text'>deal the problem with</span>.", hint: "'deal with' không tách được.", answers: ["deal with the problem"], display: "deal with the problem", explanation: "'deal with' luôn đi liền nhau trước tân ngữ." },
+        { prompt: "Please <span class='error-text'>put on them</span> because it's cold.", hint: "Vị trí đại từ 'them'.", answers: ["put them on"], display: "put them on", explanation: "Đại từ 'them' phải đứng giữa 'put' và 'on': 'put them on'." },
+        { prompt: "He is very rude and <span class='error-text'>looks down everyone</span>.", hint: "Thiếu giới từ của 'look down on'.", answers: ["looks down on everyone", "look down on everyone", "looks down on"], display: "looks down on everyone", explanation: "'coi thường ai' là 'look down ON + sb'." }
+    ];
+
+    const REWRITE_QUESTIONS = [
+        { prompt: "They decided to <strong>cancel</strong> the match.", tag: "call off", answers: ["they decided to call off the match", "they decided to call the match off"], display: "They decided to call off the match.", explanation: "'cancel' = 'call off' (hủy bỏ)." },
+        { prompt: "Don't <strong>postpone</strong> your homework until tonight.", tag: "put off", answers: ["don't put off your homework until tonight", "don't put your homework off until tonight", "do not put off your homework until tonight"], display: "Don't put off your homework until tonight.", explanation: "'postpone' = 'put off' (trì hoãn)." },
+        { prompt: "She <strong>rejected</strong> my invitation to the party.", tag: "turn down", answers: ["she turned down my invitation to the party", "she turned my invitation to the party down", "she turned my invitation down to the party"], display: "She turned down my invitation to the party.", explanation: "'reject' = 'turn down' (từ chối)." },
+        { prompt: "I cannot <strong>tolerate</strong> this bad behavior.", tag: "put up with", answers: ["i cannot put up with this bad behavior", "i can't put up with this bad behavior"], display: "I cannot put up with this bad behavior.", explanation: "'tolerate' = 'put up with' (chịu đựng)." },
+        { prompt: "Anna <strong>resembles</strong> her mother in many ways.", tag: "take after", answers: ["anna takes after her mother in many ways"], display: "Anna takes after her mother in many ways.", explanation: "'resemble' = 'take after' (giống ai)." },
+        { prompt: "He finally <strong>recovered from</strong> his illness.", tag: "get over", answers: ["he finally got over his illness"], display: "He finally got over his illness.", explanation: "'recover from' = 'get over' (hồi phục khỏi bệnh)." },
+        { prompt: "They <strong>established</strong> a new charity organization.", tag: "set up", answers: ["they set up a new charity organization"], display: "They set up a new charity organization.", explanation: "'establish' = 'set up' (thành lập)." },
+        { prompt: "The team will <strong>execute</strong> the plan tomorrow.", tag: "carry out", answers: ["the team will carry out the plan tomorrow"], display: "The team will carry out the plan tomorrow.", explanation: "'execute' = 'carry out' (thực hiện, tiến hành)." },
+        { prompt: "Her grandparents <strong>raised</strong> her in the countryside.", tag: "bring up", answers: ["her grandparents brought her up in the countryside"], display: "Her grandparents brought her up in the countryside.", explanation: "'raise' = 'bring up' (nuôi nấng); đại từ 'her' đứng giữa 'brought' và 'up'." },
+        { prompt: "You must <strong>reduce</strong> the amount of fast food.", tag: "cut down on", answers: ["you must cut down on the amount of fast food"], display: "You must cut down on the amount of fast food.", explanation: "'reduce' = 'cut down on' (cắt giảm)." }
+    ];
+
+    // =========================================================================
+    // 2. HÀM TIỆN ÍCH CHUẨN HÓA & XÁO TRỘN
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
     }
-    const matchChunks = chunkArray(exerciseWords, 5);
-    const fillChunks = chunkArray(exerciseWords, 5);
 
-    // ===== RENDER MATCH =====
-    function renderMatch() {
-        let html = '';
-        matchChunks.forEach((chunk, idx) => {
-            const shuffledDefs = [...chunk].sort(() => Math.random() - 0.5);
-            html += `
-                <div class="exercise-box" data-exercise="match-${idx}">
-                    <div class="exercise-title">📌 Bài ${idx+1}</div>
-                    <div class="word-bank" id="matchBank-${idx}">
-                        ${chunk.map(w => `<span class="drag-word" draggable="true" data-verb="${w.verb}" data-exercise="match-${idx}">${w.verb}</span>`).join('')}
+    function expandContractions(str) {
+        return str
+            .replace(/\bdon't\b/g, "do not")
+            .replace(/\bcan't\b/g, "cannot")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function isMatch(userVal, accepted) {
+        const nu = normalizeText(userVal);
+        if (!nu) return false;
+        const eu = expandContractions(nu);
+        return accepted.some(a => {
+            const na = normalizeText(a);
+            return nu === na || eu === expandContractions(na);
+        });
+    }
+
+    function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function updateProgress(tabId, correct, total) {
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById(`prog-fill-${tabId}`).style.width = `${pct}%`;
+        document.getElementById(`prog-text-${tabId}`).textContent = `Kết quả: ${correct}/${total} câu đúng`;
+        document.getElementById(`prog-pct-${tabId}`).textContent = `${pct}%`;
+
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "score-banner show";
+        if (correct === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🏆 <strong>Xuất sắc!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>!`;
+        } else if (pct >= 70) {
+            banner.classList.add("good");
+            banner.innerHTML = `🌟 <strong>Rất tốt!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Xem lại giải thích các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Bấm <strong>Làm lại</strong> để luyện thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function clearProgress(tabId) {
+        document.getElementById(`prog-fill-${tabId}`).style.width = "0%";
+        document.getElementById(`prog-text-${tabId}`).textContent = "Chưa chấm điểm";
+        document.getElementById(`prog-pct-${tabId}`).textContent = "0%";
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "score-banner";
+            banner.innerHTML = "";
+        }
+    }
+
+    function shellHtml(tabId, title, count, desc, bodyHtml) {
+        return `
+            <div class="quiz-container">
+                <div class="card-header-row">
+                    <h2>${title}</h2>
+                    <span class="count-badge">Tổng: ${count} câu</span>
+                </div>
+                <div class="tab-desc">${desc}</div>
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="prog-text-${tabId}">Chưa chấm điểm</span>
+                        <span id="prog-pct-${tabId}">0%</span>
                     </div>
-                    <div class="match-items" id="matchItems-${idx}">
-                        ${shuffledDefs.map((w, i) => `
-                            <div class="match-item">
-                                <span class="def">${w.meaning}</span>
-                                <span class="drop-zone" data-expected="${w.verb}" data-exercise="match-${idx}" data-index="${i}">⬇️ Thả vào đây</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-fill-${tabId}"></div>
+                    </div>
+                </div>
+                ${bodyHtml}
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">✅ Kiểm tra đáp án</button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">🔄 Làm lại</button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">🔀 Xáo trộn</button>
+                </div>
+                <div class="score-banner" id="score-${tabId}"></div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 3. TAB 1: GHÉP NGHĨA (CLICK CHỌN CHIP TỪ)
+    // =========================================================================
+    let matchState = MATCH_GROUPS.map(group => ({
+        bank: group.map(g => g.verb),
+        rows: group.map(g => ({ ...g })),
+        selectedVerb: null,
+        assignments: {}
+    }));
+
+    function renderTab1() {
+        let html = "";
+        let globalNum = 1;
+        matchState.forEach((grp, gIdx) => {
+            const bankHtml = grp.bank.map(verb => {
+                const isUsed = Object.values(grp.assignments).includes(verb);
+                const isSelected = grp.selectedVerb === verb;
+                return `<button type="button" class="word-chip ${isUsed ? 'used' : ''} ${isSelected ? 'selected' : ''}" data-group="${gIdx}" data-verb="${verb}">${verb}</button>`;
+            }).join("");
+
+            const rowsHtml = grp.rows.map((row, rIdx) => {
+                const assigned = grp.assignments[rIdx] || "";
+                return `
+                    <div class="question-item" data-group="${gIdx}" data-row="${rIdx}">
+                        <div class="match-row-top">
+                            <div class="q-label">
+                                <span class="q-num">${globalNum++}</span>
+                                ${row.meaning}
                             </div>
-                        `).join('')}
+                            <button type="button" class="match-slot ${assigned ? 'has-value' : ''}" data-group="${gIdx}" data-row="${rIdx}">
+                                ${assigned || "Bấm để chọn vào đây"}
+                            </button>
+                        </div>
+                        <div class="q-feedback"></div>
                     </div>
-                    <button class="check-btn" onclick="checkMatch(${idx})">✅ Kiểm tra bài ${idx+1}</button>
-                    <div id="matchResult-${idx}" class="result-msg"></div>
-                </div>
-            `;
-        });
-        document.getElementById('matchContainer').innerHTML = html;
-        initDragDrop();
-    }
+                `;
+            }).join("");
 
-    // ===== RENDER FILL =====
-    function renderFill() {
-        let html = '';
-        fillChunks.forEach((chunk, idx) => {
-            const shuffled = [...chunk].sort(() => Math.random() - 0.5);
             html += `
-                <div class="exercise-box" data-exercise="fill-${idx}">
-                    <div class="exercise-title">📌 Bài ${idx+1}</div>
-                    <div class="word-bank" id="fillBank-${idx}">
-                        ${chunk.map(w => `<span class="drag-word" draggable="true" data-verb="${w.verb}" data-exercise="fill-${idx}">${w.verb}</span>`).join('')}
-                    </div>
-                    <div class="fill-items" id="fillItems-${idx}">
-                        ${shuffled.map((w, i) => `
-                            <div class="fill-item">
-                                <span class="sentence">${w.paraphrase}</span>
-                                <span class="drop-zone" data-expected="${w.verb}" data-exercise="fill-${idx}" data-index="${i}">⬇️ Thả vào đây</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <button class="check-btn" onclick="checkFill(${idx})">✅ Kiểm tra bài ${idx+1}</button>
-                    <div id="fillResult-${idx}" class="result-msg"></div>
+                <div class="match-group">
+                    <div class="match-group-title">📌 Nhóm ${gIdx + 1} (5 cụm động từ)</div>
+                    <div class="word-bank">${bankHtml}</div>
+                    <div class="match-rows">${rowsHtml}</div>
                 </div>
             `;
         });
-        document.getElementById('fillContainer').innerHTML = html;
-        initDragDrop();
-    }
 
-    // ===== DRAG & DROP =====
-    function initDragDrop() {
-        document.querySelectorAll('.drag-word').forEach(el => {
-            el.addEventListener('dragstart', handleDragStart);
-            el.addEventListener('dragend', handleDragEnd);
+        const container = document.getElementById("tab1");
+        container.innerHTML = shellHtml(
+            "tab1",
+            "🔗 1. Ghép nghĩa (Click chọn chip từ)",
+            20,
+            "Trong mỗi nhóm, <strong>bấm chọn 1 chip phrasal verb</strong> ở ngân hàng từ rồi <strong>bấm vào ô nghĩa tiếng Việt</strong> tương ứng. Bấm lại vào ô đã điền để bỏ chọn.",
+            html
+        );
+
+        container.querySelectorAll(".word-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const gIdx = Number(btn.dataset.group);
+                const verb = btn.dataset.verb;
+                const grp = matchState[gIdx];
+                if (Object.values(grp.assignments).includes(verb)) return;
+                grp.selectedVerb = grp.selectedVerb === verb ? null : verb;
+                renderTab1();
+            });
         });
-        document.querySelectorAll('.drop-zone').forEach(el => {
-            el.addEventListener('dragover', handleDragOver);
-            el.addEventListener('dragenter', handleDragEnter);
-            el.addEventListener('dragleave', handleDragLeave);
-            el.addEventListener('drop', handleDrop);
-        });
-    }
 
-    let draggedVerb = null;
-    let draggedExercise = null;
-
-    function handleDragStart(e) {
-        draggedVerb = e.target.dataset.verb;
-        draggedExercise = e.target.dataset.exercise;
-        e.target.classList.add('dragging');
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', draggedVerb);
-    }
-
-    function handleDragEnd(e) {
-        e.target.classList.remove('dragging');
-    }
-
-    function handleDragOver(e) {
-        e.preventDefault();
-        e.dataTransfer.dropEffect = 'move';
-    }
-
-    function handleDragEnter(e) {
-        e.preventDefault();
-        const zone = e.target.closest('.drop-zone');
-        if (zone) zone.classList.add('drag-over');
-    }
-
-    function handleDragLeave(e) {
-        const zone = e.target.closest('.drop-zone');
-        if (zone) zone.classList.remove('drag-over');
-    }
-
-    function handleDrop(e) {
-        e.preventDefault();
-        const zone = e.target.closest('.drop-zone');
-        if (!zone) return;
-        zone.classList.remove('drag-over');
-        const verb = e.dataTransfer.getData('text/plain');
-        const exercise = zone.dataset.exercise;
-        if (exercise !== draggedExercise) {
-            alert('⚠️ Vui lòng kéo thả trong cùng một bài!');
-            return;
-        }
-        if (zone.dataset.filled === 'true') {
-            alert('⚠️ Ô này đã được điền!');
-            return;
-        }
-        const bankId = zone.dataset.exercise.startsWith('match') ? 'matchBank' : 'fillBank';
-        const exIdx = zone.dataset.exercise.split('-')[1];
-        const bank = document.querySelector(`#${bankId}-${exIdx}`);
-        const wordEl = bank ? bank.querySelector(`[data-verb="${verb}"]`) : null;
-        if (wordEl && !wordEl.classList.contains('placed')) {
-            wordEl.classList.add('placed');
-            zone.textContent = verb;
-            zone.dataset.filled = 'true';
-            zone.dataset.placedVerb = verb;
-            zone.classList.add('filled');
-        } else {
-            alert('⚠️ Từ này đã được sử dụng hoặc không hợp lệ!');
-        }
-    }
-
-    // ===== CHECK MATCH =====
-    function checkMatch(idx) {
-        const zones = document.querySelectorAll(`#matchItems-${idx} .drop-zone`);
-        let correct = 0;
-        zones.forEach(zone => {
-            const expected = zone.dataset.expected;
-            const placed = zone.dataset.placedVerb || '';
-            if (placed === expected) {
-                correct++;
-                zone.classList.add('filled');
-                zone.classList.remove('wrong');
-            } else {
-                zone.classList.add('wrong');
-                zone.classList.remove('filled');
-            }
-        });
-        const result = document.getElementById(`matchResult-${idx}`);
-        if (correct === zones.length) {
-            result.textContent = `🎉 Tuyệt vời! Bạn đã ghép đúng cả ${zones.length} câu!`;
-            result.className = 'result-msg correct';
-        } else {
-            result.textContent = `📝 Bạn đã ghép đúng ${correct}/${zones.length}. Hãy thử lại!`;
-            result.className = 'result-msg wrong';
-        }
-    }
-
-    // ===== CHECK FILL =====
-    function checkFill(idx) {
-        const zones = document.querySelectorAll(`#fillItems-${idx} .drop-zone`);
-        let correct = 0;
-        zones.forEach(zone => {
-            const expected = zone.dataset.expected;
-            const placed = zone.dataset.placedVerb || '';
-            if (placed === expected) {
-                correct++;
-                zone.classList.add('filled');
-                zone.classList.remove('wrong');
-            } else {
-                zone.classList.add('wrong');
-                zone.classList.remove('filled');
-            }
-        });
-        const result = document.getElementById(`fillResult-${idx}`);
-        if (correct === zones.length) {
-            result.textContent = `🎉 Xuất sắc! Bạn đã điền đúng cả ${zones.length} câu!`;
-            result.className = 'result-msg correct';
-        } else {
-            result.textContent = `📝 Bạn đã điền đúng ${correct}/${zones.length}. Hãy thử lại!`;
-            result.className = 'result-msg wrong';
-        }
-    }
-
-    // ===== RENDER QUIZ =====
-    const QUIZ_PER_PAGE = 10;
-    let currentQuizPage = 0;
-
-    function renderQuiz(page) {
-        currentQuizPage = page;
-        const start = page * QUIZ_PER_PAGE;
-        const end = Math.min(start + QUIZ_PER_PAGE, quizData.length);
-        const pageData = quizData.slice(start, end);
-        let html = `<div class="pagination">`;
-        const totalPages = Math.ceil(quizData.length / QUIZ_PER_PAGE);
-        for (let i = 0; i < totalPages; i++) {
-            html += `<button class="page-btn ${i === page ? 'active' : ''}" onclick="renderQuiz(${i})">${i+1}</button>`;
-        }
-        html += `</div>`;
-        html += `<form id="quizForm">`;
-        pageData.forEach((item, idx) => {
-            const qIdx = start + idx;
-            html += `
-                <div class="question" data-correct="${item.correct}">
-                    <p class="question-text">${qIdx+1}. ${item.q}</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q${qIdx}" value="a"> ${item.a}</label>
-                        <label class="option-label"><input type="radio" name="q${qIdx}" value="b"> ${item.b}</label>
-                        <label class="option-label"><input type="radio" name="q${qIdx}" value="c"> ${item.c}</label>
-                        <label class="option-label"><input type="radio" name="q${qIdx}" value="d"> ${item.d}</label>
-                    </div>
-                </div>
-            `;
-        });
-        html += `<button type="button" class="submit-btn" onclick="checkQuiz()">🎯 Nộp bài & xem kết quả</button>`;
-        html += `</form>`;
-        html += `<div id="quizResult" class="result-score"></div>`;
-        document.getElementById('quizContainer').innerHTML = html;
-    }
-
-    // ===== CHECK QUIZ =====
-    function checkQuiz() {
-        const questions = document.querySelectorAll('#quizForm .question');
-        let score = 0;
-        questions.forEach((q) => {
-            const correctVal = q.dataset.correct;
-            const selected = q.querySelector('input:checked');
-            const labels = q.querySelectorAll('.option-label');
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (selected) {
-                const userVal = selected.value;
-                if (userVal === correctVal) {
-                    score++;
-                    selected.closest('.option-label').classList.add('correct');
-                } else {
-                    selected.closest('.option-label').classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
+        container.querySelectorAll(".match-slot").forEach(slot => {
+            slot.addEventListener("click", () => {
+                const gIdx = Number(slot.dataset.group);
+                const rIdx = Number(slot.dataset.row);
+                const grp = matchState[gIdx];
+                if (grp.selectedVerb) {
+                    grp.assignments[rIdx] = grp.selectedVerb;
+                    grp.selectedVerb = null;
+                    renderTab1();
+                } else if (grp.assignments[rIdx]) {
+                    delete grp.assignments[rIdx];
+                    renderTab1();
                 }
+            });
+        });
+    }
+
+    // =========================================================================
+    // 4. TAB 2, 4, 5: Ô NHẬP LIỆU
+    // =========================================================================
+    const inputOrder = {
+        tab2: PARTICLE_QUESTIONS.map((_, i) => i),
+        tab4: ERROR_QUESTIONS.map((_, i) => i),
+        tab5: REWRITE_QUESTIONS.map((_, i) => i)
+    };
+
+    function renderTab2() {
+        const rows = inputOrder.tab2.map((origIdx, i) => {
+            const q = PARTICLE_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-top">
+                        <div class="q-label">
+                            <span class="q-num">${i + 1}</span>
+                            ${q.prompt}
+                            <span class="tag-badge">${q.hint}</span>
+                        </div>
+                        <input type="text" class="answer-input" placeholder="Điền tiểu từ..." autocomplete="off">
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+        document.getElementById("tab2").innerHTML = shellHtml(
+            "tab2",
+            "🧩 2. Điền tiểu từ (Phrasal Particle)",
+            PARTICLE_QUESTIONS.length,
+            "Điền <strong>giới từ hoặc trạng từ</strong> còn thiếu vào chỗ trống dựa vào gợi ý nghĩa tiếng Việt.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab4() {
+        const rows = inputOrder.tab4.map((origIdx, i) => {
+            const q = ERROR_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                    </div>
+                    <div class="q-hint">💡 Gợi ý: ${q.hint}</div>
+                    <input type="text" class="answer-input full-width" placeholder="Gõ cụm từ sửa đúng..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+        document.getElementById("tab4").innerHTML = shellHtml(
+            "tab4",
+            "🔍 4. Tìm & sửa lỗi sai điển hình",
+            ERROR_QUESTIONS.length,
+            "Sửa phần <strong>được gạch chân màu đỏ</strong> cho đúng ngữ pháp (trật tự đại từ chen giữa, thiếu giới từ, dạng V-ing sau <em>look forward to</em>...).",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab5() {
+        const rows = inputOrder.tab5.map((origIdx, i) => {
+            const q = REWRITE_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                        <span class="tag-badge">Gợi ý: ${q.tag}</span>
+                    </div>
+                    <input type="text" class="answer-input full-width" placeholder="Viết lại câu hoàn chỉnh dùng ${q.tag}..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+        document.getElementById("tab5").innerHTML = shellHtml(
+            "tab5",
+            "✍️ 5. Viết lại câu dùng Phrasal Verb gợi ý",
+            REWRITE_QUESTIONS.length,
+            "Thay động từ in đậm bằng <strong>phrasal verb</strong> gợi ý trong khung và chia thì phù hợp với câu gốc.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    // =========================================================================
+    // 5. TAB 3: SẮP XẾP TỪ (CLICK CHIP ĐỂ THÊM / BỎ RA)
+    // =========================================================================
+    let reorderState = REORDER_QUESTIONS.map(q => ({
+        ...q,
+        pool: q.words.slice(),
+        chosen: []
+    }));
+
+    function renderTab3() {
+        const rows = reorderState.map((q, qIdx) => {
+            const poolHtml = q.pool.map((word, wIdx) => {
+                const used = q.chosen.includes(wIdx);
+                return `<button type="button" class="word-chip ${used ? 'used' : ''}" data-q="${qIdx}" data-w="${wIdx}">${word}</button>`;
+            }).join("");
+
+            const chosenHtml = q.chosen.length
+                ? q.chosen.map(wIdx => `<button type="button" class="selected-chip" data-q="${qIdx}" data-w="${wIdx}">${q.pool[wIdx]}</button>`).join("")
+                : `<span class="placeholder-text">Bấm các chip từ phía trên để ghép câu...</span>`;
+
+            return `
+                <div class="question-item" data-q="${qIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${qIdx + 1}</span>
+                        Sắp xếp các từ thành câu hoàn chỉnh:
+                    </div>
+                    <div class="word-bank">${poolHtml}</div>
+                    <div class="answer-zone">${chosenHtml}</div>
+                    <div class="chip-tools">
+                        <span>Bấm chip trong vùng trả lời để bỏ từ ra.</span>
+                        <button type="button" class="chip-action-btn clear-reorder-btn" data-q="${qIdx}">Xóa hết</button>
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        const container = document.getElementById("tab3");
+        container.innerHTML = shellHtml(
+            "tab3",
+            "🔤 3. Sắp xếp từ thành câu hoàn chỉnh",
+            reorderState.length,
+            "Click các chip từ để xếp thành câu đúng trật tự với <strong>separable / inseparable phrasal verbs</strong> (đặc biệt chú ý vị trí đại từ <em>it</em>).",
+            `<div class="questions-list">${rows}</div>`
+        );
+
+        container.querySelectorAll(".word-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const qIdx = Number(btn.dataset.q);
+                const wIdx = Number(btn.dataset.w);
+                if (!reorderState[qIdx].chosen.includes(wIdx)) {
+                    reorderState[qIdx].chosen.push(wIdx);
+                    renderTab3();
+                }
+            });
+        });
+
+        container.querySelectorAll(".selected-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const qIdx = Number(btn.dataset.q);
+                const wIdx = Number(btn.dataset.w);
+                reorderState[qIdx].chosen = reorderState[qIdx].chosen.filter(x => x !== wIdx);
+                renderTab3();
+            });
+        });
+
+        container.querySelectorAll(".clear-reorder-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const qIdx = Number(btn.dataset.q);
+                reorderState[qIdx].chosen = [];
+                renderTab3();
+            });
+        });
+    }
+
+    // =========================================================================
+    // 6. KIỂM TRA, LÀM LẠI, XÁO TRỘN
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        if (tabId === "tab1") {
+            let correct = 0;
+            const total = 20;
+            const container = document.getElementById("tab1");
+            container.querySelectorAll(".question-item").forEach(item => {
+                const gIdx = Number(item.dataset.group);
+                const rIdx = Number(item.dataset.row);
+                const grp = matchState[gIdx];
+                const row = grp.rows[rIdx];
+                const userVal = grp.assignments[rIdx] || "";
+                const fb = item.querySelector(".q-feedback");
+                item.classList.remove("is-correct", "is-wrong");
+                fb.classList.remove("show", "correct", "wrong");
+
+                if (userVal === row.verb) {
+                    correct++;
+                    item.classList.add("is-correct");
+                    fb.classList.add("show", "correct");
+                    fb.innerHTML = `✅ <strong>Chính xác!</strong> ${row.explanation}`;
+                } else {
+                    item.classList.add("is-wrong");
+                    fb.classList.add("show", "wrong");
+                    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án: <strong>${row.verb}</strong><br>📘 ${row.explanation}`;
+                }
+            });
+            updateProgress("tab1", correct, total);
+            return;
+        }
+
+        if (tabId === "tab3") {
+            let correct = 0;
+            const total = reorderState.length;
+            const container = document.getElementById("tab3");
+            container.querySelectorAll(".question-item").forEach(item => {
+                const qIdx = Number(item.dataset.q);
+                const q = reorderState[qIdx];
+                const sentence = q.chosen.map(i => q.pool[i]).join(" ");
+                const fb = item.querySelector(".q-feedback");
+                item.classList.remove("is-correct", "is-wrong");
+                fb.classList.remove("show", "correct", "wrong");
+
+                if (isMatch(sentence, q.answers)) {
+                    correct++;
+                    item.classList.add("is-correct");
+                    fb.classList.add("show", "correct");
+                    fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+                } else {
+                    item.classList.add("is-wrong");
+                    fb.classList.add("show", "wrong");
+                    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án gợi ý: <strong>${q.display}</strong><br>📘 ${q.explanation}`;
+                }
+            });
+            updateProgress("tab3", correct, total);
+            return;
+        }
+
+        const dataMap = {
+            tab2: PARTICLE_QUESTIONS,
+            tab4: ERROR_QUESTIONS,
+            tab5: REWRITE_QUESTIONS
+        };
+        const questions = dataMap[tabId];
+        const container = document.getElementById(tabId);
+        let correct = 0;
+        container.querySelectorAll(".question-item").forEach(item => {
+            const origIdx = Number(item.dataset.origIdx);
+            const q = questions[origIdx];
+            const input = item.querySelector("input");
+            const fb = item.querySelector(".q-feedback");
+            item.classList.remove("is-correct", "is-wrong");
+            fb.classList.remove("show", "correct", "wrong");
+
+            if (isMatch(input.value, q.answers)) {
+                correct++;
+                item.classList.add("is-correct");
+                fb.classList.add("show", "correct");
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
             } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
-                    }
-                });
+                item.classList.add("is-wrong");
+                fb.classList.add("show", "wrong");
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án: <strong>${q.display}</strong><br>📘 ${q.explanation}`;
             }
         });
-        const resultDiv = document.getElementById('quizResult');
-        resultDiv.style.display = 'block';
-        const total = questions.length;
-        let message = '';
-        if (score === total) {
-            message = '🏆 Xuất sắc! Bạn đã trả lời đúng tất cả!';
-        } else if (score >= total * 0.7) {
-            message = '🌟 Rất tốt! Bạn nắm vững phrasal verbs!';
-        } else if (score >= total * 0.4) {
-            message = '📖 Khá ổn. Hãy xem lại lý thuyết nhé!';
-        } else {
-            message = '💪 Đừng nản! Học kỹ lại danh sách phrasal verbs.';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+        updateProgress(tabId, correct, questions.length);
+    };
 
-    // ===== TAB SWITCH =====
-    function openTab(tabId) {
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
-        if (activeBtn) activeBtn.classList.add('active');
-        if (tabId === 'tab3' && !document.querySelector('#quizContainer .question')) {
-            renderQuiz(0);
+    window.resetTab = function(tabId) {
+        if (tabId === "tab1") {
+            matchState.forEach(grp => {
+                grp.selectedVerb = null;
+                grp.assignments = {};
+            });
+            renderTab1();
+            return;
         }
-    }
+        if (tabId === "tab3") {
+            reorderState.forEach(q => q.chosen = []);
+            renderTab3();
+            return;
+        }
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => {
+            item.classList.remove("is-correct", "is-wrong");
+            const input = item.querySelector("input");
+            if (input) input.value = "";
+            const fb = item.querySelector(".q-feedback");
+            if (fb) {
+                fb.className = "q-feedback";
+                fb.innerHTML = "";
+            }
+        });
+        clearProgress(tabId);
+    };
 
-    // ===== INIT =====
-    renderMatch();
-    renderFill();
+    window.shuffleTab = function(tabId) {
+        if (tabId === "tab1") {
+            matchState.forEach(grp => {
+                grp.bank = shuffle(grp.bank);
+                grp.rows = shuffle(grp.rows);
+                grp.selectedVerb = null;
+                grp.assignments = {};
+            });
+            renderTab1();
+        } else if (tabId === "tab2") {
+            inputOrder.tab2 = shuffle(inputOrder.tab2);
+            renderTab2();
+        } else if (tabId === "tab3") {
+            reorderState = shuffle(reorderState);
+            reorderState.forEach(q => {
+                q.pool = shuffle(q.pool);
+                q.chosen = [];
+            });
+            renderTab3();
+        } else if (tabId === "tab4") {
+            inputOrder.tab4 = shuffle(inputOrder.tab4);
+            renderTab4();
+        } else if (tabId === "tab5") {
+            inputOrder.tab5 = shuffle(inputOrder.tab5);
+            renderTab5();
+        }
+    };
+
+    // =========================================================================
+    // 7. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active");
+        });
+    });
+
+    renderTab1();
+    renderTab2();
+    renderTab3();
+    renderTab4();
+    renderTab5();
+})();
 </script>
 </body>
 </html>
