@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài 13: Luyện tập Câu so sánh | Anh Ngữ Toàn Diện</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Bài tập Bài 13: Câu so sánh (Comparison) | Ms.Nhi's English Class</title>
     <style>
         * {
             margin: 0;
@@ -15,132 +15,120 @@
             --primary: #1e4a3a;
             --secondary: #2d7a5a;
             --accent: #3fa07a;
+            --soft-bg: #f3faf6;
+            --card-bg: #ffffff;
+            --chip-bg: #e6f3ec;
+            --border-soft: #b8dac8;
             --success: #1f6d47;
-            --warning: #b8942b;
+            --success-bg: #e0f2e8;
             --danger: #a54242;
-            --light: #ecf6f0;
-            --dark: #1a4032;
-            --gradient-start: #e0f0e6;
-            --gradient-end: #b8dac8;
+            --danger-bg: #fce8e8;
+            --text-muted: #466b5b;
         }
 
         body {
             font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            background: linear-gradient(145deg, #e0f0e6 0%, #c5e0d2 40%, #aacbbe 100%);
+            background: linear-gradient(145deg, #e0f0e6 0%, #c5e0d2 45%, #aacbbe 100%);
             min-height: 100vh;
-            margin: 0;
-            padding: 0;
+            color: var(--primary);
         }
 
+        /* Header */
         .master-header {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(248, 252, 249, 0.92);
             backdrop-filter: blur(8px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
-            border-bottom: 2px solid #aacbbe;
-            box-shadow: 0 4px 16px rgba(45, 122, 90, 0.08);
+            gap: 14px;
+            border-bottom: 2px solid var(--border-soft);
+            box-shadow: 0 4px 14px rgba(30, 74, 58, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-home, .nav-theory {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
         }
 
         .nav-home {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(45, 122, 90, 0.10);
-            padding: 8px 20px;
-            border-radius: 60px;
-            transition: all 0.2s ease;
-            text-decoration: none;
+            background: #e3f2ea;
             color: var(--primary);
-            font-weight: 600;
+            border: 1px solid var(--border-soft);
         }
 
         .nav-home:hover {
             background: var(--secondary);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(45, 122, 90, 0.3);
-        }
-
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: var(--primary);
-            transition: fill 0.2s;
-        }
-
-        .nav-home:hover svg {
-            fill: white;
+            color: #fff;
+            transform: translateY(-1px);
         }
 
         .nav-theory {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #2d7a5a, #1a4a3a);
-            padding: 8px 24px;
-            border-radius: 60px;
-            text-decoration: none;
-            color: white;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.2s;
-            box-shadow: 0 4px 10px rgba(45, 122, 90, 0.25);
+            background: linear-gradient(135deg, #2d7a5a, #1e4a3a);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(45, 122, 90, 0.22);
         }
 
         .nav-theory:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #1f6d47, #0f3a2a);
-            box-shadow: 0 8px 18px rgba(45, 122, 90, 0.35);
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #1f6d47, #143a2c);
         }
 
         .title-section {
             text-align: center;
-            padding: 0.3rem 1rem;
         }
 
         .title-section h1 {
-            font-size: 1.6rem;
+            font-size: 1.32rem;
             color: var(--primary);
-            text-shadow: 0 2px 4px rgba(45, 122, 90, 0.10);
-            letter-spacing: -0.3px;
+            margin: 0;
         }
 
-        .title-section .sub {
-            color: var(--dark);
-            font-size: 0.9rem;
-            font-weight: 500;
+        .title-section .brand {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
         }
 
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1080px;
+            margin: 1.5rem auto 2.5rem;
             padding: 0 1.2rem;
         }
 
+        /* Tabs */
         .tabs {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(4px);
-            border-radius: 60px;
-            padding: 8px 12px;
-            margin-bottom: 2rem;
+            gap: 10px;
+            background: rgba(248, 252, 249, 0.82);
+            backdrop-filter: blur(6px);
+            border-radius: 50px;
+            padding: 8px 10px;
+            margin-bottom: 1.8rem;
             flex-wrap: wrap;
-            border: 1px solid #aacbbe;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 6px 16px rgba(30, 74, 58, 0.06);
         }
 
         .tab-btn {
-            padding: 12px 24px;
-            border: none;
-            background: rgba(45, 122, 90, 0.08);
-            font-weight: bold;
-            font-size: 0.95rem;
+            padding: 10px 18px;
+            border: 1px solid transparent;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.92rem;
             color: var(--primary);
             cursor: pointer;
             border-radius: 40px;
@@ -148,19 +136,18 @@
         }
 
         .tab-btn:hover {
-            background: rgba(45, 122, 90, 0.20);
-            transform: translateY(-2px);
+            background: #dff0e6;
         }
 
         .tab-btn.active {
-            background: var(--secondary);
-            color: white;
-            box-shadow: 0 6px 12px rgba(45, 122, 90, 0.25);
+            background: linear-gradient(135deg, #2d7a5a, #1e4a3a);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(45, 122, 90, 0.25);
         }
 
         .tab-content {
             display: none;
-            animation: fadeSlide 0.4s ease;
+            animation: fadeSlide 0.35s ease;
         }
 
         .tab-content.active {
@@ -168,1433 +155,812 @@
         }
 
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(10px);}
-            to { opacity: 1; transform: translateY(0);}
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .quiz-container {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(4px);
-            border-radius: 32px;
+        /* Quiz Card */
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 28px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(45, 122, 90, 0.12);
-            border: 1px solid #cce0d4;
+            box-shadow: 0 14px 30px -10px rgba(30, 74, 58, 0.14);
+            border: 1px solid var(--border-soft);
         }
 
-        h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 1rem;
-        }
-
-        .question {
-            background: #f3faf6;
-            border-radius: 24px;
-            padding: 1.2rem;
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             margin-bottom: 1.5rem;
-            border: 1px solid #cce0d4;
-            transition: all 0.2s;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed var(--border-soft);
+        }
+
+        .quiz-header h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 14px;
+        }
+
+        .quiz-header p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            padding-left: 19px;
+            margin-top: 2px;
+        }
+
+        .score-badge {
+            background: #e6f3ec;
+            border: 1.5px solid var(--border-soft);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.98rem;
+        }
+
+        .question-item {
+            background: #f8fcf9;
+            border: 1px solid #d4e8dc;
+            border-radius: 20px;
+            padding: 1.25rem 1.4rem;
+            margin-bottom: 1.2rem;
+            transition: border-color 0.2s;
+        }
+
+        .question-item.q-correct {
+            border-color: var(--success);
+            background: #eff9f3;
+        }
+
+        .question-item.q-incorrect {
+            border-color: var(--danger);
+            background: #fff6f6;
         }
 
         .question-text {
             font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
+            font-size: 1.02rem;
             color: var(--primary);
+            margin-bottom: 0.85rem;
         }
 
-        .options-route {
+        .hint-tag {
+            display: inline-block;
+            background: #dcf0e5;
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 6px;
+        }
+
+        /* MCQ Options */
+        .options-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
         }
 
         .option-label {
             display: flex;
             align-items: center;
-            gap: 12px;
-            background: #ecf6f0;
+            gap: 10px;
+            background: var(--chip-bg);
             padding: 10px 16px;
-            border-radius: 40px;
+            border-radius: 30px;
             cursor: pointer;
+            border: 1.5px solid transparent;
             transition: all 0.2s;
-            border: 1px solid transparent;
+            font-size: 0.96rem;
         }
 
         .option-label:hover {
-            background: #d8ebe0;
-            transform: scale(0.98);
+            background: #d2eadc;
         }
 
         .option-label input {
-            margin: 0;
-            width: 18px;
-            height: 18px;
             accent-color: var(--secondary);
+            width: 17px;
+            height: 17px;
         }
 
-        .correct {
-            background: #c2e0d0 !important;
+        .option-label.opt-correct {
+            background: var(--success-bg) !important;
             border-color: var(--success) !important;
+            color: #143e28;
+            font-weight: 600;
+        }
+
+        .option-label.opt-incorrect {
+            background: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: #6d2a2f;
+        }
+
+        /* Text Inputs */
+        .text-input {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 14px;
+            font-size: 0.98rem;
+            font-family: inherit;
+            color: var(--primary);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(63, 160, 122, 0.22);
+        }
+
+        .text-input.input-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
             color: #143e28;
         }
 
-        .incorrect {
-            background: #f5d0d0 !important;
-            border-color: var(--danger) !important;
-            color: #752a2a;
+        .text-input.input-incorrect {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #6d2a2f;
         }
 
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #ecf6f0;
-            border-left: 4px solid var(--accent);
-            border-radius: 16px;
+        /* Word Chip Ordering */
+        .answer-zone {
+            min-height: 48px;
+            padding: 8px 12px;
+            background: #fff;
+            border: 2px dashed var(--border-soft);
+            border-radius: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .answer-zone.empty::before {
+            content: "Bấm vào các thẻ từ bên dưới để xếp thành câu...";
+            color: #6f9484;
             font-size: 0.9rem;
-            display: none;
+            font-style: italic;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, #2d7a5a, #1a4a3a);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
+        .bank-zone {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #e6f3ec;
+            border-radius: 14px;
+        }
+
+        .chip {
+            background: #fff;
+            border: 1.5px solid #a9d1bb;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.93rem;
             cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(45, 122, 90, 0.25);
+            transition: all 0.15s;
+            user-select: none;
         }
 
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #1f6d47, #0f3a2a);
-            box-shadow: 0 8px 18px rgba(45, 122, 90, 0.35);
+        .chip:hover {
+            background: #d5ebde;
+            transform: translateY(-1px);
         }
 
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #ecf6f0;
-            padding: 1rem;
-            border-radius: 40px;
+        .chip.selected {
+            background: #c2dfd0;
+            border-color: var(--secondary);
+            opacity: 0.45;
+            cursor: default;
+            transform: none;
+        }
+
+        .answer-zone .chip {
+            background: var(--secondary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Explanation */
+        .explanation {
             display: none;
-            border: 2px solid #aacbbe;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #e6f3ec;
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            font-size: 0.92rem;
+            color: var(--primary);
         }
 
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #e0ebe4;
-            border-radius: 4px;
-            margin-bottom: 1.5rem;
-            overflow: hidden;
+        /* Action Buttons */
+        .actions-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
         }
 
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #2d7a5a, #3fa07a);
-            border-radius: 4px;
-            transition: width 0.3s ease;
-            width: 0%;
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #2d7a5a, #1e4a3a);
+            color: #fff;
+            box-shadow: 0 5px 14px rgba(45, 122, 90, 0.25);
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #1f6d47, #143a2c);
+        }
+
+        .btn-retry {
+            background: #e3f2ea;
+            color: var(--primary);
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .btn-retry:hover {
+            background: #cde6d8;
+            transform: translateY(-2px);
+        }
+
+        .result-banner {
+            display: none;
+            margin-top: 1.4rem;
+            padding: 1rem 1.4rem;
+            border-radius: 20px;
+            background: #e6f3ec;
+            border: 1.5px solid var(--accent);
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: var(--primary);
         }
 
         footer {
             text-align: center;
-            color: var(--dark);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.8;
+            padding: 1.6rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.88rem;
         }
 
         @media (max-width: 700px) {
-            .master-header {
-                padding: 1rem;
-            }
-            .tab-btn {
-                padding: 8px 16px;
-                font-size: 0.8rem;
-            }
-            .quiz-container {
-                padding: 1.2rem;
-            }
+            .master-header { padding: 0.9rem 1rem; justify-content: center; }
+            .quiz-card { padding: 1.25rem; border-radius: 20px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .tab-btn { padding: 8px 14px; font-size: 0.84rem; }
         }
     </style>
 </head>
 <body>
 
 <div class="master-header">
-    <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/>
-        </svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
+    <a href="../index.html" class="nav-home">🏠 Về trang chủ</a>
     <div class="title-section">
-        <h1>✍️ Bài 13: Luyện tập Câu so sánh</h1>
-        <div class="sub">Comparison Practice</div>
+        <div class="brand">Ms.Nhi's English Class</div>
+        <h1>✍️ Bài 13: Câu so sánh (Thực hành)</h1>
     </div>
-    <a href="./13. comparision.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-    </a>
+    <a href="./13. comparision.html" class="nav-theory">📖 Xem lý thuyết</a>
 </div>
 
 <div class="container">
     <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('so_sanh_bang')">⚖️ 1. So sánh bằng</button>
-        <button class="tab-btn" onclick="openTab('so_sanh_hon')">📈 2. So sánh hơn</button>
-        <button class="tab-btn" onclick="openTab('so_sanh_nhat')">🏆 3. So sánh nhất</button>
-        <button class="tab-btn" onclick="openTab('so_sanh_dac_biet')">✨ 4. So sánh đặc biệt</button>
-        <button class="tab-btn" onclick="openTab('tong_hop')">🎯 5. Tổng hợp</button>
+        <button class="tab-btn active" onclick="openTab('tab_mcq')">1. Trắc nghiệm (12)</button>
+        <button class="tab-btn" onclick="openTab('tab_fill')">2. Điền từ (12)</button>
+        <button class="tab-btn" onclick="openTab('tab_order')">3. Sắp xếp câu (11)</button>
+        <button class="tab-btn" onclick="openTab('tab_rewrite')">4. Chuyển đổi câu (10)</button>
+        <button class="tab-btn" onclick="openTab('tab_trans')">5. Dịch Việt - Anh (10)</button>
     </div>
 
-    <!-- TAB 1: SO SÁNH BẰNG (20 câu) -->
-    <div id="so_sanh_bang" class="tab-content active">
-        <div class="quiz-container">
-            <h2>⚖️ Luyện tập: So sánh bằng</h2>
-            <p>✅ Chọn đáp án đúng để hoàn thành câu so sánh bằng.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress1"></div></div>
-            <form id="quizForm1">
-                <div class="question" data-correct="A">
-                    <p class="question-text">1. She is _______ her brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_1" value="A"> as tall as</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="B"> taller than</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="C"> the tallest</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="D"> more tall than</label>
-                    </div>
-                    <div class="explanation">📏 So sánh bằng: as + adj + as.</div>
+    <!-- TAB 1: MCQ -->
+    <div id="tab_mcq" class="tab-content active">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🎯 Phần 1: Trắc nghiệm (12 câu)</h2>
+                    <p>Phân biệt so sánh bằng, hơn, nhất, bội số, so sánh kép và đồng tiến.</p>
                 </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">2. He runs _______ his friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_2" value="A"> as fast as</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="B"> faster than</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="C"> the fastest</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="D"> more fast than</label>
-                    </div>
-                    <div class="explanation">🏃 So sánh bằng: as + adv + as.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">3. She is not _______ her mother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_3" value="A"> as tall</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="B"> as tall as</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="C"> taller than</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="D"> the tallest</label>
-                    </div>
-                    <div class="explanation">📏 Phủ định: not as/so + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">4. I have _______ money _______ you.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_4" value="A"> as much ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="B"> as many ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="C"> more ... than</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="D"> most ... of</label>
-                    </div>
-                    <div class="explanation">💰 as much + danh từ không đếm được + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. She has _______ books _______ I do.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_5" value="A"> as many ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="B"> as much ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="C"> more ... than</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="D"> most ... of</label>
-                    </div>
-                    <div class="explanation">📚 as many + danh từ đếm được số nhiều + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">6. This film is not _______ interesting _______ the book.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_6" value="A"> as ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="B"> more ... than</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="C"> most ... of</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="D"> so ... as</label>
-                    </div>
-                    <div class="explanation">🎬 Phủ định: not as/so + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">7. She speaks English _______ her teacher.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_7" value="A"> as fluently as</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="B"> more fluently than</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="C"> the most fluently</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="D"> as fluent as</label>
-                    </div>
-                    <div class="explanation">🗣️ as + adv + as (trạng từ).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">8. He is _______ his father.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_8" value="A"> as old as</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="B"> older than</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="C"> the oldest</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="D"> more old than</label>
-                    </div>
-                    <div class="explanation">🎂 as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">9. She doesn't earn _______ money _______ her brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_9" value="A"> as many ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="B"> as much ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="C"> more ... than</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="D"> most ... of</label>
-                    </div>
-                    <div class="explanation">💰 as much + danh từ không đếm được.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">10. This box is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_10" value="A"> as heavy as</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="B"> heavier than</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="C"> the heaviest</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="D"> more heavy than</label>
-                    </div>
-                    <div class="explanation">📦 as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">11. She sings _______ her sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_11" value="A"> as beautifully as</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="B"> more beautiful than</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="C"> most beautifully</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="D"> as beautiful as</label>
-                    </div>
-                    <div class="explanation">🎤 as + adv + as.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">12. He doesn't work _______ his colleague.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_12" value="A"> as hard</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="B"> as hard as</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="C"> harder than</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="D"> the hardest</label>
-                    </div>
-                    <div class="explanation">💼 Phủ định: not as/so + adv + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">13. This task is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_13" value="A"> as difficult as</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="B"> more difficult than</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="C"> the most difficult</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="D"> difficult as</label>
-                    </div>
-                    <div class="explanation">📋 as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">14. She has _______ experience _______ her manager.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_14" value="A"> as much ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="B"> as many ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="C"> more ... than</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="D"> most ... of</label>
-                    </div>
-                    <div class="explanation">💼 as much + danh từ không đếm được.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">15. He can jump _______ his brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_15" value="A"> as high as</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="B"> higher than</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="C"> the highest</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="D"> more high than</label>
-                    </div>
-                    <div class="explanation">🏀 as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">16. The weather today is not _______ yesterday.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_16" value="A"> as warm as</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="B"> warmer than</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="C"> the warmest</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="D"> so warm as</label>
-                    </div>
-                    <div class="explanation">☀️ Phủ định: not as/so + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">17. She dressed _______ her friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_17" value="A"> as elegantly as</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="B"> more elegantly than</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="C"> most elegantly</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="D"> as elegant as</label>
-                    </div>
-                    <div class="explanation">👗 as + adv + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. This laptop is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_18" value="A"> as expensive as</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="B"> more expensive than</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="C"> the most expensive</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="D"> expensive as</label>
-                    </div>
-                    <div class="explanation">💻 as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">19. He doesn't have _______ free time _______ his friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_19" value="A"> as many ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="B"> as much ... as</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="C"> more ... than</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="D"> most ... of</label>
-                    </div>
-                    <div class="explanation">⏳ as much + danh từ không đếm được.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">20. She ran _______ her competitor.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_20" value="A"> as fast as</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="B"> faster than</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="C"> the fastest</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="D"> more fast than</label>
-                    </div>
-                    <div class="explanation">🏃 as + adv + as.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm1', 'progress1', 'result1')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result1" class="result-score"></div>
+                <div class="score-badge" id="score_mcq">Điểm: 0 / 12</div>
+            </div>
+            <div id="list_mcq"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkMCQ()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('mcq')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_mcq"></div>
         </div>
     </div>
 
-    <!-- TAB 2: SO SÁNH HƠN (20 câu) -->
-    <div id="so_sanh_hon" class="tab-content">
-        <div class="quiz-container">
-            <h2>📈 Luyện tập: So sánh hơn</h2>
-            <p>✅ Chọn đáp án đúng để hoàn thành câu so sánh hơn.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress2"></div></div>
-            <form id="quizForm2">
-                <div class="question" data-correct="B">
-                    <p class="question-text">1. He is _______ his brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_1" value="A"> as tall as</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="B"> taller than</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="C"> the tallest</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="D"> more tall than</label>
-                    </div>
-                    <div class="explanation">📏 tall → taller than (adj ngắn).</div>
+    <!-- TAB 2: FILL -->
+    <div id="tab_fill" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>✏️ Phần 2: Điền vào chỗ trống (12 câu)</h2>
+                    <p>Điền dạng đúng của tính từ/trạng từ hoặc từ nối so sánh thích hợp.</p>
                 </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">2. She runs _______ me.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_2" value="A"> as fast as</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="B"> faster than</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="C"> the fastest</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="D"> more fast than</label>
-                    </div>
-                    <div class="explanation">🏃 fast → faster than (adv ngắn).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">3. This book is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_3" value="A"> more interesting than</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="B"> interestinger than</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="C"> most interesting</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="D"> as interesting as</label>
-                    </div>
-                    <div class="explanation">📖 interesting (3 âm) → more interesting than.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">4. He speaks _______ his sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_4" value="A"> fluent than</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="B"> more fluently than</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="C"> fluently than</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="D"> most fluently</label>
-                    </div>
-                    <div class="explanation">🗣️ fluently (adv dài) → more fluently than.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. She has _______ money than I do.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_5" value="A"> less</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="B"> fewer</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="C"> little</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="D"> least</label>
-                    </div>
-                    <div class="explanation">💰 little → less (so sánh hơn).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">6. He is _______ his friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_6" value="A"> more smart</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="B"> smarter than</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="C"> smart than</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="D"> smartest</label>
-                    </div>
-                    <div class="explanation">🧠 smart (1 âm) → smarter than.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">7. This task is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_7" value="A"> more difficult than</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="B"> difficulter than</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="C"> most difficult</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="D"> as difficult as</label>
-                    </div>
-                    <div class="explanation">📋 difficult (3 âm) → more difficult than.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">8. She runs _______ her brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_8" value="A"> more slowly than</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="B"> slower than</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="C"> slow than</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="D"> most slowly</label>
-                    </div>
-                    <div class="explanation">🐢 slowly (adv dài) → more slowly than.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">9. He has _______ books than I do.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_9" value="A"> much</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="B"> more</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="C"> most</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="D"> many</label>
-                    </div>
-                    <div class="explanation">📚 many → more (so sánh hơn).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">10. She is _______ her sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_10" value="A"> more beautiful than</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="B"> beautifuler than</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="C"> most beautiful</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="D"> as beautiful as</label>
-                    </div>
-                    <div class="explanation">🌸 beautiful (3 âm) → more beautiful than.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">11. He drives _______ his friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_11" value="A"> more carefully than</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="B"> carefuler than</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="C"> carefully than</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="D"> most carefully</label>
-                    </div>
-                    <div class="explanation">🚗 carefully (adv dài) → more carefully than.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">12. This dress is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_12" value="A"> cheap than</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="B"> cheaper than</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="C"> more cheap than</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="D"> cheapest</label>
-                    </div>
-                    <div class="explanation">👗 cheap (1 âm) → cheaper than.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. He is _______ his father.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_13" value="A"> more tall</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="B"> taller than</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="C"> tall than</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="D"> tallest</label>
-                    </div>
-                    <div class="explanation">📏 tall → taller than.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">14. She speaks English _______ her brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_14" value="A"> more good</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="B"> better than</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="C"> good than</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="D"> best</label>
-                    </div>
-                    <div class="explanation">🗣️ well → better than (bất quy tắc).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">15. This problem is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_15" value="A"> more easy</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="B"> easier than</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="C"> easy than</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="D"> easiest</label>
-                    </div>
-                    <div class="explanation">🧩 easy → easier than.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">16. He is _______ his colleague.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_16" value="A"> more hardworking</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="B"> more hardworking than</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="C"> hardworking than</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="D"> most hardworking</label>
-                    </div>
-                    <div class="explanation">💼 hardworking (4 âm) → more hardworking than.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">17. She has _______ experience than her manager.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_17" value="A"> less</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="B"> fewer</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="C"> little</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="D"> least</label>
-                    </div>
-                    <div class="explanation">💼 little → less (so sánh hơn).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. He ran _______ his friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_18" value="A"> more quickly than</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="B"> quicker than</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="C"> quick than</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="D"> most quickly</label>
-                    </div>
-                    <div class="explanation">🏃 quickly (adv dài) → more quickly than.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">19. This car is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_19" value="A"> more fast</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="B"> faster than</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="C"> fast than</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="D"> fastest</label>
-                    </div>
-                    <div class="explanation">🚗 fast → faster than.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">20. She is _______ her sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_20" value="A"> more outgoing than</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="B"> outgoinger than</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="C"> outgoing than</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="D"> most outgoing</label>
-                    </div>
-                    <div class="explanation">😊 outgoing (3 âm) → more outgoing than.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm2', 'progress2', 'result2')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result2" class="result-score"></div>
+                <div class="score-badge" id="score_fill">Điểm: 0 / 12</div>
+            </div>
+            <div id="list_fill"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkFill()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('fill')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_fill"></div>
         </div>
     </div>
 
-    <!-- TAB 3: SO SÁNH NHẤT (20 câu) -->
-    <div id="so_sanh_nhat" class="tab-content">
-        <div class="quiz-container">
-            <h2>🏆 Luyện tập: So sánh nhất</h2>
-            <p>✅ Chọn đáp án đúng để hoàn thành câu so sánh nhất.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress3"></div></div>
-            <form id="quizForm3">
-                <div class="question" data-correct="C">
-                    <p class="question-text">1. She is _______ student in the class.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_1" value="A"> better</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="B"> more good</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="C"> the best</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="D"> the better</label>
-                    </div>
-                    <div class="explanation">🏆 good → the best (so sánh nhất).</div>
+    <!-- TAB 3: ORDER -->
+    <div id="tab_order" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🧩 Phần 3: Sắp xếp câu (11 câu)</h2>
+                    <p>Bấm vào các thẻ từ để xếp thành câu so sánh hoàn chỉnh (bấm lại thẻ đã chọn để bỏ).</p>
                 </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">2. This is _______ dress I have ever seen.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_2" value="A"> more beautiful</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="B"> beautiful</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="C"> the most beautiful</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="D"> as beautiful</label>
-                    </div>
-                    <div class="explanation">👗 the most + adj dài (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">3. That was _______ day of my life.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_3" value="A"> the happiest</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="B"> more happy</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="C"> happier</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="D"> as happy</label>
-                    </div>
-                    <div class="explanation">😊 happy → the happiest (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">4. This is _______ expensive car in the showroom.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_4" value="A"> the most</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="B"> more</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="C"> as</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="D"> less</label>
-                    </div>
-                    <div class="explanation">🚗 the most + adj (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. She sings _______ of all.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_5" value="A"> the most beautifully</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="B"> more beautifully</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="C"> beautifully</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="D"> as beautifully</label>
-                    </div>
-                    <div class="explanation">🎤 the most + adv (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">6. He is _______ person I know.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_6" value="A"> the most generous</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="B"> more generous</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="C"> generous</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="D"> as generous</label>
-                    </div>
-                    <div class="explanation">🤝 the most + adj (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">7. This is _______ story I've ever read.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_7" value="A"> the most interesting</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="B"> more interesting</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="C"> interesting</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="D"> as interesting</label>
-                    </div>
-                    <div class="explanation">📖 the most + adj (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">8. She has _______ experience in the team.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_8" value="A"> the least</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="B"> less</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="C"> the less</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="D"> least</label>
-                    </div>
-                    <div class="explanation">💼 little → the least (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">9. He works _______ of all.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_9" value="A"> the hardest</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="B"> harder</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="C"> hard</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="D"> as hard as</label>
-                    </div>
-                    <div class="explanation">💪 hard → the hardest (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">10. This is _______ film I have ever watched.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_10" value="A"> the worst</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="B"> worse</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="C"> the bad</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="D"> more bad</label>
-                    </div>
-                    <div class="explanation">🎬 bad → the worst (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">11. She is _______ student in the school.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_11" value="A"> the most intelligent</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="B"> more intelligent</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="C"> intelligent</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="D"> as intelligent</label>
-                    </div>
-                    <div class="explanation">🧠 the most + adj (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">12. He has _______ money of all.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_12" value="A"> the most</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="B"> more</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="C"> much</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="D"> as much as</label>
-                    </div>
-                    <div class="explanation">💰 many/much → the most (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">13. This is _______ book in the library.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_13" value="A"> the oldest</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="B"> older</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="C"> old</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="D"> as old as</label>
-                    </div>
-                    <div class="explanation">📚 old → the oldest (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">14. She runs _______ in the team.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_14" value="A"> the fastest</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="B"> faster</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="C"> fast</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="D"> as fast as</label>
-                    </div>
-                    <div class="explanation">🏃 fast → the fastest (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">15. This is _______ mountain in the world.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_15" value="A"> the highest</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="B"> higher</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="C"> high</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="D"> as high as</label>
-                    </div>
-                    <div class="explanation">⛰️ high → the highest (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">16. He is _______ man I have ever met.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_16" value="A"> the kindest</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="B"> kinder</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="C"> kind</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="D"> as kind as</label>
-                    </div>
-                    <div class="explanation">🤗 kind → the kindest (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">17. She speaks English _______ of all.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_17" value="A"> the most fluently</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="B"> more fluently</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="C"> fluently</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="D"> as fluently as</label>
-                    </div>
-                    <div class="explanation">🗣️ the most + adv (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. This is _______ decision I have made.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_18" value="A"> the most difficult</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="B"> more difficult</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="C"> difficult</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="D"> as difficult as</label>
-                    </div>
-                    <div class="explanation">🤔 the most + adj (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">19. He is _______ singer in the competition.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_19" value="A"> the best</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="B"> better</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="C"> good</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="D"> as good as</label>
-                    </div>
-                    <div class="explanation">🎤 good → the best (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">20. This is _______ hotel in the city.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_20" value="A"> the most luxurious</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="B"> more luxurious</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="C"> luxurious</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="D"> as luxurious as</label>
-                    </div>
-                    <div class="explanation">🏨 the most + adj (so sánh nhất).</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm3', 'progress3', 'result3')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result3" class="result-score"></div>
+                <div class="score-badge" id="score_order">Điểm: 0 / 11</div>
+            </div>
+            <div id="list_order"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkOrder()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('order')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_order"></div>
         </div>
     </div>
 
-    <!-- TAB 4: SO SÁNH ĐẶC BIỆT (20 câu) -->
-    <div id="so_sanh_dac_biet" class="tab-content">
-        <div class="quiz-container">
-            <h2>✨ Luyện tập: So sánh đặc biệt</h2>
-            <p>✅ Chọn đáp án đúng cho bội số, cấp tiến, so sánh kép.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress4"></div></div>
-            <form id="quizForm4">
-                <div class="question" data-correct="A">
-                    <p class="question-text">1. This box is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_1" value="A"> twice as heavy as</label>
-                        <label class="option-label"><input type="radio" name="q4_1" value="B"> twice heavier than</label>
-                        <label class="option-label"><input type="radio" name="q4_1" value="C"> two times heavy</label>
-                        <label class="option-label"><input type="radio" name="q4_1" value="D"> twice as heavier as</label>
-                    </div>
-                    <div class="explanation">📦 Bội số: twice as + adj + as.</div>
+    <!-- TAB 4: REWRITE -->
+    <div id="tab_rewrite" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🔁 Phần 4: Chuyển đổi câu (10 câu)</h2>
+                    <p>Viết lại câu sao cho nghĩa không đổi dựa vào gợi ý mở đầu câu.</p>
                 </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">2. My salary is _______ his.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_2" value="A"> three times as high as</label>
-                        <label class="option-label"><input type="radio" name="q4_2" value="B"> three times higher</label>
-                        <label class="option-label"><input type="radio" name="q4_2" value="C"> as three times high</label>
-                        <label class="option-label"><input type="radio" name="q4_2" value="D"> three times as higher as</label>
-                    </div>
-                    <div class="explanation">💰 Bội số: three times as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">3. He is _______ his brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_3" value="A"> half as old as</label>
-                        <label class="option-label"><input type="radio" name="q4_3" value="B"> half older than</label>
-                        <label class="option-label"><input type="radio" name="q4_3" value="C"> as half old</label>
-                        <label class="option-label"><input type="radio" name="q4_3" value="D"> half as older as</label>
-                    </div>
-                    <div class="explanation">🎂 Bội số: half as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">4. It's getting _______ and _______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_4" value="A"> cold ... cold</label>
-                        <label class="option-label"><input type="radio" name="q4_4" value="B"> colder ... colder</label>
-                        <label class="option-label"><input type="radio" name="q4_4" value="C"> more cold ... more cold</label>
-                        <label class="option-label"><input type="radio" name="q4_4" value="D"> coldest ... coldest</label>
-                    </div>
-                    <div class="explanation">❄️ Cấp tiến (adj ngắn): adj-er and adj-er.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. She becomes _______ beautiful.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_5" value="A"> more and more</label>
-                        <label class="option-label"><input type="radio" name="q4_5" value="B"> more and more</label>
-                        <label class="option-label"><input type="radio" name="q4_5" value="C"> most and most</label>
-                        <label class="option-label"><input type="radio" name="q4_5" value="D"> beautifuler</label>
-                    </div>
-                    <div class="explanation">🌸 Cấp tiến (adj dài): more and more + adj.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">6. The weather is getting _______ and _______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_6" value="A"> bad ... bad</label>
-                        <label class="option-label"><input type="radio" name="q4_6" value="B"> worse ... worse</label>
-                        <label class="option-label"><input type="radio" name="q4_6" value="C"> more bad ... more bad</label>
-                        <label class="option-label"><input type="radio" name="q4_6" value="D"> worst ... worst</label>
-                    </div>
-                    <div class="explanation">🌧️ bad → worse (cấp tiến).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">7. _______ you study, _______ you become.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_7" value="A"> The more ... the smarter</label>
-                        <label class="option-label"><input type="radio" name="q4_7" value="B"> More ... smarter</label>
-                        <label class="option-label"><input type="radio" name="q4_7" value="C"> The most ... the smartest</label>
-                        <label class="option-label"><input type="radio" name="q4_7" value="D"> As ... as</label>
-                    </div>
-                    <div class="explanation">📚 So sánh kép: The + comparative, the + comparative.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">8. _______ you run, _______ you feel.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_8" value="A"> The faster ... the more tired</label>
-                        <label class="option-label"><input type="radio" name="q4_8" value="B"> The fastest ... the most tired</label>
-                        <label class="option-label"><input type="radio" name="q4_8" value="C"> Faster ... more tired</label>
-                        <label class="option-label"><input type="radio" name="q4_8" value="D"> As fast ... as tired</label>
-                    </div>
-                    <div class="explanation">🏃 So sánh kép với trạng từ và tính từ.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">9. _______ you wait, _______ it will be.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_9" value="A"> The longer ... the worse</label>
-                        <label class="option-label"><input type="radio" name="q4_9" value="B"> The longest ... the worst</label>
-                        <label class="option-label"><input type="radio" name="q4_9" value="C"> Longer ... worse</label>
-                        <label class="option-label"><input type="radio" name="q4_9" value="D"> As long ... as bad</label>
-                    </div>
-                    <div class="explanation">⏳ So sánh kép: The + comparative, the + comparative.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">10. _______ you eat, _______ you get.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_10" value="A"> The more ... the fatter</label>
-                        <label class="option-label"><input type="radio" name="q4_10" value="B"> More ... fatter</label>
-                        <label class="option-label"><input type="radio" name="q4_10" value="C"> The most ... the fattest</label>
-                        <label class="option-label"><input type="radio" name="q4_10" value="D"> As much ... as fat</label>
-                    </div>
-                    <div class="explanation">🍔 So sánh kép: The + comparative, the + comparative.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">11. The city is _______ crowded than before.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_11" value="A"> twice as</label>
-                        <label class="option-label"><input type="radio" name="q4_11" value="B"> twice more</label>
-                        <label class="option-label"><input type="radio" name="q4_11" value="C"> two times</label>
-                        <label class="option-label"><input type="radio" name="q4_11" value="D"> twice most</label>
-                    </div>
-                    <div class="explanation">🏙️ Bội số: twice as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">12. She is getting _______ and _______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_12" value="A"> more and more confident</label>
-                        <label class="option-label"><input type="radio" name="q4_12" value="B"> confident and confident</label>
-                        <label class="option-label"><input type="radio" name="q4_12" value="C"> most and most confident</label>
-                        <label class="option-label"><input type="radio" name="q4_12" value="D"> more confident</label>
-                    </div>
-                    <div class="explanation">💪 Cấp tiến: more and more + adj dài.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. The situation is getting _______ and _______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_13" value="A"> bad ... bad</label>
-                        <label class="option-label"><input type="radio" name="q4_13" value="B"> worse ... worse</label>
-                        <label class="option-label"><input type="radio" name="q4_13" value="C"> more bad ... more bad</label>
-                        <label class="option-label"><input type="radio" name="q4_13" value="D"> worst ... worst</label>
-                    </div>
-                    <div class="explanation">📉 bad → worse (cấp tiến).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">14. _______ you practice, _______ you improve.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_14" value="A"> The more ... the better</label>
-                        <label class="option-label"><input type="radio" name="q4_14" value="B"> More ... better</label>
-                        <label class="option-label"><input type="radio" name="q4_14" value="C"> The most ... the best</label>
-                        <label class="option-label"><input type="radio" name="q4_14" value="D"> As much ... as good</label>
-                    </div>
-                    <div class="explanation">🎯 So sánh kép: The + comparative, the + comparative.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">15. He is _______ his father.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_15" value="A"> twice as tall as</label>
-                        <label class="option-label"><input type="radio" name="q4_15" value="B"> twice taller than</label>
-                        <label class="option-label"><input type="radio" name="q4_15" value="C"> two times tall</label>
-                        <label class="option-label"><input type="radio" name="q4_15" value="D"> twice as taller as</label>
-                    </div>
-                    <div class="explanation">📏 Bội số: twice as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">16. The days are getting _______ and _______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_16" value="A"> long ... long</label>
-                        <label class="option-label"><input type="radio" name="q4_16" value="B"> longer ... longer</label>
-                        <label class="option-label"><input type="radio" name="q4_16" value="C"> more long ... more long</label>
-                        <label class="option-label"><input type="radio" name="q4_16" value="D"> longest ... longest</label>
-                    </div>
-                    <div class="explanation">☀️ long → longer (cấp tiến).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">17. _______ you go, _______ you see.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_17" value="A"> The further ... the more</label>
-                        <label class="option-label"><input type="radio" name="q4_17" value="B"> Further ... more</label>
-                        <label class="option-label"><input type="radio" name="q4_17" value="C"> The furthest ... the most</label>
-                        <label class="option-label"><input type="radio" name="q4_17" value="D"> As far ... as much</label>
-                    </div>
-                    <div class="explanation">🗺️ So sánh kép với bất quy tắc: further/more.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. She has _______ books than I do.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_18" value="A"> three times as many</label>
-                        <label class="option-label"><input type="radio" name="q4_18" value="B"> three times more</label>
-                        <label class="option-label"><input type="radio" name="q4_18" value="C"> three times many</label>
-                        <label class="option-label"><input type="radio" name="q4_18" value="D"> as three times many</label>
-                    </div>
-                    <div class="explanation">📚 Bội số với danh từ đếm được: three times as many.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">19. _______ you save, _______ you have.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_19" value="A"> The more ... the more</label>
-                        <label class="option-label"><input type="radio" name="q4_19" value="B"> More ... more</label>
-                        <label class="option-label"><input type="radio" name="q4_19" value="C"> The most ... the most</label>
-                        <label class="option-label"><input type="radio" name="q4_19" value="D"> As much ... as much</label>
-                    </div>
-                    <div class="explanation">💰 So sánh kép: The + comparative, the + comparative.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">20. This room is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4_20" value="A"> three times as large as</label>
-                        <label class="option-label"><input type="radio" name="q4_20" value="B"> three times larger than</label>
-                        <label class="option-label"><input type="radio" name="q4_20" value="C"> three times large</label>
-                        <label class="option-label"><input type="radio" name="q4_20" value="D"> as three times large</label>
-                    </div>
-                    <div class="explanation">🛋️ Bội số: three times as + adj + as.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm4', 'progress4', 'result4')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result4" class="result-score"></div>
+                <div class="score-badge" id="score_rewrite">Điểm: 0 / 10</div>
+            </div>
+            <div id="list_rewrite"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkRewrite()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('rewrite')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_rewrite"></div>
         </div>
     </div>
 
-    <!-- TAB 5: TỔNG HỢP (20 câu) -->
-    <div id="tong_hop" class="tab-content">
-        <div class="quiz-container">
-            <h2>🎯 Luyện tập tổng hợp: Tất cả các dạng so sánh</h2>
-            <p>✅ Chọn đáp án đúng cho câu so sánh (bằng, hơn, nhất, đặc biệt).</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress5"></div></div>
-            <form id="quizForm5">
-                <div class="question" data-correct="A">
-                    <p class="question-text">1. She is _______ her sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_1" value="A"> as tall as</label>
-                        <label class="option-label"><input type="radio" name="q5_1" value="B"> taller than</label>
-                        <label class="option-label"><input type="radio" name="q5_1" value="C"> the tallest</label>
-                        <label class="option-label"><input type="radio" name="q5_1" value="D"> more tall than</label>
-                    </div>
-                    <div class="explanation">📏 So sánh bằng: as + adj + as.</div>
+    <!-- TAB 5: TRANSLATION -->
+    <div id="tab_trans" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🌐 Phần 5: Dịch Việt - Anh (10 câu)</h2>
+                    <p>Dịch các câu ngắn sau sang tiếng Anh (hệ thống bỏ qua chữ hoa/thường và dấu câu thừa).</p>
                 </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">2. He runs _______ his friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_2" value="A"> as fast as</label>
-                        <label class="option-label"><input type="radio" name="q5_2" value="B"> faster than</label>
-                        <label class="option-label"><input type="radio" name="q5_2" value="C"> the fastest</label>
-                        <label class="option-label"><input type="radio" name="q5_2" value="D"> more fast than</label>
-                    </div>
-                    <div class="explanation">🏃 So sánh hơn: fast → faster than.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">3. She is _______ student in the class.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_3" value="A"> better</label>
-                        <label class="option-label"><input type="radio" name="q5_3" value="B"> more good</label>
-                        <label class="option-label"><input type="radio" name="q5_3" value="C"> the best</label>
-                        <label class="option-label"><input type="radio" name="q5_3" value="D"> the better</label>
-                    </div>
-                    <div class="explanation">🏆 So sánh nhất: good → the best.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">4. This book is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_4" value="A"> more interesting than</label>
-                        <label class="option-label"><input type="radio" name="q5_4" value="B"> interestinger than</label>
-                        <label class="option-label"><input type="radio" name="q5_4" value="C"> most interesting</label>
-                        <label class="option-label"><input type="radio" name="q5_4" value="D"> as interesting as</label>
-                    </div>
-                    <div class="explanation">📖 So sánh hơn: more + adj + than.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. She is not _______ her mother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_5" value="A"> as tall as</label>
-                        <label class="option-label"><input type="radio" name="q5_5" value="B"> taller than</label>
-                        <label class="option-label"><input type="radio" name="q5_5" value="C"> the tallest</label>
-                        <label class="option-label"><input type="radio" name="q5_5" value="D"> more tall than</label>
-                    </div>
-                    <div class="explanation">📏 Phủ định so sánh bằng: not as/so + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">6. This is _______ dress I have ever seen.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_6" value="A"> the most beautiful</label>
-                        <label class="option-label"><input type="radio" name="q5_6" value="B"> more beautiful</label>
-                        <label class="option-label"><input type="radio" name="q5_6" value="C"> beautiful</label>
-                        <label class="option-label"><input type="radio" name="q5_6" value="D"> as beautiful</label>
-                    </div>
-                    <div class="explanation">👗 So sánh nhất: the most + adj.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">7. He has _______ money than I do.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_7" value="A"> fewer</label>
-                        <label class="option-label"><input type="radio" name="q5_7" value="B"> less</label>
-                        <label class="option-label"><input type="radio" name="q5_7" value="C"> little</label>
-                        <label class="option-label"><input type="radio" name="q5_7" value="D"> least</label>
-                    </div>
-                    <div class="explanation">💰 little → less (so sánh hơn).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">8. This box is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_8" value="A"> twice as heavy as</label>
-                        <label class="option-label"><input type="radio" name="q5_8" value="B"> twice heavier than</label>
-                        <label class="option-label"><input type="radio" name="q5_8" value="C"> two times heavy</label>
-                        <label class="option-label"><input type="radio" name="q5_8" value="D"> twice as heavier as</label>
-                    </div>
-                    <div class="explanation">📦 So sánh bội số: twice as + adj + as.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">9. It's getting _______ and _______.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_9" value="A"> cold ... cold</label>
-                        <label class="option-label"><input type="radio" name="q5_9" value="B"> colder ... colder</label>
-                        <label class="option-label"><input type="radio" name="q5_9" value="C"> more cold ... more cold</label>
-                        <label class="option-label"><input type="radio" name="q5_9" value="D"> coldest ... coldest</label>
-                    </div>
-                    <div class="explanation">❄️ Cấp tiến: adj-er and adj-er.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">10. _______ you study, _______ you become.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_10" value="A"> The more ... the smarter</label>
-                        <label class="option-label"><input type="radio" name="q5_10" value="B"> More ... smarter</label>
-                        <label class="option-label"><input type="radio" name="q5_10" value="C"> The most ... the smartest</label>
-                        <label class="option-label"><input type="radio" name="q5_10" value="D"> As ... as</label>
-                    </div>
-                    <div class="explanation">📚 So sánh kép: The + comparative, the + comparative.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">11. She speaks English _______ her brother.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_11" value="A"> more good</label>
-                        <label class="option-label"><input type="radio" name="q5_11" value="B"> better than</label>
-                        <label class="option-label"><input type="radio" name="q5_11" value="C"> good than</label>
-                        <label class="option-label"><input type="radio" name="q5_11" value="D"> best</label>
-                    </div>
-                    <div class="explanation">🗣️ well → better than (bất quy tắc).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">12. She has _______ books than I do.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_12" value="A"> more</label>
-                        <label class="option-label"><input type="radio" name="q5_12" value="B"> many</label>
-                        <label class="option-label"><input type="radio" name="q5_12" value="C"> most</label>
-                        <label class="option-label"><input type="radio" name="q5_12" value="D"> much</label>
-                    </div>
-                    <div class="explanation">📚 many → more (so sánh hơn).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">13. He is _______ person I know.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_13" value="A"> the most generous</label>
-                        <label class="option-label"><input type="radio" name="q5_13" value="B"> more generous</label>
-                        <label class="option-label"><input type="radio" name="q5_13" value="C"> generous</label>
-                        <label class="option-label"><input type="radio" name="q5_13" value="D"> as generous</label>
-                    </div>
-                    <div class="explanation">🤝 So sánh nhất: the most + adj.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">14. She sings _______ of all.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_14" value="A"> beautiful</label>
-                        <label class="option-label"><input type="radio" name="q5_14" value="B"> the most beautifully</label>
-                        <label class="option-label"><input type="radio" name="q5_14" value="C"> more beautifully</label>
-                        <label class="option-label"><input type="radio" name="q5_14" value="D"> as beautiful</label>
-                    </div>
-                    <div class="explanation">🎤 So sánh nhất với trạng từ: the most + adv.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">15. This car is _______ that one.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_15" value="A"> more fast</label>
-                        <label class="option-label"><input type="radio" name="q5_15" value="B"> faster than</label>
-                        <label class="option-label"><input type="radio" name="q5_15" value="C"> fast than</label>
-                        <label class="option-label"><input type="radio" name="q5_15" value="D"> fastest</label>
-                    </div>
-                    <div class="explanation">🚗 fast → faster than (so sánh hơn).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">16. She is _______ of the two sisters.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_16" value="A"> the more beautiful</label>
-                        <label class="option-label"><input type="radio" name="q5_16" value="B"> the most beautiful</label>
-                        <label class="option-label"><input type="radio" name="q5_16" value="C"> more beautiful</label>
-                        <label class="option-label"><input type="radio" name="q5_16" value="D"> beautiful</label>
-                    </div>
-                    <div class="explanation">👯 So sánh hơn với 2 đối tượng: the + comparative.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">17. He runs _______ his friend.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_17" value="A"> as fast as</label>
-                        <label class="option-label"><input type="radio" name="q5_17" value="B"> faster than</label>
-                        <label class="option-label"><input type="radio" name="q5_17" value="C"> the fastest</label>
-                        <label class="option-label"><input type="radio" name="q5_17" value="D"> more fast than</label>
-                    </div>
-                    <div class="explanation">🏃 So sánh bằng: as + adv + as.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. This is _______ film I have ever watched.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_18" value="A"> the worst</label>
-                        <label class="option-label"><input type="radio" name="q5_18" value="B"> worse</label>
-                        <label class="option-label"><input type="radio" name="q5_18" value="C"> the bad</label>
-                        <label class="option-label"><input type="radio" name="q5_18" value="D"> more bad</label>
-                    </div>
-                    <div class="explanation">🎬 bad → the worst (so sánh nhất).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">19. She has _______ experience than her manager.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_19" value="A"> less</label>
-                        <label class="option-label"><input type="radio" name="q5_19" value="B"> fewer</label>
-                        <label class="option-label"><input type="radio" name="q5_19" value="C"> little</label>
-                        <label class="option-label"><input type="radio" name="q5_19" value="D"> least</label>
-                    </div>
-                    <div class="explanation">💼 little → less (so sánh hơn).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">20. _______ you wait, _______ it will be.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5_20" value="A"> The longer ... the worse</label>
-                        <label class="option-label"><input type="radio" name="q5_20" value="B"> The longest ... the worst</label>
-                        <label class="option-label"><input type="radio" name="q5_20" value="C"> Longer ... worse</label>
-                        <label class="option-label"><input type="radio" name="q5_20" value="D"> As long ... as bad</label>
-                    </div>
-                    <div class="explanation">⏳ So sánh kép: The + comparative, the + comparative.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm5', 'progress5', 'result5')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result5" class="result-score"></div>
+                <div class="score-badge" id="score_trans">Điểm: 0 / 10</div>
+            </div>
+            <div id="list_trans"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkTrans()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('trans')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_trans"></div>
         </div>
     </div>
 </div>
 
 <footer>
-    ✨ Bài 13: Luyện tập Câu so sánh | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
+    ✨ Bài 13: Câu so sánh (55 câu tương tác) | Học chủ động – Nắm chắc ngữ pháp | 📘 Ms.Nhi's English Class
 </footer>
 
 <script>
-    function openTab(tabId) {
-        const contents = document.querySelectorAll('.tab-content');
-        contents.forEach(c => c.classList.remove('active'));
-        const btns = document.querySelectorAll('.tab-btn');
-        btns.forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        const activeBtn = Array.from(btns).find(btn => btn.getAttribute('onclick').includes(tabId));
-        if (activeBtn) activeBtn.classList.add('active');
+    // ===== DATA =====
+    const mcqData = [
+        { q: "She is _______ her older sister.", opts: ["as tall as", "taller as", "as taller as", "the tallest"], ans: 0, exp: "So sánh bằng: as + adj/adv + as." },
+        { q: "I don't have _______ free time as I used to.", opts: ["as many", "as much", "more", "most"], ans: 1, exp: "'free time' là danh từ không đếm được → dùng 'as much ... as'." },
+        { q: "This laptop is _______ than the one I bought last year.", opts: ["expensive", "most expensive", "more expensive", "as expensive"], ans: 2, exp: "'expensive' là tính từ dài → so sánh hơn dùng 'more expensive than'." },
+        { q: "He speaks English _______ than anyone else in his group.", opts: ["more fluently", "fluenter", "most fluently", "fluent"], ans: 0, exp: "'fluently' là trạng từ dài (đuôi -ly) → 'more fluently than'." },
+        { q: "Her health is much _______ today than it was yesterday.", opts: ["good", "better", "best", "well"], ans: 1, exp: "Bất quy tắc: 'good' → 'better' (so sánh hơn)." },
+        { q: "There are _______ students in this room than in the hall.", opts: ["less", "little", "fewer", "few"], ans: 2, exp: "'students' là danh từ đếm được số nhiều → dùng 'fewer ... than'." },
+        { q: "That was _______ movie I have ever watched in my life.", opts: ["worse", "the bad", "more bad", "the worst"], ans: 3, exp: "Bất quy tắc: 'bad' → 'the worst' (so sánh nhất)." },
+        { q: "Mount Everest is _______ mountain in the world.", opts: ["the highest", "higher", "the most high", "as high as"], ans: 0, exp: "'high' là tính từ ngắn → so sánh nhất dùng 'the highest'." },
+        { q: "This box is _______ as that one.", opts: ["twice heavier", "twice as heavy", "two times heavy", "twice as heavier"], ans: 1, exp: "So sánh bội số: twice + as + adj + as." },
+        { q: "_______ you practice, _______ you will become.", opts: ["The more / the best", "More / better", "The more / the better", "The most / the better"], ans: 2, exp: "So sánh kép: The + comparative, the + comparative." },
+        { q: "Life in big cities is getting _______ stressful.", opts: ["more and more", "most and most", "stressfuler", "as and as"], ans: 0, exp: "So sánh đồng tiến với tính từ dài: more and more + adj." },
+        { q: "He has _______ experience in this field of all the applicants.", opts: ["less", "fewer", "the most", "the least"], ans: 3, exp: "'experience' không đếm được, so sánh nhất → 'the least' (ít nhất) hoặc 'the most' (nhiều nhất). Dựa vào ngữ cảnh phân biệt, đáp án chuẩn nhất là 'the least'." }
+    ];
+
+    const fillData = [
+        { q: "She runs as fast _______ her brother.", ans: ["as"], exp: "Cấu trúc so sánh bằng: as + adj/adv + as." },
+        { q: "My house is bigger _______ yours.", ans: ["than"], exp: "Từ nối trong câu so sánh hơn là 'than'." },
+        { q: "He is _______ (tall) than his father now.", ans: ["taller"], exp: "'tall' là tính từ ngắn → thêm -er thành 'taller'." },
+        { q: "That was the _______ (happy) day of my life.", ans: ["happiest"], exp: "'happy' tận cùng là -y → đổi y thành i + est: 'happiest'." },
+        { q: "She sings the _______ beautifully of all the contestants.", ans: ["most"], exp: "So sánh nhất với trạng từ dài: the most + adv." },
+        { q: "This exercise is _______ (difficult) than the previous one.", ans: ["more difficult"], exp: "'difficult' là tính từ dài → 'more difficult'." },
+        { q: "I drink _______ (little) coffee than my colleague.", ans: ["less"], exp: "Bất quy tắc: 'little' → 'less' (ít hơn, dùng với danh từ không đếm được)." },
+        { q: "She has _______ (few) friends in Hanoi than in Da Nang.", ans: ["fewer"], exp: "'friends' đếm được số nhiều → 'fewer' (ít hơn)." },
+        { q: "His condition is getting _______ (bad) than before.", ans: ["worse"], exp: "Bất quy tắc: 'bad' → 'worse' (tệ hơn)." },
+        { q: "Your English is much _______ (good) than mine.", ans: ["better"], exp: "Bất quy tắc: 'good' → 'better' (tốt hơn)." },
+        { q: "This bag is _______ as heavy as that one. (gấp đôi)", ans: ["twice"], exp: "So sánh bội số gấp đôi: 'twice as + adj + as'." },
+        { q: "The weather is getting _______ and colder every day.", ans: ["colder"], exp: "So sánh đồng tiến với tính từ ngắn: colder and colder." }
+    ];
+
+    const orderData = [
+        { words: ["She", "is", "as", "tall", "as", "her", "brother."], ans: "She is as tall as her brother.", exp: "So sánh bằng: as + adj + as." },
+        { words: ["I", "have", "as", "many", "books", "as", "you."], ans: "I have as many books as you.", exp: "'as many' + danh từ đếm được số nhiều + 'as'." },
+        { words: ["He", "runs", "faster", "than", "his", "friend."], ans: "He runs faster than his friend.", exp: "So sánh hơn với trạng từ ngắn: faster than." },
+        { words: ["This", "book", "is", "more", "interesting", "than", "that", "one."], ans: "This book is more interesting than that one.", exp: "So sánh hơn với tính từ dài: more + adj + than." },
+        { words: ["She", "is", "the", "best", "student", "in", "the", "class."], ans: "She is the best student in the class.", exp: "So sánh nhất bất quy tắc: the best." },
+        { words: ["That", "is", "the", "most", "expensive", "car", "here."], ans: "That is the most expensive car here.", exp: "So sánh nhất với tính từ dài: the most + adj." },
+        { words: ["This", "box", "is", "twice", "as", "heavy", "as", "that", "one."], ans: "This box is twice as heavy as that one.", exp: "So sánh bội số: twice as + adj + as." },
+        { words: ["The", "harder", "he", "studies,", "the", "wiser", "he", "becomes."], ans: "The harder he studies, the wiser he becomes.", exp: "So sánh kép: The + comparative, the + comparative." },
+        { words: ["It", "is", "getting", "hotter", "and", "hotter."], ans: "It is getting hotter and hotter.", exp: "So sánh đồng tiến với tính từ ngắn." },
+        { words: ["My", "English", "is", "getting", "more", "and", "more", "fluent."], ans: "My English is getting more and more fluent.", exp: "So sánh đồng tiến với tính từ dài." },
+        { words: ["He", "has", "fewer", "friends", "than", "his", "brother."], ans: "He has fewer friends than his brother.", exp: "'fewer' + danh từ đếm được số nhiều + 'than'." }
+    ];
+
+    const rewriteData = [
+        { q: "Tom is not as strong as his brother.", hint: "→ His brother is ...", ans: ["His brother is stronger than Tom.", "His brother is stronger than Tom"], exp: "Bằng phủ định (not as...as) → Hơn (stronger than)." },
+        { q: "This book is not as interesting as that one.", hint: "→ That book is ...", ans: ["That book is more interesting than this one.", "That book is more interesting than this book."], exp: "Tính từ dài: more interesting than." },
+        { q: "She is taller than any other student in the school.", hint: "→ She is ...", ans: ["She is the tallest student in the school.", "She is the tallest in the school."], exp: "Hơn + any other → So sánh nhất (the tallest student)." },
+        { q: "No other student in the class is as tall as Mary.", hint: "→ Mary is ...", ans: ["Mary is the tallest student in the class.", "Mary is the tallest in the class."], exp: "No other ... as ... as → So sánh nhất." },
+        { q: "None of the cars is as fast as this one.", hint: "→ This car is ...", ans: ["This car is the fastest of all.", "This car is the fastest car.", "This car is the fastest."], exp: "None of ... as ... as → So sánh nhất (the fastest)." },
+        { q: "If you work more, you earn more.", hint: "→ The more ...", ans: ["The more you work, the more you earn.", "The more you work the more you earn"], exp: "So sánh kép: The more ..., the more ..." },
+        { q: "If she gets older, she becomes more beautiful.", hint: "→ The older ...", ans: ["The older she gets, the more beautiful she becomes."], exp: "So sánh kép: The older ..., the more beautiful ..." },
+        { q: "This bag is twice as heavy as that one.", hint: "→ That bag is ...", ans: ["That bag is half as heavy as this one."], exp: "Đảo ngược bội số: twice → half." },
+        { q: "The weather is becoming hotter every day.", hint: "→ The weather is getting ...", ans: ["The weather is getting hotter and hotter."], exp: "Đồng tiến với tính từ ngắn: hotter and hotter." },
+        { q: "Life in the city is becoming more stressful.", hint: "→ Life in the city is getting ...", ans: ["Life in the city is getting more and more stressful."], exp: "Đồng tiến với tính từ dài: more and more stressful." }
+    ];
+
+    const transData = [
+        { q: "Cô ấy cao bằng anh trai của cô ấy.", ans: ["She is as tall as her brother.", "She's as tall as her brother."], exp: "So sánh bằng: as tall as." },
+        { q: "Anh ấy chạy nhanh hơn bạn của anh ấy.", ans: ["He runs faster than his friend."], exp: "So sánh hơn: faster than." },
+        { q: "Cuốn sách này thú vị hơn cuốn sách kia.", ans: ["This book is more interesting than that one.", "This book is more interesting than that book."], exp: "more interesting than." },
+        { q: "Cô ấy là học sinh giỏi nhất trong lớp.", ans: ["She is the best student in the class.", "She's the best student in the class."], exp: "the best student in the class." },
+        { q: "Đây là chiếc xe hơi đắt nhất.", ans: ["This is the most expensive car."], exp: "the most expensive car." },
+        { q: "Tôi có ít tiền hơn anh ấy.", ans: ["I have less money than him.", "I have less money than he does."], exp: "'money' không đếm được → less money than." },
+        { q: "Chiếc hộp này nặng gấp đôi chiếc hộp kia.", ans: ["This box is twice as heavy as that one.", "This box is twice as heavy as that box."], exp: "twice as heavy as." },
+        { q: "Bạn càng học chăm, bạn càng trở nên thông minh hơn.", ans: ["The harder you study, the smarter you become.", "The harder you study, the wiser you become."], exp: "So sánh kép: The harder ..., the smarter ..." },
+        { q: "Thời tiết càng ngày càng lạnh hơn.", ans: ["The weather is getting colder and colder.", "It is getting colder and colder."], exp: "Đồng tiến: colder and colder." },
+        { q: "Cuộc sống ở thành phố càng ngày càng căng thẳng hơn.", ans: ["Life in the city is getting more and more stressful.", "City life is getting more and more stressful."], exp: "Đồng tiến: more and more stressful." }
+    ];
+
+    // ===== STATE =====
+    let state = { mcq: [], fill: [], order: [], rewrite: [], trans: [] };
+    let orderSelected = {};
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
     }
 
-    function checkQuiz(formId, progressId, resultId) {
-        const form = document.getElementById(formId);
-        const questions = form.querySelectorAll('.question');
+    function normalize(str) {
+        return str.toLowerCase().trim().replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function openTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+        if (btn) btn.classList.add('active');
+    }
+
+    // ===== RENDER FUNCTIONS =====
+    function renderMCQ() {
+        const container = document.getElementById('list_mcq');
+        const letters = ['A', 'B', 'C', 'D'];
+        container.innerHTML = state.mcq.map((item, idx) => `
+            <div class="question-item" id="mcq_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q}</div>
+                <div class="options-grid">
+                    ${item.shuffledOpts.map((opt, oi) => `
+                        <label class="option-label" id="mcq_q_${idx}_opt_${oi}">
+                            <input type="radio" name="mcq_${idx}" value="${opt.origIdx}">
+                            <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="mcq_exp_${idx}">💡 ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_mcq').textContent = `Điểm: 0 / ${state.mcq.length}`;
+        document.getElementById('banner_mcq').style.display = 'none';
+    }
+
+    function renderFill() {
+        const container = document.getElementById('list_fill');
+        container.innerHTML = state.fill.map((item, idx) => `
+            <div class="question-item" id="fill_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q}</div>
+                <input type="text" class="text-input" id="fill_inp_${idx}" placeholder="Nhập đáp án thích hợp...">
+                <div class="explanation" id="fill_exp_${idx}">✅ Đáp án: <strong>${item.ans[0]}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_fill').textContent = `Điểm: 0 / ${state.fill.length}`;
+        document.getElementById('banner_fill').style.display = 'none';
+    }
+
+    function renderOrder() {
+        const container = document.getElementById('list_order');
+        container.innerHTML = state.order.map((item, idx) => `
+            <div class="question-item" id="order_q_${idx}">
+                <div class="question-text">${idx + 1}. Sắp xếp các từ sau thành câu hoàn chỉnh:</div>
+                <div class="answer-zone empty" id="order_ans_${idx}"></div>
+                <div class="bank-zone" id="order_bank_${idx}">
+                    ${item.shuffledWords.map((w, wi) => `
+                        <span class="chip" id="order_chip_${idx}_${wi}" onclick="toggleWord(${idx}, ${wi})">${w}</span>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="order_exp_${idx}">✅ Đáp án: <strong>${item.ans}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_order').textContent = `Điểm: 0 / ${state.order.length}`;
+        document.getElementById('banner_order').style.display = 'none';
+    }
+
+    function toggleWord(qIdx, wIdx) {
+        if (!orderSelected[qIdx]) orderSelected[qIdx] = [];
+        const pos = orderSelected[qIdx].indexOf(wIdx);
+        if (pos === -1) {
+            orderSelected[qIdx].push(wIdx);
+        } else {
+            orderSelected[qIdx].splice(pos, 1);
+        }
+        updateOrderUI(qIdx);
+    }
+
+    function updateOrderUI(qIdx) {
+        const ansZone = document.getElementById(`order_ans_${qIdx}`);
+        const item = state.order[qIdx];
+        const sel = orderSelected[qIdx] || [];
+        if (sel.length === 0) {
+            ansZone.classList.add('empty');
+            ansZone.innerHTML = '';
+        } else {
+            ansZone.classList.remove('empty');
+            ansZone.innerHTML = sel.map(wi => `
+                <span class="chip" onclick="toggleWord(${qIdx}, ${wi})">${item.shuffledWords[wi]}</span>
+            `).join('');
+        }
+        item.shuffledWords.forEach((_, wi) => {
+            const chip = document.getElementById(`order_chip_${qIdx}_${wi}`);
+            if (chip) chip.classList.toggle('selected', sel.includes(wi));
+        });
+    }
+
+    function renderRewrite() {
+        const container = document.getElementById('list_rewrite');
+        container.innerHTML = state.rewrite.map((item, idx) => `
+            <div class="question-item" id="rewrite_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q} <span class="hint-tag">${item.hint}</span></div>
+                <input type="text" class="text-input" id="rewrite_inp_${idx}" placeholder="Viết lại câu hoàn chỉnh...">
+                <div class="explanation" id="rewrite_exp_${idx}">✅ Đáp án: <strong>${item.ans[0]}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_rewrite').textContent = `Điểm: 0 / ${state.rewrite.length}`;
+        document.getElementById('banner_rewrite').style.display = 'none';
+    }
+
+    function renderTrans() {
+        const container = document.getElementById('list_trans');
+        container.innerHTML = state.trans.map((item, idx) => `
+            <div class="question-item" id="trans_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q}</div>
+                <input type="text" class="text-input" id="trans_inp_${idx}" placeholder="Dịch sang tiếng Anh...">
+                <div class="explanation" id="trans_exp_${idx}">✅ Đáp án gợi ý: <strong>${item.ans[0]}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_trans').textContent = `Điểm: 0 / ${state.trans.length}`;
+        document.getElementById('banner_trans').style.display = 'none';
+    }
+
+    // ===== CHECK FUNCTIONS =====
+    function showBanner(id, score, total) {
+        const pct = Math.round(score / total * 100);
+        let msg = pct === 100 ? '🏆 Xuất sắc! Bạn đạt điểm tuyệt đối!' :
+                  pct >= 80 ? '🌟 Rất tốt! Bạn nắm vững kiến thức bài 13!' :
+                  pct >= 60 ? '📖 Khá ổn! Xem lại giải thích các câu sai nhé!' :
+                  '💪 Đừng nản! Ôn lại lý thuyết và bấm Làm lại nhé!';
+        const b = document.getElementById(id);
+        b.style.display = 'block';
+        b.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng (${pct}%). ${msg}`;
+    }
+
+    function checkMCQ() {
         let score = 0;
-        questions.forEach((q, idx) => {
-            const correctVal = q.getAttribute('data-correct');
-            const selected = q.querySelector('input[type="radio"]:checked');
-            const explanationDiv = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.option-label');
-            
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            
+        state.mcq.forEach((item, idx) => {
+            const box = document.getElementById(`mcq_q_${idx}`);
+            const exp = document.getElementById(`mcq_exp_${idx}`);
+            const selected = document.querySelector(`input[name="mcq_${idx}"]:checked`);
+            box.classList.remove('q-correct', 'q-incorrect');
+            item.shuffledOpts.forEach((_, oi) => {
+                document.getElementById(`mcq_q_${idx}_opt_${oi}`).classList.remove('opt-correct', 'opt-incorrect');
+            });
+            item.shuffledOpts.forEach((opt, oi) => {
+                if (opt.origIdx === item.ans) {
+                    document.getElementById(`mcq_q_${idx}_opt_${oi}`).classList.add('opt-correct');
+                }
+            });
             if (selected) {
-                const userVal = selected.value;
-                if (userVal === correctVal) {
+                const chosenOrig = parseInt(selected.value);
+                if (chosenOrig === item.ans) {
                     score++;
-                    selected.parentElement.classList.add('correct');
+                    box.classList.add('q-correct');
                 } else {
-                    selected.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
+                    box.classList.add('q-incorrect');
+                    const wrongIdx = item.shuffledOpts.findIndex(o => o.origIdx === chosenOrig);
+                    if (wrongIdx !== -1) {
+                        document.getElementById(`mcq_q_${idx}_opt_${wrongIdx}`).classList.add('opt-incorrect');
+                    }
                 }
             } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
-                    }
-                });
+                box.classList.add('q-incorrect');
             }
+            exp.style.display = 'block';
         });
-        
-        const resultDiv = document.getElementById(resultId);
-        resultDiv.style.display = 'block';
-        const total = questions.length;
-        const progressFill = document.getElementById(progressId);
-        progressFill.style.width = (score / total * 100) + '%';
-        
-        let message = '';
-        if (score === total) {
-            message = '🏆 Hoàn hảo! Bạn đã nắm vững kiến thức!';
-        } else if (score >= 16) {
-            message = '🌟 Rất tốt! Bạn hiểu rõ về câu so sánh!';
-        } else if (score >= 12) {
-            message = '📖 Khá ổn. Xem lại lý thuyết để chắc chắn hơn!';
-        } else {
-            message = '💪 Đừng nản! Hãy học kỹ lý thuyết và thử lại nhé!';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        document.getElementById('score_mcq').textContent = `Điểm: ${score} / ${state.mcq.length}`;
+        showBanner('banner_mcq', score, state.mcq.length);
     }
-</script>
 
+    function checkFill() {
+        let score = 0;
+        state.fill.forEach((item, idx) => {
+            const inp = document.getElementById(`fill_inp_${idx}`);
+            const box = document.getElementById(`fill_q_${idx}`);
+            const exp = document.getElementById(`fill_exp_${idx}`);
+            const val = normalize(inp.value);
+            const ok = item.ans.some(a => normalize(a) === val);
+            inp.classList.remove('input-correct', 'input-incorrect');
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                inp.classList.add('input-correct');
+                box.classList.add('q-correct');
+            } else {
+                inp.classList.add('input-incorrect');
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_fill').textContent = `Điểm: ${score} / ${state.fill.length}`;
+        showBanner('banner_fill', score, state.fill.length);
+    }
+
+    function checkOrder() {
+        let score = 0;
+        state.order.forEach((item, idx) => {
+            const box = document.getElementById(`order_q_${idx}`);
+            const exp = document.getElementById(`order_exp_${idx}`);
+            const sel = orderSelected[idx] || [];
+            const userSentence = sel.map(wi => item.shuffledWords[wi]).join(' ');
+            const ok = normalize(userSentence) === normalize(item.ans);
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                box.classList.add('q-correct');
+            } else {
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_order').textContent = `Điểm: ${score} / ${state.order.length}`;
+        showBanner('banner_order', score, state.order.length);
+    }
+
+    function checkRewrite() {
+        let score = 0;
+        state.rewrite.forEach((item, idx) => {
+            const inp = document.getElementById(`rewrite_inp_${idx}`);
+            const box = document.getElementById(`rewrite_q_${idx}`);
+            const exp = document.getElementById(`rewrite_exp_${idx}`);
+            const val = normalize(inp.value);
+            const ok = item.ans.some(a => normalize(a) === val);
+            inp.classList.remove('input-correct', 'input-incorrect');
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                inp.classList.add('input-correct');
+                box.classList.add('q-correct');
+            } else {
+                inp.classList.add('input-incorrect');
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_rewrite').textContent = `Điểm: ${score} / ${state.rewrite.length}`;
+        showBanner('banner_rewrite', score, state.rewrite.length);
+    }
+
+    function checkTrans() {
+        let score = 0;
+        state.trans.forEach((item, idx) => {
+            const inp = document.getElementById(`trans_inp_${idx}`);
+            const box = document.getElementById(`trans_q_${idx}`);
+            const exp = document.getElementById(`trans_exp_${idx}`);
+            const val = normalize(inp.value);
+            const ok = item.ans.some(a => normalize(a) === val);
+            inp.classList.remove('input-correct', 'input-incorrect');
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                inp.classList.add('input-correct');
+                box.classList.add('q-correct');
+            } else {
+                inp.classList.add('input-incorrect');
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_trans').textContent = `Điểm: ${score} / ${state.trans.length}`;
+        showBanner('banner_trans', score, state.trans.length);
+    }
+
+    // ===== INIT / RETRY =====
+    function retryTab(tab) {
+        if (tab === 'mcq') {
+            state.mcq = shuffle(mcqData).map(item => ({
+                ...item,
+                shuffledOpts: shuffle(item.opts.map((text, origIdx) => ({ text, origIdx })))
+            }));
+            renderMCQ();
+        } else if (tab === 'fill') {
+            state.fill = shuffle(fillData);
+            renderFill();
+        } else if (tab === 'order') {
+            orderSelected = {};
+            state.order = shuffle(orderData).map(item => ({
+                ...item,
+                shuffledWords: shuffle(item.words)
+            }));
+            renderOrder();
+        } else if (tab === 'rewrite') {
+            state.rewrite = shuffle(rewriteData);
+            renderRewrite();
+        } else if (tab === 'trans') {
+            state.trans = shuffle(transData);
+            renderTrans();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        retryTab('mcq');
+        retryTab('fill');
+        retryTab('order');
+        retryTab('rewrite');
+        retryTab('trans');
+    });
+</script>
 </body>
 </html>
