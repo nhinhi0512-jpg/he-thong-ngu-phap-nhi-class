@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài 16: Luyện tập Mệnh đề quan hệ | Anh Ngữ Toàn Diện</title>
+    <title>Bài 16: Luyện tập Mệnh đề quan hệ | Lớp Tiếng Anh Cô Quỳnh Nhi</title>
     <style>
+        /* ----- Reset & Biến màu đỏ trầm – hồng phấn đồng bộ 16. relative clause.html ----- */
         * {
             margin: 0;
             padding: 0;
@@ -20,8 +21,14 @@
             --danger: #a54242;
             --light: #f8ecec;
             --dark: #4a2a2a;
-            --gradient-start: #f8ecec;
-            --gradient-end: #e8d0d0;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --border-soft: #e8d5d5;
+            --correct-bg: #e7eed8;
+            --correct-border: #5a7a3e;
+            --correct-text: #2e431c;
+            --wrong-bg: #f6e1dc;
+            --wrong-border: #a54242;
+            --wrong-text: #6b2a2a;
         }
 
         body {
@@ -30,12 +37,15 @@
             background: linear-gradient(145deg, #f8ecec 0%, #e8d5d5 40%, #dcc0c0 100%);
             min-height: 100vh;
             margin: 0;
-            padding: 0;
+            padding: 0 0 28px;
+            color: var(--dark);
         }
 
+        /* ----- HEADER ----- */
         .master-header {
             background: rgba(255, 255, 255, 0.90);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -47,47 +57,57 @@
         }
 
         .nav-home {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: rgba(181, 74, 74, 0.10);
-            padding: 8px 20px;
+            padding: 9px 20px;
             border-radius: 60px;
             transition: all 0.2s ease;
             text-decoration: none;
             color: var(--primary);
             font-weight: 600;
+            font-size: 0.94rem;
         }
 
         .nav-home:hover {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             transform: translateY(-2px);
             box-shadow: 0 6px 14px rgba(181, 74, 74, 0.3);
         }
 
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: var(--primary);
-            transition: fill 0.2s;
+        .title-section {
+            text-align: center;
+            padding: 0.2rem 1rem;
         }
 
-        .nav-home:hover svg {
-            fill: white;
+        .title-section h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(181, 74, 74, 0.10);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+
+        .title-section .sub {
+            color: var(--dark);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 2px;
         }
 
         .nav-theory {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #b54a4a, #7a3a3a);
-            padding: 8px 24px;
+            padding: 9px 24px;
             border-radius: 60px;
             text-decoration: none;
-            color: white;
+            color: #ffffff;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.94rem;
             transition: all 0.2s;
             box-shadow: 0 4px 10px rgba(181, 74, 74, 0.25);
         }
@@ -98,69 +118,57 @@
             box-shadow: 0 8px 18px rgba(181, 74, 74, 0.35);
         }
 
-        .title-section {
-            text-align: center;
-            padding: 0.3rem 1rem;
-        }
-
-        .title-section h1 {
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-shadow: 0 2px 4px rgba(181, 74, 74, 0.10);
-            letter-spacing: -0.3px;
-        }
-
-        .title-section .sub {
-            color: var(--dark);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
+        /* ----- CONTAINER ----- */
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1180px;
+            margin: 1.6rem auto 1.5rem;
             padding: 0 1.2rem;
         }
 
+        /* ----- TABS dạng pill ----- */
         .tabs {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(4px);
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-radius: 60px;
             padding: 8px 12px;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
             flex-wrap: wrap;
             border: 1px solid #dcc0c0;
         }
 
         .tab-btn {
-            padding: 12px 24px;
+            flex: 1 1 auto;
+            min-width: 170px;
+            padding: 11px 16px;
             border: none;
             background: rgba(181, 74, 74, 0.08);
-            font-weight: bold;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 0.87rem;
             color: var(--primary);
             cursor: pointer;
             border-radius: 40px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
+            font-family: inherit;
         }
 
-        .tab-btn:hover {
+        .tab-btn:hover:not(.active) {
             background: rgba(181, 74, 74, 0.18);
             transform: translateY(-2px);
         }
 
         .tab-btn.active {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             box-shadow: 0 6px 12px rgba(181, 74, 74, 0.25);
         }
 
         .tab-content {
             display: none;
-            animation: fadeSlide 0.4s ease;
+            animation: fadeSlide 0.32s ease;
         }
 
         .tab-content.active {
@@ -168,1295 +176,988 @@
         }
 
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(10px);}
-            to { opacity: 1; transform: translateY(0);}
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ----- CARD CONTAINER ----- */
         .quiz-container {
-            background: rgba(255, 255, 255, 0.92);
+            background: var(--card-bg);
             backdrop-filter: blur(4px);
             border-radius: 32px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(122, 58, 58, 0.10);
-            border: 1px solid #e8d5d5;
-        }
-
-        h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 1rem;
-        }
-
-        .question {
-            background: #faf0f0;
-            border-radius: 24px;
-            padding: 1.2rem;
             margin-bottom: 1.5rem;
-            border: 1px solid #e8d5d5;
-            transition: all 0.2s;
+            box-shadow: 0 20px 35px -12px rgba(122, 58, 58, 0.12);
+            border: 1px solid var(--border-soft);
         }
 
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-        }
-
-        .option-label {
+        .card-header-row {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
             gap: 12px;
-            background: #f8ecec;
-            padding: 10px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
+            margin-bottom: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px dashed #dcc0c0;
         }
 
-        .option-label:hover {
-            background: #f0e0e0;
-            transform: scale(0.98);
-        }
-
-        .option-label input {
+        .card-header-row h2 {
+            color: var(--primary);
+            border-left: 6px solid var(--secondary);
+            padding-left: 14px;
+            font-size: 1.32rem;
             margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
         }
 
-        .correct {
-            background: #dcc8c8 !important;
-            border-color: var(--success) !important;
-            color: #3a2a2a;
+        .count-badge {
+            background: var(--light);
+            color: var(--primary);
+            border: 1px solid #dcc0c0;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
         }
 
-        .incorrect {
-            background: #f0d0d0 !important;
-            border-color: var(--danger) !important;
-            color: #6b2a2a;
+        .tab-desc {
+            background: var(--light);
+            border-left: 5px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.92rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.58;
         }
 
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #f8ecec;
-            border-left: 4px solid var(--accent);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
+        /* ----- PROGRESS BAR ----- */
+        .progress-wrap {
+            margin-bottom: 1.4rem;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, #b54a4a, #7a3a3a);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(181, 74, 74, 0.25);
-        }
-
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #8f4a4a, #4a2a2a);
-            box-shadow: 0 8px 18px rgba(181, 74, 74, 0.35);
-        }
-
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #f8ecec;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
-            border: 2px solid #dcc0c0;
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
         }
 
         .progress-bar {
             width: 100%;
-            height: 8px;
+            height: 10px;
             background: #f0e0e0;
-            border-radius: 4px;
-            margin-bottom: 1.5rem;
+            border-radius: 10px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, #b54a4a, #d16a6a);
-            border-radius: 4px;
-            transition: width 0.3s ease;
+            border-radius: 10px;
+            transition: width 0.35s ease;
             width: 0%;
+        }
+
+        /* ----- QUESTION ITEMS ----- */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-item {
+            background: #faf0f0;
+            border-radius: 20px;
+            padding: 1.15rem 1.3rem;
+            border: 1.5px solid var(--border-soft);
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+
+        .question-item.is-wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-label {
+            flex: 1 1 300px;
+            font-weight: 600;
+            font-size: 0.97rem;
+            color: var(--dark);
+            line-height: 1.55;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b54a4a, #7a3a3a);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #f0dcdc;
+            color: var(--primary);
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.84rem;
+            color: var(--primary);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .error-text {
+            color: #7a2626;
+            background: #f5d2d2;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: underline wavy #a54242;
+            text-underline-offset: 3px;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 10px 14px;
+            border: 1.5px solid #d4b4b4;
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--dark);
+            font-family: inherit;
+            transition: all 0.2s ease;
+            min-width: 170px;
+            width: 100%;
+            max-width: 240px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(181, 74, 74, 0.22);
+        }
+
+        .question-item.is-correct .answer-input {
+            border: 2px solid var(--correct-border);
+        }
+
+        .question-item.is-wrong .answer-input {
+            border: 2px solid var(--wrong-border);
+        }
+
+        /* ----- TAB 3: WORD CHIPS ----- */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+            padding: 10px 12px;
+            background: #f3e4e4;
+            border-radius: 16px;
+            border: 1px dashed #d1a7a7;
+            min-height: 48px;
+        }
+
+        .word-chip {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.5px solid #d1a7a7;
+            padding: 7px 14px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+            user-select: none;
+        }
+
+        .word-chip:hover:not(.used) {
+            background: #f8ecec;
+            border-color: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        .word-chip.used {
+            opacity: 0.35;
+            background: #ebd8d8;
+            cursor: default;
+            text-decoration: line-through;
+        }
+
+        .answer-zone {
+            min-height: 50px;
+            background: #ffffff;
+            border: 2px dashed #c99a9a;
+            border-radius: 16px;
+            padding: 8px 12px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .answer-zone .placeholder-text {
+            color: #9e7575;
+            font-size: 0.88rem;
+            font-style: italic;
+        }
+
+        .selected-chip {
+            background: var(--secondary);
+            color: #ffffff;
+            border: none;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+
+        .selected-chip:hover {
+            background: var(--primary);
+            transform: scale(0.96);
+        }
+
+        .chip-tools {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 7px;
+            font-size: 0.82rem;
+            color: var(--primary);
+        }
+
+        .chip-action-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.82rem;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        /* ----- FEEDBACK ----- */
+        .q-feedback {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.89rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.show {
+            display: block;
+        }
+
+        .q-feedback.correct {
+            background: #d7e4c1;
+            color: var(--correct-text);
+            border-left: 4px solid var(--correct-border);
+        }
+
+        .q-feedback.wrong {
+            background: #f0d0d0;
+            color: var(--wrong-text);
+            border-left: 4px solid var(--wrong-border);
+        }
+
+        /* ----- ACTION BUTTONS ----- */
+        .tab-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #dcc0c0;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #b54a4a, #7a3a3a);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(181, 74, 74, 0.28);
+        }
+
+        .btn-reset {
+            background: var(--light);
+            color: var(--primary);
+            border: 1.5px solid #d4b4b4;
+        }
+
+        .btn-reset:hover {
+            background: #f0e0e0;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #8f4a4a, #5c2a2a);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(122, 58, 58, 0.25);
+        }
+
+        .score-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 1rem;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #dcc0c0;
+        }
+
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-banner.perfect {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            border-color: var(--correct-border);
+        }
+
+        .score-banner.good {
+            background: var(--light);
+            color: var(--primary);
+            border-color: var(--secondary);
+        }
+
+        .score-banner.try-again {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+            border-color: var(--wrong-border);
         }
 
         footer {
             text-align: center;
             color: var(--dark);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.8;
+            padding: 1.5rem 1rem 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            opacity: 0.88;
         }
 
-        @media (max-width: 700px) {
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 720px) {
             .master-header {
-                padding: 1rem;
+                padding: 0.9rem 1rem;
+                justify-content: center;
+            }
+            .title-section {
+                width: 100%;
+                order: -1;
+            }
+            .title-section h1 {
+                font-size: 1.18rem;
+            }
+            .nav-home, .nav-theory {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.86rem;
+            }
+            .tabs {
+                border-radius: 26px;
+                padding: 8px;
             }
             .tab-btn {
-                padding: 8px 16px;
-                font-size: 0.8rem;
+                min-width: calc(50% - 6px);
+                font-size: 0.79rem;
+                padding: 9px 10px;
             }
             .quiz-container {
-                padding: 1.2rem;
+                padding: 1.25rem 1rem;
+                border-radius: 24px;
+            }
+            .card-header-row h2 {
+                font-size: 1.1rem;
+            }
+            .answer-input {
+                max-width: 100%;
+                width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="master-header">
-    <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/>
-        </svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
-    <div class="title-section">
-        <h1>✍️ Bài 16: Luyện tập Mệnh đề quan hệ</h1>
-        <div class="sub">Relative Clauses Practice</div>
-    </div>
-    <a href="./16. relative clause.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-    </a>
-</div>
-
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('who_which_that')">👤 1. who / which / that</button>
-        <button class="tab-btn" onclick="openTab('whose_whom')">📌 2. whose / whom & Giới từ</button>
-        <button class="tab-btn" onclick="openTab('tong_hop')">🎯 3. Tổng hợp</button>
-    </div>
-
-    <!-- TAB 1: WHO / WHICH / THAT (30 câu) -->
-    <div id="who_which_that" class="tab-content active">
-        <div class="quiz-container">
-            <h2>👤 Luyện tập: who, which, that</h2>
-            <p>✅ Chọn đại từ quan hệ đúng để hoàn thành câu.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress1"></div></div>
-            <form id="quizForm1">
-                <div class="question" data-correct="C">
-                    <p class="question-text">1. A thief is a person _______ steals things.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_1" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">2. An aeroplane is a machine _______ flies.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_2" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="D"> which</label>
-                    </div>
-                    <div class="explanation">✈️ which dùng cho vật, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">3. The woman _______ opened the door was wearing a yellow dress.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_3" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">4. The book _______ I read was very interesting.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_4" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="D"> which</label>
-                    </div>
-                    <div class="explanation">📖 which dùng cho vật (book), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">5. I have a friend _______ can repair cars.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_5" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="B"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">6. Did you find the book _______ you wanted?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_6" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="C"> that</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📖 that dùng cho vật, làm tân ngữ (có thể bỏ).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">7. The people _______ we met were very nice.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_7" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="B"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm tân ngữ (có thể bỏ).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">8. The film _______ we saw was very boring.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_8" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="D"> that</label>
-                    </div>
-                    <div class="explanation">🎬 that dùng cho vật, làm tân ngữ (có thể bỏ).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">9. Do you know anybody _______ can play the piano?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_9" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">10. The dress _______ she wore was very beautiful.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_10" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="D"> which</label>
-                    </div>
-                    <div class="explanation">👗 which dùng cho vật (dress).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">11. The student _______ won the prize is very talented.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_11" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="B"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">12. The car _______ is parked outside is mine.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_12" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🚗 which dùng cho vật (car), làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">13. The people _______ live next door are very friendly.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_13" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">14. The house _______ has a red roof is ours.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_14" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🏠 which dùng cho vật (house), làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">15. The teacher _______ gave us a test is very strict.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_15" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">16. The phone _______ I bought is very expensive.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_16" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="D"> which</label>
-                    </div>
-                    <div class="explanation">📱 which dùng cho vật (phone), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">17. The man _______ called you is my uncle.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_17" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="B"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">18. The cake _______ she made was delicious.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_18" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="C"> that</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🍰 that dùng cho vật, làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">19. The students _______ passed the exam were happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_19" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">20. The tree _______ is in the garden is very old.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_20" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🌳 which dùng cho vật (tree), làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">21. The dog _______ barked loudly woke me up.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_21" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="C"> that</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🐕 that dùng cho vật (dog), làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">22. The woman _______ lives next door is a doctor.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_22" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">23. The movie _______ we watched was exciting.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_23" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🎬 which dùng cho vật (movie), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">24. The boy _______ helped me was very kind.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_24" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">25. The computer _______ I use is very fast.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_25" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="D"> which</label>
-                    </div>
-                    <div class="explanation">💻 which dùng cho vật (computer), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">26. The girl _______ is singing is my sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_26" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_26" value="B"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_26" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_26" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">27. The book _______ I bought is very cheap.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_27" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_27" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_27" value="C"> that</label>
-                        <label class="option-label"><input type="radio" name="q1_27" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📖 that dùng cho vật, làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">28. The man _______ spoke to me was very polite.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_28" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_28" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_28" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q1_28" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">29. The garden _______ has beautiful flowers is hers.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_29" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_29" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_29" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_29" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🌺 which dùng cho vật (garden), làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">30. The singer _______ performed last night was amazing.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_30" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q1_30" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q1_30" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q1_30" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🎤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm1', 'progress1', 'result1')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result1" class="result-score"></div>
+    <!-- ===== HEADER ===== -->
+    <div class="master-header">
+        <a href="../index.html" class="nav-home" title="Quay về trang chủ">
+            <span>🏠 Về trang chủ</span>
+        </a>
+        <div class="title-section">
+            <h1>✍️ Bài 16: Luyện tập Mệnh đề quan hệ</h1>
+            <div class="sub">Relative Clauses Practice – Lớp Tiếng Anh Cô Quỳnh Nhi</div>
         </div>
+        <a href="./16. relative clause.html" class="nav-theory">
+            <span>📖 Xem lý thuyết</span>
+        </a>
     </div>
 
-    <!-- TAB 2: WHOSE / WHOM & GIỚI TỪ (30 câu) -->
-    <div id="whose_whom" class="tab-content">
-        <div class="quiz-container">
-            <h2>📌 Luyện tập: whose, whom & Giới từ</h2>
-            <p>✅ Chọn đáp án đúng để hoàn thành câu.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress2"></div></div>
-            <form id="quizForm2">
-                <div class="question" data-correct="B">
-                    <p class="question-text">1. Do you know the man _______ daughter is a doctor?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_1" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (daughter của ai).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">2. The girl _______ you met yesterday is my sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_2" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ (trang trọng).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">3. This is the house _______ roof is red.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_3" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (roof của house).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">4. The boy _______ bike was stolen is my neighbor.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_4" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (bike của boy).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">5. The man _______ she is talking to is my boss.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_5" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ (trang trọng).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">6. The woman _______ car was stolen called the police.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_6" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (car của woman).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">7. The hotel _______ we stayed was very comfortable.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_7" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="B"> where</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📍 where = at which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">8. I remember the day _______ we first met.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_8" value="A"> where</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="C"> when</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="D"> who</label>
-                    </div>
-                    <div class="explanation">📅 when = on which (chỉ thời gian).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">9. Do you know the man _______ you were talking to?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_9" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">10. The book _______ cover is torn is mine.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_10" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (cover của book).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">11. The house _______ I live in is very old.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_11" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🏠 which dùng cho vật, làm tân ngữ (có giới từ).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">12. The person _______ you spoke to is my teacher.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_12" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. The restaurant _______ we had dinner was expensive.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_13" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="B"> where</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📍 where = at which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">14. The boy _______ father is a pilot wants to be a pilot too.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_14" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (father của boy).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">15. The woman _______ you saw yesterday is my aunt.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_15" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">16. The movie _______ we watched last night was scary.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_16" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🎬 which dùng cho vật, làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">17. The student _______ essay won the prize is very proud.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_17" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (essay của student).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">18. The park _______ we played is very large.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_18" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="D"> where</label>
-                    </div>
-                    <div class="explanation">📍 where = at/in which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">19. The man _______ house we visited is famous.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_19" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (house của man).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">20. The time _______ we went to Paris was wonderful.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_20" value="A"> where</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="C"> when</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="D"> who</label>
-                    </div>
-                    <div class="explanation">📅 when = at which (chỉ thời gian).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">21. The girl _______ bag was lost is very upset.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_21" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (bag của girl).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">22. The school _______ I studied is very famous.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_22" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="B"> where</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📍 where = at/in which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">23. The actor _______ you admire is very talented.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_23" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">24. The garden _______ flowers are beautiful is hers.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_24" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (flowers của garden).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">25. The company _______ she works for is very large.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_25" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🏢 which dùng cho vật (company), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">26. The singer _______ song I like is performing tonight.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_26" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_26" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_26" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_26" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (song của singer).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">27. The museum _______ we visited is very old.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_27" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_27" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q2_27" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_27" value="D"> which</label>
-                    </div>
-                    <div class="explanation">🏛️ which dùng cho vật (museum), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">28. The teacher _______ students love her is very kind.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_28" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_28" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_28" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_28" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (students của teacher).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">29. The city _______ I was born is very beautiful.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_29" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_29" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_29" value="C"> where</label>
-                        <label class="option-label"><input type="radio" name="q2_29" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📍 where = in which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">30. The man _______ you were waiting for has arrived.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_30" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q2_30" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q2_30" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q2_30" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ (có giới từ).</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm2', 'progress2', 'result2')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result2" class="result-score"></div>
+    <div class="container">
+        <!-- ===== 5 TABS ===== -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab1">👤 1. Điền who / which / that / whose / whom (15 câu)</button>
+            <button class="tab-btn" data-tab="tab2">📍 2. Giới từ + whom/which &amp; where/when (12 câu)</button>
+            <button class="tab-btn" data-tab="tab3">🧩 3. Sắp xếp từ thành câu (10 câu)</button>
+            <button class="tab-btn" data-tab="tab4">🔍 4. Tìm &amp; sửa lỗi sai (12 câu)</button>
+            <button class="tab-btn" data-tab="tab5">✍️ 5. Nối &amp; viết lại câu (10 câu)</button>
         </div>
+
+        <div id="tab1" class="tab-content active"></div>
+        <div id="tab2" class="tab-content"></div>
+        <div id="tab3" class="tab-content"></div>
+        <div id="tab4" class="tab-content"></div>
+        <div id="tab5" class="tab-content"></div>
     </div>
 
-    <!-- TAB 3: TỔNG HỢP (30 câu) -->
-    <div id="tong_hop" class="tab-content">
-        <div class="quiz-container">
-            <h2>🎯 Luyện tập tổng hợp: Tất cả các dạng</h2>
-            <p>✅ Chọn đáp án đúng để hoàn thành câu.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress3"></div></div>
-            <form id="quizForm3">
-                <div class="question" data-correct="C">
-                    <p class="question-text">1. A thief is a person _______ steals things.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_1" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">2. An aeroplane is a machine _______ flies.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_2" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="D"> which</label>
-                    </div>
-                    <div class="explanation">✈️ which dùng cho vật, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">3. Do you know the man _______ daughter is a doctor?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_3" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (daughter của ai).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">4. The book _______ I read was very interesting.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_4" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="D"> which</label>
-                    </div>
-                    <div class="explanation">📖 which dùng cho vật (book), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">5. The girl _______ you met yesterday is my sister.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_5" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ (trang trọng).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">6. This is the house _______ roof is red.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_6" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (roof của house).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">7. I have a friend _______ can repair cars.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_7" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="B"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">8. Did you find the book _______ you wanted?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_8" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="C"> that</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📖 that dùng cho vật, làm tân ngữ (có thể bỏ).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">9. The hotel _______ we stayed was very comfortable.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_9" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="D"> where</label>
-                    </div>
-                    <div class="explanation">📍 where = at which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">10. I remember the day _______ we first met.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_10" value="A"> where</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="B"> when</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="D"> who</label>
-                    </div>
-                    <div class="explanation">📅 when = on which (chỉ thời gian).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">11. The boy _______ bike was stolen is my neighbor.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_11" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (bike của boy).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">12. The dress _______ she wore was very beautiful.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_12" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="D"> which</label>
-                    </div>
-                    <div class="explanation">👗 which dùng cho vật (dress).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. The man _______ she is talking to is my boss.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_13" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">14. The film _______ we saw was very boring.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_14" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="C"> that</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🎬 that dùng cho vật, làm tân ngữ (có thể bỏ).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">15. The woman _______ car was stolen called the police.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_15" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (car của woman).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">16. Do you know anybody _______ can play the piano?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_16" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="B"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">17. The student _______ won the prize is very talented.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_17" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="C"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">👤 who dùng cho người, làm chủ ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">18. The restaurant _______ we had dinner was expensive.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_18" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="D"> where</label>
-                    </div>
-                    <div class="explanation">📍 where = at which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">19. The boy _______ father is a pilot wants to be a pilot too.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_19" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (father của boy).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">20. The book _______ cover is torn is mine.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_20" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (cover của book).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">21. The park _______ we played is very large.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_21" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="D"> where</label>
-                    </div>
-                    <div class="explanation">📍 where = at/in which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">22. The man _______ house we visited is famous.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_22" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (house của man).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">23. The girl _______ bag was lost is very upset.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_23" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (bag của girl).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">24. The school _______ I studied is very famous.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_24" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="D"> where</label>
-                    </div>
-                    <div class="explanation">📍 where = at/in which (chỉ nơi chốn).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">25. The actor _______ you admire is very talented.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_25" value="A"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="D"> who</label>
-                    </div>
-                    <div class="explanation">👤 whom dùng cho người làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">26. The garden _______ flowers are beautiful is hers.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_26" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_26" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_26" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_26" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (flowers của garden).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">27. The company _______ she works for is very large.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_27" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_27" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_27" value="C"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_27" value="D"> which</label>
-                    </div>
-                    <div class="explanation">🏢 which dùng cho vật (company), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">28. The singer _______ song I like is performing tonight.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_28" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_28" value="B"> whose</label>
-                        <label class="option-label"><input type="radio" name="q3_28" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_28" value="D"> whom</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (song của singer).</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">29. The museum _______ we visited is very old.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_29" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_29" value="B"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_29" value="C"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_29" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">🏛️ which dùng cho vật (museum), làm tân ngữ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">30. The teacher _______ students love her is very kind.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_30" value="A"> who</label>
-                        <label class="option-label"><input type="radio" name="q3_30" value="B"> which</label>
-                        <label class="option-label"><input type="radio" name="q3_30" value="C"> whom</label>
-                        <label class="option-label"><input type="radio" name="q3_30" value="D"> whose</label>
-                    </div>
-                    <div class="explanation">📌 whose chỉ sở hữu (students của teacher).</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm3', 'progress3', 'result3')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result3" class="result-score"></div>
-        </div>
-    </div>
-</div>
-
-<footer>
-    ✨ Bài 16: Luyện tập Mệnh đề quan hệ | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
-</footer>
+    <footer>
+        ✨ Bài 16: Luyện tập Mệnh đề quan hệ | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
+    </footer>
 
 <script>
-    function openTab(tabId) {
-        const contents = document.querySelectorAll('.tab-content');
-        contents.forEach(c => c.classList.remove('active'));
-        const btns = document.querySelectorAll('.tab-btn');
-        btns.forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        const activeBtn = Array.from(btns).find(btn => btn.getAttribute('onclick').includes(tabId));
-        if (activeBtn) activeBtn.classList.add('active');
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU 5 TAB BÀI TẬP (TỔNG CỘNG 59 CÂU)
+    // =========================================================================
+    const TAB1_QUESTIONS = [
+        { prompt: "A thief is a person ____ steals things.", hint: "người, làm chủ ngữ", answers: ["who", "that"], display: "who / that", explanation: "'a person' là người, sau chỗ trống là động từ 'steals' nên dùng 'who' (hoặc 'that')." },
+        { prompt: "An aeroplane is a machine ____ flies.", hint: "vật, làm chủ ngữ", answers: ["which", "that"], display: "which / that", explanation: "'a machine' là vật, làm chủ ngữ nên dùng 'which' (hoặc 'that')." },
+        { prompt: "The woman ____ opened the door was wearing a yellow dress.", hint: "người, làm chủ ngữ", answers: ["who", "that"], display: "who / that", explanation: "'The woman' là người, làm chủ ngữ của 'opened' → dùng 'who' (hoặc 'that')." },
+        { prompt: "Do you know the man ____ daughter is a doctor?", hint: "chỉ sở hữu (của ai)", answers: ["whose"], display: "whose", explanation: "Trước danh từ 'daughter' để chỉ sự sở hữu → dùng 'whose' (con gái của người đàn ông đó)." },
+        { prompt: "The book ____ I read was very interesting.", hint: "vật, làm tân ngữ", answers: ["which", "that"], display: "which / that", explanation: "'The book' là vật, làm tân ngữ của 'read' → dùng 'which' hoặc 'that'." },
+        { prompt: "The girl ____ you met yesterday is my sister.", hint: "người, làm tân ngữ (trang trọng)", answers: ["whom", "who", "that"], display: "whom (hoặc who / that)", explanation: "'The girl' là người, làm tân ngữ của 'met' → văn trang trọng dùng 'whom', giao tiếp có thể dùng 'who'/'that'." },
+        { prompt: "This is the house ____ roof is red.", hint: "mái nhà của ngôi nhà", answers: ["whose"], display: "whose", explanation: "Chỉ sở hữu của vật ('roof' thuộc về 'house') → dùng 'whose'." },
+        { prompt: "The boy ____ bike was stolen is my neighbor.", hint: "xe đạp của cậu bé", answers: ["whose"], display: "whose", explanation: "'whose bike' = chiếc xe đạp của cậu bé." },
+        { prompt: "I have a friend ____ can repair cars.", hint: "người, làm chủ ngữ", answers: ["who", "that"], display: "who / that", explanation: "'a friend' là người, đi trước động từ khuyết thiếu 'can repair' → dùng 'who' (hoặc 'that')." },
+        { prompt: "The car ____ is parked outside is mine.", hint: "vật, làm chủ ngữ", answers: ["which", "that"], display: "which / that", explanation: "'The car' là vật, làm chủ ngữ của 'is parked' → dùng 'which' hoặc 'that'." },
+        { prompt: "The woman ____ car was stolen called the police.", hint: "xe hơi của người phụ nữ", answers: ["whose"], display: "whose", explanation: "Chỉ sở hữu trước danh từ 'car' → dùng 'whose'." },
+        { prompt: "The teacher ____ gave us a test is very strict.", hint: "người, làm chủ ngữ", answers: ["who", "that"], display: "who / that", explanation: "'The teacher' là người, làm chủ ngữ → dùng 'who' (hoặc 'that')." },
+        { prompt: "The student ____ essay won the prize is very proud.", hint: "bài luận của học sinh", answers: ["whose"], display: "whose", explanation: "'whose essay' = bài luận của học sinh đó." },
+        { prompt: "The phone ____ I bought is very expensive.", hint: "vật, làm tân ngữ", answers: ["which", "that"], display: "which / that", explanation: "'The phone' là vật, làm tân ngữ của 'bought' → dùng 'which' hoặc 'that'." },
+        { prompt: "The singer ____ performed last night was amazing.", hint: "người, làm chủ ngữ", answers: ["who", "that"], display: "who / that", explanation: "'The singer' là người, làm chủ ngữ của 'performed' → dùng 'who' (hoặc 'that')." }
+    ];
+
+    const TAB2_QUESTIONS = [
+        { prompt: "The hotel ____ we stayed was very comfortable.", hint: "nơi chốn (= at which)", answers: ["where", "at which", "in which"], display: "where (hoặc at which)", explanation: "'The hotel' là nơi chốn → dùng 'where' (= 'at which')." },
+        { prompt: "I remember the day ____ we first met.", hint: "thời gian (= on which)", answers: ["when", "on which"], display: "when (hoặc on which)", explanation: "'the day' là thời gian → dùng 'when' (= 'on which')." },
+        { prompt: "Do you know the man to ____ she is talking?", hint: "sau giới từ 'to', chỉ người", answers: ["whom"], display: "whom", explanation: "Sau giới từ ('to') chỉ người, bắt buộc dùng 'whom' (không dùng who/that)." },
+        { prompt: "The hotel at ____ we stayed was very nice.", hint: "sau giới từ 'at', chỉ vật/nơi", answers: ["which"], display: "which", explanation: "Sau giới từ ('at') chỉ vật/nơi chốn, bắt buộc dùng 'which'." },
+        { prompt: "The restaurant ____ we had dinner was expensive.", hint: "nơi chốn (= at which)", answers: ["where", "at which", "in which"], display: "where", explanation: "Chỉ nơi diễn ra hành động ăn tối → dùng 'where'." },
+        { prompt: "This is the book about ____ I told you.", hint: "sau giới từ 'about', chỉ vật", answers: ["which"], display: "which", explanation: "Sau giới từ ('about') chỉ vật → bắt buộc dùng 'which'." },
+        { prompt: "The city ____ I was born is very beautiful.", hint: "nơi chốn (= in which)", answers: ["where", "in which"], display: "where (hoặc in which)", explanation: "'The city' là nơi chốn (born in a city) → dùng 'where' hoặc 'in which'." },
+        { prompt: "This is the colleague with ____ I work.", hint: "sau giới từ 'with', chỉ người", answers: ["whom"], display: "whom", explanation: "Sau giới từ 'with' chỉ người → bắt buộc dùng 'whom'." },
+        { prompt: "The park ____ we played is very large.", hint: "nơi chốn (= in/at which)", answers: ["where", "in which", "at which"], display: "where", explanation: "Chỉ nơi chốn → dùng 'where'." },
+        { prompt: "The time ____ we went to Paris was wonderful.", hint: "thời gian (= when)", answers: ["when"], display: "when", explanation: "'The time' chỉ thời điểm → dùng 'when'." },
+        { prompt: "The school ____ I studied is very famous.", hint: "nơi chốn (= at/in which)", answers: ["where", "at which", "in which"], display: "where", explanation: "Chỉ nơi diễn ra việc học → dùng 'where'." },
+        { prompt: "The company ____ she works for is very large.", hint: "vật, làm tân ngữ (có thể bỏ trống ghi 'none')", answers: ["which", "that", "none", "-"], display: "which / that (hoặc lược bỏ)", explanation: "Giới từ 'for' ở cuối câu nên có thể dùng 'which', 'that' hoặc lược bỏ." }
+    ];
+
+    const TAB3_QUESTIONS = [
+        { words: ["is", "who", "A", "things.", "person", "steals", "thief", "a"], answers: ["a thief is a person who steals things"], display: "A thief is a person who steals things.", explanation: "Mệnh đề quan hệ 'who steals things' bổ nghĩa trực tiếp cho 'a person'." },
+        { words: ["flies.", "machine", "is", "which", "An", "aeroplane", "a"], answers: ["an aeroplane is a machine which flies"], display: "An aeroplane is a machine which flies.", explanation: "Dùng 'which' làm chủ ngữ bổ nghĩa cho 'a machine'." },
+        { words: ["read", "interesting.", "book", "very", "I", "was", "The"], answers: ["the book i read was very interesting"], display: "The book I read was very interesting.", explanation: "Đại từ quan hệ làm tân ngữ ('which/that') đã được lược bỏ trước 'I read'." },
+        { words: ["daughter", "whose", "a", "know", "man", "doctor?", "Do", "the", "is", "you"], answers: ["do you know the man whose daughter is a doctor"], display: "Do you know the man whose daughter is a doctor?", explanation: "Dùng 'whose daughter' để chỉ sự sở hữu." },
+        { words: ["comfortable.", "stayed", "hotel", "very", "where", "we", "The", "was"], answers: ["the hotel where we stayed was very comfortable"], display: "The hotel where we stayed was very comfortable.", explanation: "Dùng 'where' (= at which) bổ nghĩa cho 'The hotel'." },
+        { words: ["first", "day", "I", "met.", "the", "when", "remember", "we"], answers: ["i remember the day when we first met"], display: "I remember the day when we first met.", explanation: "Dùng 'when' bổ nghĩa cho danh từ chỉ thời gian 'the day'." },
+        { words: ["talking?", "to", "know", "she", "Do", "whom", "man", "you", "the", "is"], answers: ["do you know the man to whom she is talking"], display: "Do you know the man to whom she is talking?", explanation: "Cấu trúc trang trọng: giới từ 'to' đứng trước 'whom'." },
+        { words: ["red.", "house", "whose", "is", "This", "roof", "the", "is"], answers: ["this is the house whose roof is red"], display: "This is the house whose roof is red.", explanation: "Dùng 'whose roof' để chỉ mái của ngôi nhà." },
+        { words: ["nice.", "we", "very", "The", "were", "people", "met"], answers: ["the people we met were very nice"], display: "The people we met were very nice.", explanation: "Lược bỏ 'who/whom/that' vì làm tân ngữ của 'met'." },
+        { words: ["told", "about", "book", "the", "which", "This", "is", "you.", "I"], answers: ["this is the book about which i told you"], display: "This is the book about which I told you.", explanation: "Cấu trúc trang trọng: giới từ 'about' đặt trước 'which'." }
+    ];
+
+    const TAB4_QUESTIONS = [
+        { prompt: "Do you remember the woman <span class='error-text'>which</span> was playing the piano?", hint: "'woman' là người.", answers: ["who", "that"], display: "who (hoặc that)", explanation: "Không dùng 'which' cho người → sửa thành 'who' hoặc 'that'." },
+        { prompt: "The film we saw <span class='error-text'>it</span> was very good.", hint: "Tân ngữ thừa trong mệnh đề quan hệ.", answers: ["bỏ it", "bo it", "remove it", "the film we saw was very good", ""], display: "bỏ 'it' → The film we saw was very good.", explanation: "Không giữ lại tân ngữ 'it' khi nó chính là đối tượng đã được thay thế bởi mệnh đề quan hệ." },
+        { prompt: "The man <span class='error-text'>who</span> car was stolen called the police.", hint: "Chỉ sự sở hữu (xe của ai).", answers: ["whose", "whose car"], display: "whose", explanation: "Trước danh từ 'car' để chỉ sở hữu phải dùng 'whose', không dùng 'who'." },
+        { prompt: "I met a woman <span class='error-text'>can speak</span> six languages.", hint: "Đại từ quan hệ làm chủ ngữ không được lược bỏ.", answers: ["who can speak", "that can speak", "who", "that"], display: "who can speak", explanation: "Vì đại từ làm chủ ngữ nên bắt buộc phải có 'who' hoặc 'that' trước 'can speak'." },
+        { prompt: "The man whom she is talking <span class='error-text'>to him</span> is my boss.", hint: "Thừa đại từ 'him' sau giới từ.", answers: ["to", "the man whom she is talking to is my boss"], display: "bỏ 'him' → to", explanation: "'whom' đã thay thế cho 'him', vì vậy bỏ 'him'." },
+        { prompt: "The hotel <span class='error-text'>to whom</span> we stayed was very comfortable.", hint: "'The hotel' là nơi chốn/vật.", answers: ["at which", "where", "in which"], display: "where (hoặc at which)", explanation: "Không dùng 'whom' cho khách sạn → dùng 'where' hoặc 'at which'." },
+        { prompt: "Do you know the man <span class='error-text'>to who</span> she is talking?", hint: "Sau giới từ không dùng 'who'.", answers: ["to whom", "whom"], display: "to whom", explanation: "Ngay sau giới từ ('to') chỉ người, bắt buộc dùng 'whom'." },
+        { prompt: "The book <span class='error-text'>about that</span> I told you is very interesting.", hint: "Sau giới từ không dùng 'that'.", answers: ["about which", "which"], display: "about which", explanation: "Không đặt 'that' ngay sau giới từ → dùng 'about which'." },
+        { prompt: "This is the house <span class='error-text'>which</span> roof is red.", hint: "Mái nhà thuộc về ngôi nhà.", answers: ["whose", "whose roof"], display: "whose", explanation: "Chỉ sở hữu trước danh từ 'roof' → dùng 'whose'." },
+        { prompt: "I remember the day <span class='error-text'>where</span> we first met.", hint: "'the day' là thời gian, không phải nơi chốn.", answers: ["when", "on which"], display: "when (hoặc on which)", explanation: "Bổ nghĩa cho thời gian ('the day') → dùng 'when'." },
+        { prompt: "The girl <span class='error-text'>which</span> bag was lost is very upset.", hint: "Chỉ sở hữu (cặp của cô gái).", answers: ["whose", "whose bag"], display: "whose", explanation: "Dùng 'whose' để chỉ sự sở hữu ('whose bag')." },
+        { prompt: "The man <span class='error-text'>who</span> you spoke to <span class='error-text'>him</span> is my uncle.", hint: "Bỏ đại từ thừa 'him'.", answers: ["bỏ him", "bo him", "remove him", "the man who you spoke to is my uncle", "the man whom you spoke to is my uncle"], display: "bỏ 'him'", explanation: "Đã có 'who/whom' thì không lặp lại tân ngữ 'him' ở cuối mệnh đề." }
+    ];
+
+    const TAB5_QUESTIONS = [
+        { prompt: "A thief is a person. He steals things.", tag: "who", answers: ["a thief is a person who steals things", "a thief is a person that steals things"], display: "A thief is a person who steals things.", explanation: "Thay 'He' bằng 'who' (hoặc 'that') để nối hai câu." },
+        { prompt: "An aeroplane is a machine. It flies.", tag: "which", answers: ["an aeroplane is a machine which flies", "an aeroplane is a machine that flies"], display: "An aeroplane is a machine which flies.", explanation: "Thay 'It' bằng 'which' (hoặc 'that')." },
+        { prompt: "I know a man. His daughter is a doctor.", tag: "whose", answers: ["i know a man whose daughter is a doctor"], display: "I know a man whose daughter is a doctor.", explanation: "Thay tính từ sở hữu 'His' bằng 'whose'." },
+        { prompt: "This is the house. Its roof is red.", tag: "whose", answers: ["this is the house whose roof is red"], display: "This is the house whose roof is red.", explanation: "Thay 'Its' bằng 'whose' để chỉ sở hữu." },
+        { prompt: "The book was very interesting. I read it.", tag: "which / bỏ", answers: ["the book which i read was very interesting", "the book that i read was very interesting", "the book i read was very interesting"], display: "The book which I read was very interesting.", explanation: "Bỏ tân ngữ thừa 'it' và nối ngay sau 'The book'." },
+        { prompt: "The girl is my sister. You met her yesterday.", tag: "whom / bỏ", answers: ["the girl whom you met yesterday is my sister", "the girl who you met yesterday is my sister", "the girl that you met yesterday is my sister", "the girl you met yesterday is my sister"], display: "The girl whom you met yesterday is my sister.", explanation: "Bỏ 'her' và dùng 'whom/who/that' (hoặc lược bỏ)." },
+        { prompt: "The hotel was very comfortable. We stayed at it.", tag: "where", answers: ["the hotel where we stayed was very comfortable", "the hotel at which we stayed was very comfortable"], display: "The hotel where we stayed was very comfortable.", explanation: "Thay 'at it' bằng trạng từ quan hệ 'where' (hoặc 'at which')." },
+        { prompt: "I remember the day. We first met on that day.", tag: "when", answers: ["i remember the day when we first met", "i remember the day on which we first met"], display: "I remember the day when we first met.", explanation: "Thay 'on that day' bằng 'when' (hoặc 'on which')." },
+        { prompt: "The woman called the police. Her car was stolen.", tag: "whose", answers: ["the woman whose car was stolen called the police"], display: "The woman whose car was stolen called the police.", explanation: "Đưa 'whose car was stolen' ngay sau chủ ngữ 'The woman'." },
+        { prompt: "The man is my boss. She is talking to him.", tag: "to whom", answers: ["the man to whom she is talking is my boss", "the man whom she is talking to is my boss", "the man who she is talking to is my boss", "the man she is talking to is my boss"], display: "The man to whom she is talking is my boss.", explanation: "Đưa 'to' lên trước 'whom' (trang trọng) hoặc để 'to' cuối câu." }
+    ];
+
+    // =========================================================================
+    // 2. HÀM TIỆN ÍCH CHUẨN HÓA & XÁO TRỘN
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
     }
 
-    function checkQuiz(formId, progressId, resultId) {
-        const form = document.getElementById(formId);
-        const questions = form.querySelectorAll('.question');
-        let score = 0;
-        questions.forEach((q, idx) => {
-            const correctVal = q.getAttribute('data-correct');
-            const selected = q.querySelector('input[type="radio"]:checked');
-            const explanationDiv = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.option-label');
-            
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            
-            if (selected) {
-                const userVal = selected.value;
-                if (userVal === correctVal) {
-                    score++;
-                    selected.parentElement.classList.add('correct');
-                } else {
-                    selected.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
+    function isMatch(userVal, accepted) {
+        const nu = normalizeText(userVal);
+        if (!nu && !accepted.includes("")) return false;
+        return accepted.some(a => normalizeText(a) === nu);
+    }
+
+    function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function updateProgress(tabId, correct, total) {
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById(`prog-fill-${tabId}`).style.width = `${pct}%`;
+        document.getElementById(`prog-text-${tabId}`).textContent = `Kết quả: ${correct}/${total} câu đúng`;
+        document.getElementById(`prog-pct-${tabId}`).textContent = `${pct}%`;
+
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "score-banner show";
+        if (correct === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🏆 <strong>Xuất sắc!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>!`;
+        } else if (pct >= 70) {
+            banner.classList.add("good");
+            banner.innerHTML = `🌟 <strong>Rất tốt!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Xem lại giải thích các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Bấm <strong>Làm lại</strong> để luyện thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function clearProgress(tabId) {
+        document.getElementById(`prog-fill-${tabId}`).style.width = "0%";
+        document.getElementById(`prog-text-${tabId}`).textContent = "Chưa chấm điểm";
+        document.getElementById(`prog-pct-${tabId}`).textContent = "0%";
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "score-banner";
+            banner.innerHTML = "";
+        }
+    }
+
+    function shellHtml(tabId, title, count, desc, bodyHtml) {
+        return `
+            <div class="quiz-container">
+                <div class="card-header-row">
+                    <h2>${title}</h2>
+                    <span class="count-badge">Tổng: ${count} câu</span>
+                </div>
+                <div class="tab-desc">${desc}</div>
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="prog-text-${tabId}">Chưa chấm điểm</span>
+                        <span id="prog-pct-${tabId}">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-fill-${tabId}"></div>
+                    </div>
+                </div>
+                ${bodyHtml}
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">✅ Kiểm tra đáp án</button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">🔄 Làm lại</button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">🔀 Xáo trộn</button>
+                </div>
+                <div class="score-banner" id="score-${tabId}"></div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 3. RENDER 5 TABS
+    // =========================================================================
+    const inputOrder = {
+        tab1: TAB1_QUESTIONS.map((_, i) => i),
+        tab2: TAB2_QUESTIONS.map((_, i) => i),
+        tab4: TAB4_QUESTIONS.map((_, i) => i),
+        tab5: TAB5_QUESTIONS.map((_, i) => i)
+    };
+
+    function renderTab1() {
+        const rows = inputOrder.tab1.map((origIdx, i) => {
+            const q = TAB1_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-top">
+                        <div class="q-label">
+                            <span class="q-num">${i + 1}</span>
+                            ${q.prompt}
+                            <span class="tag-badge">${q.hint}</span>
+                        </div>
+                        <input type="text" class="answer-input" placeholder="Điền who/which/..." autocomplete="off">
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+        document.getElementById("tab1").innerHTML = shellHtml(
+            "tab1",
+            "👤 1. Điền who / which / that / whose / whom",
+            TAB1_QUESTIONS.length,
+            "Điền đại từ quan hệ thích hợp dựa vào danh từ đứng trước và gợi ý tiếng Việt.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab2() {
+        const rows = inputOrder.tab2.map((origIdx, i) => {
+            const q = TAB2_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-top">
+                        <div class="q-label">
+                            <span class="q-num">${i + 1}</span>
+                            ${q.prompt}
+                            <span class="tag-badge">${q.hint}</span>
+                        </div>
+                        <input type="text" class="answer-input" placeholder="Điền từ phù hợp..." autocomplete="off">
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+        document.getElementById("tab2").innerHTML = shellHtml(
+            "tab2",
+            "📍 2. Giới từ + whom/which & where/when",
+            TAB2_QUESTIONS.length,
+            "Điền <strong>whom</strong> (sau giới từ chỉ người), <strong>which</strong> (sau giới từ chỉ vật), <strong>where</strong> hoặc <strong>when</strong> vào chỗ trống.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    let reorderState = TAB3_QUESTIONS.map(q => ({
+        ...q,
+        pool: q.words.slice(),
+        chosen: []
+    }));
+
+    function renderTab3() {
+        const rows = reorderState.map((q, qIdx) => {
+            const poolHtml = q.pool.map((word, wIdx) => {
+                const used = q.chosen.includes(wIdx);
+                return `<button type="button" class="word-chip ${used ? 'used' : ''}" data-q="${qIdx}" data-w="${wIdx}">${word}</button>`;
+            }).join("");
+
+            const chosenHtml = q.chosen.length
+                ? q.chosen.map(wIdx => `<button type="button" class="selected-chip" data-q="${qIdx}" data-w="${wIdx}">${q.pool[wIdx]}</button>`).join("")
+                : `<span class="placeholder-text">Bấm các chip từ phía trên để ghép câu...</span>`;
+
+            return `
+                <div class="question-item" data-q="${qIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${qIdx + 1}</span>
+                        Sắp xếp các từ thành câu hoàn chỉnh:
+                    </div>
+                    <div class="word-bank">${poolHtml}</div>
+                    <div class="answer-zone">${chosenHtml}</div>
+                    <div class="chip-tools">
+                        <span>Bấm chip trong vùng trả lời để bỏ từ ra.</span>
+                        <button type="button" class="chip-action-btn clear-reorder-btn" data-q="${qIdx}">Xóa hết</button>
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        const container = document.getElementById("tab3");
+        container.innerHTML = shellHtml(
+            "tab3",
+            "🧩 3. Sắp xếp từ thành câu hoàn chỉnh",
+            reorderState.length,
+            "Click các chip từ để ghép thành câu có mệnh đề quan hệ đúng trật tự.",
+            `<div class="questions-list">${rows}</div>`
+        );
+
+        container.querySelectorAll(".word-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const qIdx = Number(btn.dataset.q);
+                const wIdx = Number(btn.dataset.w);
+                if (!reorderState[qIdx].chosen.includes(wIdx)) {
+                    reorderState[qIdx].chosen.push(wIdx);
+                    renderTab3();
                 }
+            });
+        });
+
+        container.querySelectorAll(".selected-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const qIdx = Number(btn.dataset.q);
+                const wIdx = Number(btn.dataset.w);
+                reorderState[qIdx].chosen = reorderState[qIdx].chosen.filter(x => x !== wIdx);
+                renderTab3();
+            });
+        });
+
+        container.querySelectorAll(".clear-reorder-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const qIdx = Number(btn.dataset.q);
+                reorderState[qIdx].chosen = [];
+                renderTab3();
+            });
+        });
+    }
+
+    function renderTab4() {
+        const rows = inputOrder.tab4.map((origIdx, i) => {
+            const q = TAB4_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                    </div>
+                    <div class="q-hint">💡 Gợi ý: ${q.hint}</div>
+                    <input type="text" class="answer-input full-width" placeholder="Gõ từ/cụm từ sửa đúng (hoặc bỏ từ thừa)..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+        document.getElementById("tab4").innerHTML = shellHtml(
+            "tab4",
+            "🔍 4. Tìm & sửa lỗi sai điển hình",
+            TAB4_QUESTIONS.length,
+            "Sửa phần <strong>được gạch chân màu đỏ</strong> (ví dụ: dùng <em>which</em> cho người, thừa tân ngữ <em>it/him</em>, dùng <em>who</em> thay <em>whose</em>, sai giới từ + đại từ...).",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab5() {
+        const rows = inputOrder.tab5.map((origIdx, i) => {
+            const q = TAB5_QUESTIONS[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                        <span class="tag-badge">Gợi ý: ${q.tag}</span>
+                    </div>
+                    <input type="text" class="answer-input full-width" placeholder="Nối 2 câu thành 1 câu hoàn chỉnh..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+        document.getElementById("tab5").innerHTML = shellHtml(
+            "tab5",
+            "✍️ 5. Nối & viết lại câu dùng mệnh đề quan hệ",
+            TAB5_QUESTIONS.length,
+            "Kết hợp 2 câu đơn thành 1 câu hoàn chỉnh có sử dụng mệnh đề quan hệ theo gợi ý.",
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    // =========================================================================
+    // 4. KIỂM TRA, LÀM LẠI, XÁO TRỘN
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        if (tabId === "tab3") {
+            let correct = 0;
+            const total = reorderState.length;
+            const container = document.getElementById("tab3");
+            container.querySelectorAll(".question-item").forEach(item => {
+                const qIdx = Number(item.dataset.q);
+                const q = reorderState[qIdx];
+                const sentence = q.chosen.map(i => q.pool[i]).join(" ");
+                const fb = item.querySelector(".q-feedback");
+                item.classList.remove("is-correct", "is-wrong");
+                fb.classList.remove("show", "correct", "wrong");
+
+                if (isMatch(sentence, q.answers)) {
+                    correct++;
+                    item.classList.add("is-correct");
+                    fb.classList.add("show", "correct");
+                    fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+                } else {
+                    item.classList.add("is-wrong");
+                    fb.classList.add("show", "wrong");
+                    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án gợi ý: <strong>${q.display}</strong><br>📘 ${q.explanation}`;
+                }
+            });
+            updateProgress("tab3", correct, total);
+            return;
+        }
+
+        const dataMap = {
+            tab1: TAB1_QUESTIONS,
+            tab2: TAB2_QUESTIONS,
+            tab4: TAB4_QUESTIONS,
+            tab5: TAB5_QUESTIONS
+        };
+        const questions = dataMap[tabId];
+        const container = document.getElementById(tabId);
+        let correct = 0;
+        container.querySelectorAll(".question-item").forEach(item => {
+            const origIdx = Number(item.dataset.origIdx);
+            const q = questions[origIdx];
+            const input = item.querySelector("input");
+            const fb = item.querySelector(".q-feedback");
+            item.classList.remove("is-correct", "is-wrong");
+            fb.classList.remove("show", "correct", "wrong");
+
+            if (isMatch(input.value, q.answers)) {
+                correct++;
+                item.classList.add("is-correct");
+                fb.classList.add("show", "correct");
+                fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
             } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
-                    }
-                });
+                item.classList.add("is-wrong");
+                fb.classList.add("show", "wrong");
+                fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án: <strong>${q.display}</strong><br>📘 ${q.explanation}`;
             }
         });
-        
-        const resultDiv = document.getElementById(resultId);
-        resultDiv.style.display = 'block';
-        const total = questions.length;
-        const progressFill = document.getElementById(progressId);
-        progressFill.style.width = (score / total * 100) + '%';
-        
-        let message = '';
-        if (score === total) {
-            message = '🏆 Hoàn hảo! Bạn đã nắm vững mệnh đề quan hệ!';
-        } else if (score >= 24) {
-            message = '🌟 Rất tốt! Bạn hiểu rõ về relative clauses!';
-        } else if (score >= 18) {
-            message = '📖 Khá ổn. Xem lại lý thuyết để chắc chắn hơn!';
-        } else {
-            message = '💪 Đừng nản! Hãy học kỹ lý thuyết và thử lại nhé!';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-</script>
+        updateProgress(tabId, correct, questions.length);
+    };
 
+    window.resetTab = function(tabId) {
+        if (tabId === "tab3") {
+            reorderState.forEach(q => q.chosen = []);
+            renderTab3();
+            return;
+        }
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => {
+            item.classList.remove("is-correct", "is-wrong");
+            const input = item.querySelector("input");
+            if (input) input.value = "";
+            const fb = item.querySelector(".q-feedback");
+            if (fb) {
+                fb.className = "q-feedback";
+                fb.innerHTML = "";
+            }
+        });
+        clearProgress(tabId);
+    };
+
+    window.shuffleTab = function(tabId) {
+        if (tabId === "tab1") {
+            inputOrder.tab1 = shuffle(inputOrder.tab1);
+            renderTab1();
+        } else if (tabId === "tab2") {
+            inputOrder.tab2 = shuffle(inputOrder.tab2);
+            renderTab2();
+        } else if (tabId === "tab3") {
+            reorderState = shuffle(reorderState);
+            reorderState.forEach(q => {
+                q.pool = shuffle(q.pool);
+                q.chosen = [];
+            });
+            renderTab3();
+        } else if (tabId === "tab4") {
+            inputOrder.tab4 = shuffle(inputOrder.tab4);
+            renderTab4();
+        } else if (tabId === "tab5") {
+            inputOrder.tab5 = shuffle(inputOrder.tab5);
+            renderTab5();
+        }
+    };
+
+    // =========================================================================
+    // 5. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active");
+        });
+    });
+
+    renderTab1();
+    renderTab2();
+    renderTab3();
+    renderTab4();
+    renderTab5();
+})();
+</script>
 </body>
 </html>
