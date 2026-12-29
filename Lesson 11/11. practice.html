@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài tập Giới từ | Anh Ngữ Toàn Diện</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Bài tập Bài 11: Giới từ (Prepositions) | Ms.Nhi's English Class</title>
     <style>
         * {
             margin: 0;
@@ -15,783 +15,952 @@
             --primary: #7a3b5a;
             --secondary: #b3577a;
             --accent: #d47b9e;
+            --soft-bg: #fff5f8;
+            --card-bg: #fffafd;
+            --chip-bg: #fce9f0;
+            --border-soft: #ecc2d5;
             --success: #2d7d5a;
-            --warning: #d4a34b;
+            --success-bg: #e3f5ec;
             --danger: #b3434a;
-            --light: #fce9f0;
-            --dark: #5e3a4e;
-            --gradient-start: #fce4ee;
-            --gradient-end: #f2c9dd;
+            --danger-bg: #fce6e8;
+            --text-muted: #6e4a5b;
         }
 
         body {
             font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            background: linear-gradient(135deg, #fce4ee 0%, #f7d3e4 40%, #f0c2d6 100%);
+            background: linear-gradient(135deg, #fce4ee 0%, #f7d3e4 45%, #f0c2d6 100%);
             min-height: 100vh;
-            margin: 0;
-            padding: 0;
+            color: var(--primary);
         }
 
+        /* Header */
         .master-header {
-            background: rgba(255, 245, 248, 0.85);
+            background: rgba(255, 245, 248, 0.9);
             backdrop-filter: blur(8px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
-            border-bottom: 2px solid #e8b5cb;
+            gap: 14px;
+            border-bottom: 2px solid var(--border-soft);
             box-shadow: 0 4px 12px rgba(179, 87, 122, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-home, .nav-theory {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
         }
 
         .nav-home {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(179, 87, 122, 0.1);
-            padding: 8px 20px;
-            border-radius: 60px;
-            transition: all 0.2s ease;
-            text-decoration: none;
+            background: #f9e1eb;
             color: var(--primary);
-            font-weight: 600;
+            border: 1px solid var(--border-soft);
         }
 
         .nav-home:hover {
-            background: #b3577a;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(179, 87, 122, 0.3);
-        }
-
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: var(--primary);
-            transition: fill 0.2s;
-        }
-
-        .nav-home:hover svg {
-            fill: white;
+            background: var(--secondary);
+            color: #fff;
+            transform: translateY(-1px);
         }
 
         .nav-theory {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             background: linear-gradient(135deg, #b3577a, #8a3f5e);
-            padding: 8px 24px;
-            border-radius: 60px;
-            text-decoration: none;
-            color: white;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.2s;
-            box-shadow: 0 4px 10px rgba(179, 87, 122, 0.2);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(179, 87, 122, 0.22);
         }
 
         .nav-theory:hover {
-            transform: scale(1.02);
+            transform: translateY(-1px);
             background: linear-gradient(135deg, #9e4a6e, #6d3650);
-            box-shadow: 0 8px 18px rgba(179, 87, 122, 0.3);
         }
 
         .title-section {
             text-align: center;
-            padding: 0.5rem 1rem;
         }
 
         .title-section h1 {
-            font-size: 1.6rem;
+            font-size: 1.35rem;
             color: var(--primary);
-            text-shadow: 0 2px 4px rgba(179, 87, 122, 0.1);
-            letter-spacing: -0.3px;
+            margin: 0;
         }
 
-        .title-section .sub {
-            color: var(--dark);
-            font-size: 0.9rem;
-            font-weight: 500;
+        .title-section .brand {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1080px;
+            margin: 1.5rem auto 2.5rem;
             padding: 0 1.2rem;
         }
 
-        .card,
-        .quiz-container {
-            background: rgba(255, 245, 248, 0.92);
-            backdrop-filter: blur(4px);
-            border-radius: 32px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(179, 87, 122, 0.1);
-            border: 1px solid #f5d3e2;
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(255, 245, 248, 0.78);
+            backdrop-filter: blur(6px);
+            border-radius: 50px;
+            padding: 8px 10px;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 6px 16px rgba(179, 87, 122, 0.06);
         }
 
-        h2 {
+        .tab-btn {
+            padding: 10px 18px;
+            border: 1px solid transparent;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.92rem;
             color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 1.2rem;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.2s;
         }
 
-        .question {
-            background: #fcf0f5;
-            border-radius: 24px;
-            padding: 1.2rem;
+        .tab-btn:hover {
+            background: #f9e1eb;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #b3577a, #8a3f5e);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(179, 87, 122, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Quiz Card */
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 14px 30px -10px rgba(179, 87, 122, 0.14);
+            border: 1px solid var(--border-soft);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             margin-bottom: 1.5rem;
-            border: 1px solid #f5d3e2;
-            transition: all 0.2s;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed var(--border-soft);
+        }
+
+        .quiz-header h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 14px;
+        }
+
+        .quiz-header p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            padding-left: 19px;
+            margin-top: 2px;
+        }
+
+        .score-badge {
+            background: #fce9f0;
+            border: 1.5px solid var(--border-soft);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.98rem;
+        }
+
+        .question-item {
+            background: #fff7fa;
+            border: 1px solid #f4d7e3;
+            border-radius: 20px;
+            padding: 1.25rem 1.4rem;
+            margin-bottom: 1.2rem;
+            transition: border-color 0.2s;
+        }
+
+        .question-item.q-correct {
+            border-color: var(--success);
+            background: #f2faf6;
+        }
+
+        .question-item.q-incorrect {
+            border-color: var(--danger);
+            background: #fff5f6;
         }
 
         .question-text {
             font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
+            font-size: 1.02rem;
             color: var(--primary);
+            margin-bottom: 0.85rem;
         }
 
-        .options-route {
+        .hint-tag {
+            display: inline-block;
+            background: #f7dce8;
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 6px;
+        }
+
+        /* MCQ Options */
+        .options-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
         }
 
         .option-label {
             display: flex;
             align-items: center;
-            gap: 12px;
-            background: #fce9f0;
+            gap: 10px;
+            background: var(--chip-bg);
             padding: 10px 16px;
-            border-radius: 40px;
+            border-radius: 30px;
             cursor: pointer;
+            border: 1.5px solid transparent;
             transition: all 0.2s;
-            border: 1px solid transparent;
+            font-size: 0.96rem;
         }
 
         .option-label:hover {
             background: #f7d3e4;
-            transform: scale(0.98);
         }
 
         .option-label input {
-            margin: 0;
-            width: 18px;
-            height: 18px;
             accent-color: var(--secondary);
+            width: 17px;
+            height: 17px;
         }
 
-        .correct {
-            background: #c6f0dd !important;
+        .option-label.opt-correct {
+            background: var(--success-bg) !important;
             border-color: var(--success) !important;
             color: #1a4a33;
+            font-weight: 600;
         }
 
-        .incorrect {
-            background: #fad3d6 !important;
+        .option-label.opt-incorrect {
+            background: var(--danger-bg) !important;
             border-color: var(--danger) !important;
             color: #6d2a2f;
         }
 
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #fce9f0;
-            border-left: 4px solid var(--accent);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
+        /* Text Inputs */
+        .text-input {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border-soft);
+            border-radius: 14px;
+            font-size: 0.98rem;
+            font-family: inherit;
+            color: var(--primary);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, #b3577a, #8a3f5e);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(179, 87, 122, 0.2);
+        .text-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 123, 158, 0.22);
         }
 
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #9e4a6e, #6d3650);
-            box-shadow: 0 8px 18px rgba(179, 87, 122, 0.3);
+        .text-input.input-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #1a4a33;
         }
 
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #fce9f0;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
-            border: 2px solid #e8b5cb;
+        .text-input.input-incorrect {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #6d2a2f;
         }
 
-        .progress-bar-container {
-            background: #f5d3e2;
-            border-radius: 40px;
-            height: 12px;
-            margin-bottom: 1.5rem;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, #b3577a, #d47b9e);
-            border-radius: 40px;
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-
-        .filter-bar {
+        /* Word Chip Ordering */
+        .answer-zone {
+            min-height: 48px;
+            padding: 8px 12px;
+            background: #fff;
+            border: 2px dashed var(--border-soft);
+            border-radius: 14px;
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 1.5rem;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
         }
 
-        .filter-btn {
-            padding: 8px 18px;
-            border: 2px solid #e8b5cb;
-            border-radius: 40px;
-            background: transparent;
+        .answer-zone.empty::before {
+            content: "Bấm vào các thẻ từ bên dưới để xếp thành câu...";
+            color: #a1798b;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .bank-zone {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #fae8ef;
+            border-radius: 14px;
+        }
+
+        .chip {
+            background: #fff;
+            border: 1.5px solid #e4b4c8;
             color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
             font-weight: 600;
+            font-size: 0.93rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+        }
+
+        .chip:hover {
+            background: #f7d8e6;
+            transform: translateY(-1px);
+        }
+
+        .chip.selected {
+            background: #e8bed0;
+            border-color: var(--secondary);
+            opacity: 0.45;
+            cursor: default;
+            transform: none;
+        }
+
+        .answer-zone .chip {
+            background: var(--secondary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Explanation */
+        .explanation {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #fce9f0;
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            font-size: 0.92rem;
+            color: var(--primary);
+        }
+
+        /* Action Buttons */
+        .actions-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: #b3577a;
-            color: white;
-            border-color: #b3577a;
+        .btn-check {
+            background: linear-gradient(135deg, #b3577a, #8a3f5e);
+            color: #fff;
+            box-shadow: 0 5px 14px rgba(179, 87, 122, 0.25);
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #9e4a6e, #6d3650);
+        }
+
+        .btn-retry {
+            background: #f9e1eb;
+            color: var(--primary);
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .btn-retry:hover {
+            background: #f2cade;
+            transform: translateY(-2px);
+        }
+
+        .result-banner {
+            display: none;
+            margin-top: 1.4rem;
+            padding: 1rem 1.4rem;
+            border-radius: 20px;
+            background: #fce9f0;
+            border: 1.5px solid var(--accent);
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: var(--primary);
         }
 
         footer {
             text-align: center;
-            color: var(--dark);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.8;
+            padding: 1.6rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.88rem;
         }
 
         @media (max-width: 700px) {
-            .master-header {
-                padding: 1rem;
-                flex-direction: column;
-                gap: 10px;
-            }
-            .title-section h1 {
-                font-size: 1.2rem;
-            }
-            .card {
-                padding: 1.2rem;
-            }
-            .options-route {
-                grid-template-columns: 1fr 1fr;
-            }
+            .master-header { padding: 0.9rem 1rem; justify-content: center; }
+            .quiz-card { padding: 1.25rem; border-radius: 20px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .tab-btn { padding: 8px 14px; font-size: 0.84rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Thanh điều hướng -->
-    <div class="master-header">
-        <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z" />
-            </svg>
-            <span>🏠 Về trang chủ</span>
-        </a>
-        <div class="title-section">
-            <h1>📝 Bài tập Giới từ</h1>
-            <div class="sub">Prepositions Practice</div>
-        </div>
-        <a href="./11. prepositions.html" class="nav-theory">
-            📖 Xem lý thuyết
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-        </a>
+<div class="master-header">
+    <a href="../index.html" class="nav-home">🏠 Về trang chủ</a>
+    <div class="title-section">
+        <div class="brand">Ms.Nhi's English Class</div>
+        <h1>✍️ Bài 11: Giới từ (Thực hành)</h1>
+    </div>
+    <a href="./11. prepositions.html" class="nav-theory">📖 Xem lý thuyết</a>
+</div>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tab_mcq')">1. Trắc nghiệm (12)</button>
+        <button class="tab-btn" onclick="openTab('tab_fill')">2. Điền từ (12)</button>
+        <button class="tab-btn" onclick="openTab('tab_order')">3. Sắp xếp câu (11)</button>
+        <button class="tab-btn" onclick="openTab('tab_rewrite')">4. Chuyển đổi câu (10)</button>
+        <button class="tab-btn" onclick="openTab('tab_trans')">5. Dịch Việt - Anh (10)</button>
     </div>
 
-    <div class="container">
-        <div class="quiz-container">
-            <h2>🎯 Luyện tập: Giới từ (Prepositions)</h2>
-            <p style="margin-bottom: 0.5rem;">✅ Chọn đáp án đúng. Hệ thống sẽ chấm điểm và hiển thị giải thích.</p>
-
-            <!-- Thanh tiến trình -->
-            <div class="progress-bar-container">
-                <div class="progress-bar" id="progressBar"></div>
+    <!-- TAB 1: MCQ -->
+    <div id="tab_mcq" class="tab-content active">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🎯 Phần 1: Trắc nghiệm (12 câu)</h2>
+                    <p>Phân biệt giới từ chỉ thời gian, địa điểm, chuyển động, phương tiện và cách thức.</p>
+                </div>
+                <div class="score-badge" id="score_mcq">Điểm: 0 / 12</div>
             </div>
-
-            <!-- Bộ lọc -->
-            <div class="filter-bar">
-                <button class="filter-btn active" data-filter="all">Tất cả</button>
-                <button class="filter-btn" data-filter="time">Thời gian</button>
-                <button class="filter-btn" data-filter="place">Địa điểm</button>
-                <button class="filter-btn" data-filter="movement">Chuyển động</button>
-                <button class="filter-btn" data-filter="other">Khác</button>
+            <div id="list_mcq"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkMCQ()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('mcq')">🔄 Làm lại &amp; Xáo trộn</button>
             </div>
-
-            <form id="quizForm">
-                <!-- 30 câu hỏi trắc nghiệm -->
-                <!-- THỜI GIAN (8 câu) -->
-                <div class="question" data-correct="B" data-tag="time">
-                    <p class="question-text">1. I usually get up _____ 7 o'clock.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1" value="A"> on</label>
-                        <label class="option-label"><input type="radio" name="q1" value="B"> at</label>
-                        <label class="option-label"><input type="radio" name="q1" value="C"> in</label>
-                        <label class="option-label"><input type="radio" name="q1" value="D"> for</label>
-                    </div>
-                    <div class="explanation">⏰ "at" dùng cho giờ cụ thể.</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="time">
-                    <p class="question-text">2. The concert is _____ 22 November.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2" value="A"> at</label>
-                        <label class="option-label"><input type="radio" name="q2" value="B"> in</label>
-                        <label class="option-label"><input type="radio" name="q2" value="C"> on</label>
-                        <label class="option-label"><input type="radio" name="q2" value="D"> since</label>
-                    </div>
-                    <div class="explanation">📅 "on" dùng cho ngày tháng cụ thể.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="time">
-                    <p class="question-text">3. My sister was born _____ 1998.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3" value="A"> at</label>
-                        <label class="option-label"><input type="radio" name="q3" value="B"> in</label>
-                        <label class="option-label"><input type="radio" name="q3" value="C"> on</label>
-                        <label class="option-label"><input type="radio" name="q3" value="D"> for</label>
-                    </div>
-                    <div class="explanation">📆 "in" dùng cho năm.</div>
-                </div>
-
-                <div class="question" data-correct="A" data-tag="time">
-                    <p class="question-text">4. I've been waiting for you _____ 8 o'clock.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4" value="A"> since</label>
-                        <label class="option-label"><input type="radio" name="q4" value="B"> for</label>
-                        <label class="option-label"><input type="radio" name="q4" value="C"> until</label>
-                        <label class="option-label"><input type="radio" name="q4" value="D"> during</label>
-                    </div>
-                    <div class="explanation">⏳ "since" + mốc thời gian.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="time">
-                    <p class="question-text">5. She stayed in Paris _____ three weeks.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5" value="A"> since</label>
-                        <label class="option-label"><input type="radio" name="q5" value="B"> for</label>
-                        <label class="option-label"><input type="radio" name="q5" value="C"> until</label>
-                        <label class="option-label"><input type="radio" name="q5" value="D"> during</label>
-                    </div>
-                    <div class="explanation">⏳ "for" + khoảng thời gian.</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="time">
-                    <p class="question-text">6. I'll be ready _____ ten minutes.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q6" value="A"> since</label>
-                        <label class="option-label"><input type="radio" name="q6" value="B"> for</label>
-                        <label class="option-label"><input type="radio" name="q6" value="C"> in</label>
-                        <label class="option-label"><input type="radio" name="q6" value="D"> after</label>
-                    </div>
-                    <div class="explanation">⏳ "in" + khoảng thời gian trong tương lai.</div>
-                </div>
-
-                <div class="question" data-correct="A" data-tag="time">
-                    <p class="question-text">7. She stayed in bed _____ the morning.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q7" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q7" value="B"> at</label>
-                        <label class="option-label"><input type="radio" name="q7" value="C"> on</label>
-                        <label class="option-label"><input type="radio" name="q7" value="D"> for</label>
-                    </div>
-                    <div class="explanation">🌅 "in the morning".</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="time">
-                    <p class="question-text">8. We'll meet _____ Christmas Day.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q8" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q8" value="B"> on</label>
-                        <label class="option-label"><input type="radio" name="q8" value="C"> at</label>
-                        <label class="option-label"><input type="radio" name="q8" value="D"> for</label>
-                    </div>
-                    <div class="explanation">🎄 "on" dùng cho ngày lễ cụ thể.</div>
-                </div>
-
-                <!-- ĐỊA ĐIỂM (10 câu) -->
-                <div class="question" data-correct="A" data-tag="place">
-                    <p class="question-text">9. The book is _____ the shelf.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q9" value="A"> on</label>
-                        <label class="option-label"><input type="radio" name="q9" value="B"> in</label>
-                        <label class="option-label"><input type="radio" name="q9" value="C"> at</label>
-                        <label class="option-label"><input type="radio" name="q9" value="D"> under</label>
-                    </div>
-                    <div class="explanation">📚 "on" bề mặt.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="place">
-                    <p class="question-text">10. He lives _____ a small town.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q10" value="A"> at</label>
-                        <label class="option-label"><input type="radio" name="q10" value="B"> in</label>
-                        <label class="option-label"><input type="radio" name="q10" value="C"> on</label>
-                        <label class="option-label"><input type="radio" name="q10" value="D"> by</label>
-                    </div>
-                    <div class="explanation">🏘️ "in" dùng cho thành phố/thị trấn.</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="place">
-                    <p class="question-text">11. We met _____ the station.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q11" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q11" value="B"> on</label>
-                        <label class="option-label"><input type="radio" name="q11" value="C"> at</label>
-                        <label class="option-label"><input type="radio" name="q11" value="D"> into</label>
-                    </div>
-                    <div class="explanation">🚉 "at" địa điểm cụ thể.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="place">
-                    <p class="question-text">12. The cat is _____ the table.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q12" value="A"> above</label>
-                        <label class="option-label"><input type="radio" name="q12" value="B"> under</label>
-                        <label class="option-label"><input type="radio" name="q12" value="C"> on</label>
-                        <label class="option-label"><input type="radio" name="q12" value="D"> behind</label>
-                    </div>
-                    <div class="explanation">🐱 "under" bên dưới.</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="place">
-                    <p class="question-text">13. She sits _____ me in class.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q13" value="A"> opposite</label>
-                        <label class="option-label"><input type="radio" name="q13" value="B"> behind</label>
-                        <label class="option-label"><input type="radio" name="q13" value="C"> next to</label>
-                        <label class="option-label"><input type="radio" name="q13" value="D"> between</label>
-                    </div>
-                    <div class="explanation">🧑‍🏫 "next to" = bên cạnh.</div>
-                </div>
-
-                <div class="question" data-correct="A" data-tag="place">
-                    <p class="question-text">14. The bank is _____ the bookshop.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q14" value="A"> opposite</label>
-                        <label class="option-label"><input type="radio" name="q14" value="B"> next to</label>
-                        <label class="option-label"><input type="radio" name="q14" value="C"> under</label>
-                        <label class="option-label"><input type="radio" name="q14" value="D"> in</label>
-                    </div>
-                    <div class="explanation">🏦 "opposite" = đối diện.</div>
-                </div>
-
-                <div class="question" data-correct="A" data-tag="place">
-                    <p class="question-text">15. He arrived _____ London yesterday.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q15" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q15" value="B"> at</label>
-                        <label class="option-label"><input type="radio" name="q15" value="C"> to</label>
-                        <label class="option-label"><input type="radio" name="q15" value="D"> on</label>
-                    </div>
-                    <div class="explanation">🏙️ "arrive in" + thành phố/quốc gia.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="place">
-                    <p class="question-text">16. What time did you arrive _____ the hotel?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q16" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q16" value="B"> at</label>
-                        <label class="option-label"><input type="radio" name="q16" value="C"> to</label>
-                        <label class="option-label"><input type="radio" name="q16" value="D"> on</label>
-                    </div>
-                    <div class="explanation">🏨 "arrive at" + địa điểm cụ thể.</div>
-                </div>
-
-                <div class="question" data-correct="A" data-tag="place">
-                    <p class="question-text">17. She put the keys _____ her bag.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q17" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q17" value="B"> on</label>
-                        <label class="option-label"><input type="radio" name="q17" value="C"> at</label>
-                        <label class="option-label"><input type="radio" name="q17" value="D"> under</label>
-                    </div>
-                    <div class="explanation">👜 "in" bên trong.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="place">
-                    <p class="question-text">18. The picture is _____ the wall.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q18" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q18" value="B"> on</label>
-                        <label class="option-label"><input type="radio" name="q18" value="C"> at</label>
-                        <label class="option-label"><input type="radio" name="q18" value="D"> under</label>
-                    </div>
-                    <div class="explanation">🖼️ "on" bề mặt tường.</div>
-                </div>
-
-                <!-- CHUYỂN ĐỘNG (4 câu) -->
-                <div class="question" data-correct="A" data-tag="movement">
-                    <p class="question-text">19. She walked _____ the room.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q19" value="A"> into</label>
-                        <label class="option-label"><input type="radio" name="q19" value="B"> in</label>
-                        <label class="option-label"><input type="radio" name="q19" value="C"> on</label>
-                        <label class="option-label"><input type="radio" name="q19" value="D"> at</label>
-                    </div>
-                    <div class="explanation">🚶 "into" chỉ chuyển động vào trong.</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="movement">
-                    <p class="question-text">20. The car drove _____ the tunnel.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q20" value="A"> onto</label>
-                        <label class="option-label"><input type="radio" name="q20" value="B"> over</label>
-                        <label class="option-label"><input type="radio" name="q20" value="C"> through</label>
-                        <label class="option-label"><input type="radio" name="q20" value="D"> across</label>
-                    </div>
-                    <div class="explanation">🚗 "through" = xuyên qua.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="movement">
-                    <p class="question-text">21. He jumped _____ the river.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q21" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q21" value="B"> into</label>
-                        <label class="option-label"><input type="radio" name="q21" value="C"> onto</label>
-                        <label class="option-label"><input type="radio" name="q21" value="D"> over</label>
-                    </div>
-                    <div class="explanation">🏊 "into" = vào trong.</div>
-                </div>
-
-                <div class="question" data-correct="D" data-tag="movement">
-                    <p class="question-text">22. She ran _____ the street to catch the bus.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q22" value="A"> through</label>
-                        <label class="option-label"><input type="radio" name="q22" value="B"> over</label>
-                        <label class="option-label"><input type="radio" name="q22" value="C"> along</label>
-                        <label class="option-label"><input type="radio" name="q22" value="D"> across</label>
-                    </div>
-                    <div class="explanation">🏃 "across" = băng qua.</div>
-                </div>
-
-                <!-- KHÁC (8 câu) -->
-                <div class="question" data-correct="B" data-tag="other">
-                    <p class="question-text">23. We travelled _____ train.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q23" value="A"> on</label>
-                        <label class="option-label"><input type="radio" name="q23" value="B"> by</label>
-                        <label class="option-label"><input type="radio" name="q23" value="C"> with</label>
-                        <label class="option-label"><input type="radio" name="q23" value="D"> about</label>
-                    </div>
-                    <div class="explanation">🚆 "by" + phương tiện (không "the").</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="other">
-                    <p class="question-text">24. I cut the paper _____ scissors.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q24" value="A"> by</label>
-                        <label class="option-label"><input type="radio" name="q24" value="B"> on</label>
-                        <label class="option-label"><input type="radio" name="q24" value="C"> with</label>
-                        <label class="option-label"><input type="radio" name="q24" value="D"> at</label>
-                    </div>
-                    <div class="explanation">✂️ "with" dụng cụ.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="other">
-                    <p class="question-text">25. They talked _____ the project all evening.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q25" value="A"> with</label>
-                        <label class="option-label"><input type="radio" name="q25" value="B"> about</label>
-                        <label class="option-label"><input type="radio" name="q25" value="C"> by</label>
-                        <label class="option-label"><input type="radio" name="q25" value="D"> on</label>
-                    </div>
-                    <div class="explanation">💬 "talk about" = nói về.</div>
-                </div>
-
-                <div class="question" data-correct="A" data-tag="other">
-                    <p class="question-text">26. He went out _____ a coat. It was cold!</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q26" value="A"> without</label>
-                        <label class="option-label"><input type="radio" name="q26" value="B"> with</label>
-                        <label class="option-label"><input type="radio" name="q26" value="C"> by</label>
-                        <label class="option-label"><input type="radio" name="q26" value="D"> about</label>
-                    </div>
-                    <div class="explanation">🧥 "without" = không có.</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="other">
-                    <p class="question-text">27. She is good _____ English.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q27" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q27" value="B"> on</label>
-                        <label class="option-label"><input type="radio" name="q27" value="C"> at</label>
-                        <label class="option-label"><input type="radio" name="q27" value="D"> with</label>
-                    </div>
-                    <div class="explanation">📚 "good at" = giỏi về.</div>
-                </div>
-
-                <div class="question" data-correct="B" data-tag="other">
-                    <p class="question-text">28. I'm interested _____ learning new languages.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q28" value="A"> on</label>
-                        <label class="option-label"><input type="radio" name="q28" value="B"> in</label>
-                        <label class="option-label"><input type="radio" name="q28" value="C"> at</label>
-                        <label class="option-label"><input type="radio" name="q28" value="D"> for</label>
-                    </div>
-                    <div class="explanation">💡 "interested in" = quan tâm đến.</div>
-                </div>
-
-                <div class="question" data-correct="A" data-tag="other">
-                    <p class="question-text">29. Please write your name _____ the top.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q29" value="A"> at</label>
-                        <label class="option-label"><input type="radio" name="q29" value="B"> on</label>
-                        <label class="option-label"><input type="radio" name="q29" value="C"> in</label>
-                        <label class="option-label"><input type="radio" name="q29" value="D"> by</label>
-                    </div>
-                    <div class="explanation">✍️ "at the top" = ở trên cùng.</div>
-                </div>
-
-                <div class="question" data-correct="C" data-tag="other">
-                    <p class="question-text">30. The meeting is _____ Friday afternoon.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q30" value="A"> in</label>
-                        <label class="option-label"><input type="radio" name="q30" value="B"> at</label>
-                        <label class="option-label"><input type="radio" name="q30" value="C"> on</label>
-                        <label class="option-label"><input type="radio" name="q30" value="D"> for</label>
-                    </div>
-                    <div class="explanation">📅 "on" dùng cho buổi trong ngày cụ thể.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz()">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="quizResult" class="result-score"></div>
+            <div class="result-banner" id="banner_mcq"></div>
         </div>
     </div>
 
-    <footer>
-        ✨ Bài tập Giới từ | Phát triển Tiếng Anh toàn diện | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
-    </footer>
+    <!-- TAB 2: FILL -->
+    <div id="tab_fill" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>✏️ Phần 2: Điền vào chỗ trống (12 câu)</h2>
+                    <p>Điền giới từ thích hợp (at, on, in, since, for, by, with, into, through, across...).</p>
+                </div>
+                <div class="score-badge" id="score_fill">Điểm: 0 / 12</div>
+            </div>
+            <div id="list_fill"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkFill()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('fill')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_fill"></div>
+        </div>
+    </div>
 
-    <script>
-        // Cập nhật thanh tiến trình
-        function updateProgress() {
-            const questions = document.querySelectorAll('#quizForm .question');
-            let answered = 0;
-            questions.forEach((q, idx) => {
-                const selected = q.querySelector(`input[name="q${idx+1}"]:checked`);
-                if (selected) answered++;
-            });
-            const total = questions.length;
-            const percent = (answered / total) * 100;
-            document.getElementById('progressBar').style.width = percent + '%';
+    <!-- TAB 3: ORDER -->
+    <div id="tab_order" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🧩 Phần 3: Sắp xếp câu (11 câu)</h2>
+                    <p>Bấm vào các thẻ từ để xếp thành câu hoàn chỉnh (bấm lại thẻ đã chọn để bỏ).</p>
+                </div>
+                <div class="score-badge" id="score_order">Điểm: 0 / 11</div>
+            </div>
+            <div id="list_order"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkOrder()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('order')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_order"></div>
+        </div>
+    </div>
+
+    <!-- TAB 4: REWRITE -->
+    <div id="tab_rewrite" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🔁 Phần 4: Chuyển đổi câu (10 câu)</h2>
+                    <p>Viết lại câu sao cho nghĩa không đổi, dùng giới từ gợi ý.</p>
+                </div>
+                <div class="score-badge" id="score_rewrite">Điểm: 0 / 10</div>
+            </div>
+            <div id="list_rewrite"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkRewrite()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('rewrite')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_rewrite"></div>
+        </div>
+    </div>
+
+    <!-- TAB 5: TRANSLATION -->
+    <div id="tab_trans" class="tab-content">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h2>🌐 Phần 5: Dịch Việt - Anh (10 câu)</h2>
+                    <p>Dịch các câu ngắn sau sang tiếng Anh (hệ thống bỏ qua chữ hoa/thường và dấu câu thừa).</p>
+                </div>
+                <div class="score-badge" id="score_trans">Điểm: 0 / 10</div>
+            </div>
+            <div id="list_trans"></div>
+            <div class="actions-bar">
+                <button class="btn btn-check" onclick="checkTrans()">✅ Kiểm tra đáp án</button>
+                <button class="btn btn-retry" onclick="retryTab('trans')">🔄 Làm lại &amp; Xáo trộn</button>
+            </div>
+            <div class="result-banner" id="banner_trans"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    ✨ Bài 11: Giới từ (55 câu tương tác) | Học chủ động – Nắm chắc ngữ pháp | 📘 Ms.Nhi's English Class
+</footer>
+
+<script>
+    // ===== DATA =====
+    const mcqData = [
+        { q: "The English test starts _______ 8:30 a.m. tomorrow.", opts: ["in", "at", "on", "for"], ans: 1, exp: "Dùng 'at' trước giờ giấc cụ thể (at 8:30 a.m.)." },
+        { q: "We always visit our grandparents _______ Christmas Day.", opts: ["in", "at", "on", "since"], ans: 2, exp: "Dịp lễ có chữ 'Day' dùng 'on' (on Christmas Day)." },
+        { q: "I have lived in Da Nang _______ five years.", opts: ["since", "for", "during", "until"], ans: 1, exp: "Dùng 'for' + khoảng thời gian (for five years)." },
+        { q: "What time did your flight arrive _______ Hanoi?", opts: ["at", "to", "in", "on"], ans: 2, exp: "'arrive in' + thành phố/quốc gia." },
+        { q: "She arrived _______ the hotel right before dinner.", opts: ["in", "at", "to", "into"], ans: 1, exp: "'arrive at' + địa điểm cụ thể (nhà ga, khách sạn, sân bay...)." },
+        { q: "He jumped _______ the swimming pool to cool off.", opts: ["in", "on", "into", "under"], ans: 2, exp: "'into' chỉ chuyển động hướng vào bên trong." },
+        { q: "The train went _______ a long dark tunnel in the mountain.", opts: ["across", "over", "onto", "through"], ans: 3, exp: "'through' = xuyên qua không gian kín (đường hầm, khu rừng)." },
+        { q: "The little boy ran _______ the street to catch his dog.", opts: ["through", "across", "along", "into"], ans: 1, exp: "'across' = băng qua bề mặt phẳng (đường phố, cánh đồng)." },
+        { q: "We travelled to Hue _______ train last weekend.", opts: ["on", "in", "by", "with"], ans: 2, exp: "'by' + phương tiện giao thông (không có 'the')." },
+        { q: "I cut the birthday cake _______ a sharp knife.", opts: ["by", "with", "for", "at"], ans: 1, exp: "'with' dùng để chỉ dụng cụ thực hiện hành động." },
+        { q: "She is really good _______ playing the piano.", opts: ["in", "on", "with", "at"], ans: 3, exp: "Cụm tính từ cố định: 'good at' = giỏi về lĩnh vực gì." },
+        { q: "Please write your full name _______ the top of the page.", opts: ["in", "at", "on", "by"], ans: 1, exp: "Cụm cố định: 'at the top of' = ở phía trên cùng của." }
+    ];
+
+    const fillData = [
+        { q: "My younger brother was born _______ 2012.", ans: ["in"], exp: "Dùng 'in' trước năm." },
+        { q: "They have been waiting at the bus stop _______ 7 o'clock.", ans: ["since"], exp: "Dùng 'since' + mốc thời gian cụ thể." },
+        { q: "I'll be ready to leave _______ ten minutes.", ans: ["in"], exp: "'in' + khoảng thời gian = sau bao lâu nữa (trong tương lai)." },
+        { q: "The meeting is scheduled _______ Friday afternoon.", ans: ["on"], exp: "Dùng 'on' cho buổi trong một ngày cụ thể." },
+        { q: "There is a lovely painting hanging _______ the wall.", ans: ["on"], exp: "Dùng 'on' cho vật nằm trên bề mặt phẳng (trên tường)." },
+        { q: "The bank is right _______ the bookshop, across the road.", ans: ["opposite"], exp: "'opposite' = đối diện." },
+        { q: "He went out _______ a jacket even though it was freezing.", ans: ["without"], exp: "'without' = không có." },
+        { q: "My parents are very interested _______ classical music.", ans: ["in"], exp: "Cụm cố định: 'interested in' = quan tâm/hứng thú với." },
+        { q: "The cat is hiding _______ the wooden table.", ans: ["under"], exp: "'under' = ở bên dưới." },
+        { q: "She walked _______ the room and turned on the lights.", ans: ["into"], exp: "'into' chỉ chuyển động đi vào trong phòng." },
+        { q: "I stayed in bed and read a novel _______ the morning.", ans: ["in"], exp: "Cụm cố định: 'in the morning'." },
+        { q: "We talked _______ our summer vacation all evening.", ans: ["about"], exp: "'talk about' = nói về chủ đề gì." }
+    ];
+
+    const orderData = [
+        { words: ["I", "usually", "get", "up", "at", "6", "o'clock."], ans: "I usually get up at 6 o'clock.", exp: "Trạng từ 'usually' trước động từ 'get up'; 'at' + giờ." },
+        { words: ["The", "concert", "is", "on", "22", "November."], ans: "The concert is on 22 November.", exp: "Dùng 'on' cho ngày tháng cụ thể." },
+        { words: ["We", "stayed", "in", "Paris", "for", "three", "weeks."], ans: "We stayed in Paris for three weeks.", exp: "'in' + thành phố; 'for' + khoảng thời gian." },
+        { words: ["The", "keys", "are", "inside", "my", "school", "bag."], ans: "The keys are inside my school bag.", exp: "'inside' chỉ vị trí bên trong." },
+        { words: ["She", "sits", "next", "to", "me", "in", "class."], ans: "She sits next to me in class.", exp: "'next to' = bên cạnh." },
+        { words: ["He", "drove", "through", "the", "tunnel", "slowly."], ans: "He drove through the tunnel slowly.", exp: "'through' = xuyên qua." },
+        { words: ["We", "travelled", "to", "London", "by", "plane."], ans: "We travelled to London by plane.", exp: "'to' + nơi đến; 'by plane' = bằng máy bay." },
+        { words: ["She", "is", "very", "good", "at", "drawing."], ans: "She is very good at drawing.", exp: "'good at' + V-ing." },
+        { words: ["I", "am", "interested", "in", "learning", "English."], ans: "I am interested in learning English.", exp: "'interested in' + V-ing." },
+        { words: ["The", "cat", "ran", "across", "the", "busy", "road."], ans: "The cat ran across the busy road.", exp: "'across' = băng qua đường." },
+        { words: ["See", "you", "next", "Monday", "morning!"], ans: "See you next Monday morning!", exp: "Không dùng giới từ trước 'next'." }
+    ];
+
+    const rewriteData = [
+        { q: "We went to school on foot.", hint: "→ We walked ...", ans: ["We walked to school.", "We walked to school"], exp: "'go on foot' = 'walk'." },
+        { q: "He went to Hanoi by train.", hint: "→ He took ...", ans: ["He took a train to Hanoi.", "He took the train to Hanoi."], exp: "'go by train' = 'take a/the train'." },
+        { q: "My sister likes painting very much.", hint: "→ My sister is interested ...", ans: ["My sister is interested in painting.", "My sister is interested in painting"], exp: "'like' ⇔ 'be interested in'." },
+        { q: "Lan plays badminton very well.", hint: "→ Lan is good ...", ans: ["Lan is good at playing badminton.", "Lan is good at badminton."], exp: "'play ... well' ⇔ 'be good at (playing) ...'." },
+        { q: "She started living here in 2020.", hint: "→ She has lived here ...", ans: ["She has lived here since 2020.", "She has lived here since 2020"], exp: "'in 2020' chuyển sang HTHT với 'since 2020'." },
+        { q: "The bank is in front of the post office.", hint: "→ The post office is ...", ans: ["The post office is behind the bank.", "The post office is behind the bank"], exp: "Đảo vị trí: 'in front of' ⇔ 'behind'." },
+        { q: "The supermarket is on the right of the café.", hint: "→ The café is ...", ans: ["The café is on the left of the supermarket.", "The cafe is on the left of the supermarket."], exp: "Đảo vị trí: 'on the right of' ⇔ 'on the left of'." },
+        { q: "I cut the paper using a pair of scissors.", hint: "→ I cut the paper ...", ans: ["I cut the paper with a pair of scissors.", "I cut the paper with scissors."], exp: "Dùng 'with' để thay cho 'using' khi nói về dụng cụ." },
+        { q: "He left the house and didn't take an umbrella.", hint: "→ He left the house ...", ans: ["He left the house without an umbrella.", "He left the house without his umbrella."], exp: "'didn't take' ⇔ 'without'." },
+        { q: "She got to the airport at 5 a.m.", hint: "→ She arrived ...", ans: ["She arrived at the airport at 5 a.m.", "She arrived at the airport at 5 a.m"], exp: "'get to' ⇔ 'arrive at' (địa điểm cụ thể)." }
+    ];
+
+    const transData = [
+        { q: "Tôi thường thức dậy lúc 6 giờ sáng.", ans: ["I usually get up at 6 a.m.", "I usually get up at 6 o'clock in the morning."], exp: "'at' + giờ cụ thể." },
+        { q: "Cuộc họp diễn ra vào chiều thứ Sáu.", ans: ["The meeting is on Friday afternoon.", "The meeting takes place on Friday afternoon."], exp: "'on' + buổi trong ngày cụ thể." },
+        { q: "Quyển sách nằm trên kệ.", ans: ["The book is on the shelf.", "The book is on the bookshelf."], exp: "'on the shelf' (bề mặt)." },
+        { words: [], q: "Anh ấy sống trong một thị trấn nhỏ.", ans: ["He lives in a small town.", "He lives in a little town."], exp: "'in' + thị trấn/thành phố." },
+        { q: "Con mèo đang ở dưới gầm bàn.", ans: ["The cat is under the table.", "The cat is underneath the table."], exp: "'under the table'." },
+        { q: "Chúng tôi đi du lịch bằng tàu hỏa.", ans: ["We travelled by train.", "We traveled by train.", "We travel by train."], exp: "'by train' (không dùng 'the')." },
+        { q: "Cô ấy rất giỏi tiếng Anh.", ans: ["She is very good at English.", "She is good at English."], exp: "'good at' + môn học." },
+        { q: "Tôi quan tâm đến việc học ngoại ngữ mới.", ans: ["I am interested in learning new languages.", "I'm interested in learning a new language."], exp: "'interested in' + V-ing." },
+        { q: "Anh ấy đã đi ra ngoài mà không mặc áo khoác.", ans: ["He went out without a coat.", "He went out without a jacket."], exp: "'without' = không có/không mang theo." },
+        { q: "Hẹn gặp bạn vào thứ Hai tuần sau.", ans: ["See you next Monday.", "See you next Monday!"], exp: "Không dùng giới từ trước 'next'." }
+    ];
+
+    // ===== STATE =====
+    let state = { mcq: [], fill: [], order: [], rewrite: [], trans: [] };
+    let orderSelected = {};
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
         }
+        return a;
+    }
 
-        // Lắng nghe sự kiện change trên các radio để cập nhật thanh tiến trình
-        document.querySelectorAll('#quizForm input[type="radio"]').forEach(input => {
-            input.addEventListener('change', updateProgress);
+    function normalize(str) {
+        return str.toLowerCase().trim().replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ');
+    }
+
+    function openTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+        if (btn) btn.classList.add('active');
+    }
+
+    // ===== RENDER FUNCTIONS =====
+    function renderMCQ() {
+        const container = document.getElementById('list_mcq');
+        const letters = ['A', 'B', 'C', 'D'];
+        container.innerHTML = state.mcq.map((item, idx) => `
+            <div class="question-item" id="mcq_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q}</div>
+                <div class="options-grid">
+                    ${item.shuffledOpts.map((opt, oi) => `
+                        <label class="option-label" id="mcq_q_${idx}_opt_${oi}">
+                            <input type="radio" name="mcq_${idx}" value="${opt.origIdx}">
+                            <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="mcq_exp_${idx}">💡 ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_mcq').textContent = `Điểm: 0 / ${state.mcq.length}`;
+        document.getElementById('banner_mcq').style.display = 'none';
+    }
+
+    function renderFill() {
+        const container = document.getElementById('list_fill');
+        container.innerHTML = state.fill.map((item, idx) => `
+            <div class="question-item" id="fill_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q}</div>
+                <input type="text" class="text-input" id="fill_inp_${idx}" placeholder="Nhập giới từ thích hợp...">
+                <div class="explanation" id="fill_exp_${idx}">✅ Đáp án: <strong>${item.ans[0]}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_fill').textContent = `Điểm: 0 / ${state.fill.length}`;
+        document.getElementById('banner_fill').style.display = 'none';
+    }
+
+    function renderOrder() {
+        const container = document.getElementById('list_order');
+        container.innerHTML = state.order.map((item, idx) => `
+            <div class="question-item" id="order_q_${idx}">
+                <div class="question-text">${idx + 1}. Sắp xếp các từ sau thành câu hoàn chỉnh:</div>
+                <div class="answer-zone empty" id="order_ans_${idx}"></div>
+                <div class="bank-zone" id="order_bank_${idx}">
+                    ${item.shuffledWords.map((w, wi) => `
+                        <span class="chip" id="order_chip_${idx}_${wi}" onclick="toggleWord(${idx}, ${wi})">${w}</span>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="order_exp_${idx}">✅ Đáp án: <strong>${item.ans}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_order').textContent = `Điểm: 0 / ${state.order.length}`;
+        document.getElementById('banner_order').style.display = 'none';
+    }
+
+    function toggleWord(qIdx, wIdx) {
+        if (!orderSelected[qIdx]) orderSelected[qIdx] = [];
+        const pos = orderSelected[qIdx].indexOf(wIdx);
+        if (pos === -1) {
+            orderSelected[qIdx].push(wIdx);
+        } else {
+            orderSelected[qIdx].splice(pos, 1);
+        }
+        updateOrderUI(qIdx);
+    }
+
+    function updateOrderUI(qIdx) {
+        const ansZone = document.getElementById(`order_ans_${qIdx}`);
+        const item = state.order[qIdx];
+        const sel = orderSelected[qIdx] || [];
+        if (sel.length === 0) {
+            ansZone.classList.add('empty');
+            ansZone.innerHTML = '';
+        } else {
+            ansZone.classList.remove('empty');
+            ansZone.innerHTML = sel.map(wi => `
+                <span class="chip" onclick="toggleWord(${qIdx}, ${wi})">${item.shuffledWords[wi]}</span>
+            `).join('');
+        }
+        item.shuffledWords.forEach((_, wi) => {
+            const chip = document.getElementById(`order_chip_${qIdx}_${wi}`);
+            if (chip) chip.classList.toggle('selected', sel.includes(wi));
         });
+    }
 
-        // Bộ lọc
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                const filter = this.dataset.filter;
-                const questions = document.querySelectorAll('#quizForm .question');
-                questions.forEach(q => {
-                    if (filter === 'all' || q.dataset.tag === filter) {
-                        q.style.display = 'block';
-                    } else {
-                        q.style.display = 'none';
-                    }
-                });
+    function renderRewrite() {
+        const container = document.getElementById('list_rewrite');
+        container.innerHTML = state.rewrite.map((item, idx) => `
+            <div class="question-item" id="rewrite_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q} <span class="hint-tag">${item.hint}</span></div>
+                <input type="text" class="text-input" id="rewrite_inp_${idx}" placeholder="Viết lại câu hoàn chỉnh...">
+                <div class="explanation" id="rewrite_exp_${idx}">✅ Đáp án: <strong>${item.ans[0]}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_rewrite').textContent = `Điểm: 0 / ${state.rewrite.length}`;
+        document.getElementById('banner_rewrite').style.display = 'none';
+    }
+
+    function renderTrans() {
+        const container = document.getElementById('list_trans');
+        container.innerHTML = state.trans.map((item, idx) => `
+            <div class="question-item" id="trans_q_${idx}">
+                <div class="question-text">${idx + 1}. ${item.q}</div>
+                <input type="text" class="text-input" id="trans_inp_${idx}" placeholder="Dịch sang tiếng Anh...">
+                <div class="explanation" id="trans_exp_${idx}">✅ Đáp án gợi ý: <strong>${item.ans[0]}</strong> — ${item.exp}</div>
+            </div>
+        `).join('');
+        document.getElementById('score_trans').textContent = `Điểm: 0 / ${state.trans.length}`;
+        document.getElementById('banner_trans').style.display = 'none';
+    }
+
+    // ===== CHECK FUNCTIONS =====
+    function showBanner(id, score, total) {
+        const pct = Math.round(score / total * 100);
+        let msg = pct === 100 ? '🏆 Xuất sắc! Bạn đạt điểm tuyệt đối!' :
+                  pct >= 80 ? '🌟 Rất tốt! Bạn nắm vững kiến thức bài 11!' :
+                  pct >= 60 ? '📖 Khá ổn! Xem lại giải thích các câu sai nhé!' :
+                  '💪 Đừng nản! Ôn lại lý thuyết và bấm Làm lại nhé!';
+        const b = document.getElementById(id);
+        b.style.display = 'block';
+        b.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng (${pct}%). ${msg}`;
+    }
+
+    function checkMCQ() {
+        let score = 0;
+        state.mcq.forEach((item, idx) => {
+            const box = document.getElementById(`mcq_q_${idx}`);
+            const exp = document.getElementById(`mcq_exp_${idx}`);
+            const selected = document.querySelector(`input[name="mcq_${idx}"]:checked`);
+            box.classList.remove('q-correct', 'q-incorrect');
+            item.shuffledOpts.forEach((_, oi) => {
+                document.getElementById(`mcq_q_${idx}_opt_${oi}`).classList.remove('opt-correct', 'opt-incorrect');
             });
-        });
-
-        // Hàm chấm quiz
-        function checkQuiz() {
-            const questions = document.querySelectorAll('#quizForm .question');
-            let score = 0;
-            let allAnswered = true;
-
-            questions.forEach((q, idx) => {
-                const correctVal = q.getAttribute('data-correct');
-                const selected = q.querySelector(`input[name="q${idx+1}"]:checked`);
-                const explanationDiv = q.querySelector('.explanation');
-                const labels = q.querySelectorAll('.option-label');
-
-                labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-                if (explanationDiv) explanationDiv.style.display = 'block';
-
-                if (selected) {
-                    const userVal = selected.value;
-                    if (userVal === correctVal) {
-                        score++;
-                        selected.parentElement.classList.add('correct');
-                    } else {
-                        allAnswered = false;
-                        selected.parentElement.classList.add('incorrect');
-                        labels.forEach(label => {
-                            if (label.querySelector('input').value === correctVal) {
-                                label.classList.add('correct');
-                            }
-                        });
-                    }
-                } else {
-                    allAnswered = false;
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
+            item.shuffledOpts.forEach((opt, oi) => {
+                if (opt.origIdx === item.ans) {
+                    document.getElementById(`mcq_q_${idx}_opt_${oi}`).classList.add('opt-correct');
                 }
             });
-
-            const resultDiv = document.getElementById('quizResult');
-            resultDiv.style.display = 'block';
-            const total = questions.length;
-            let message = '';
-
-            if (!allAnswered) {
-                message = '⚠️ Bạn chưa trả lời tất cả câu hỏi. Hãy hoàn thành bài tập nhé!';
-            } else if (score === total) {
-                message = '🏆 Siêu hạng! Bạn đã nắm vững giới từ!';
-            } else if (score >= 24) {
-                message = '🌟 Rất tốt! Bạn đã hiểu rõ về giới từ!';
-            } else if (score >= 18) {
-                message = '📖 Khá ổn! Hãy xem lại phần lý thuyết để củng cố!';
+            if (selected) {
+                const chosenOrig = parseInt(selected.value);
+                if (chosenOrig === item.ans) {
+                    score++;
+                    box.classList.add('q-correct');
+                } else {
+                    box.classList.add('q-incorrect');
+                    const wrongIdx = item.shuffledOpts.findIndex(o => o.origIdx === chosenOrig);
+                    if (wrongIdx !== -1) {
+                        document.getElementById(`mcq_q_${idx}_opt_${wrongIdx}`).classList.add('opt-incorrect');
+                    }
+                }
             } else {
-                message = '💪 Đừng nản! Hãy xem kỹ lý thuyết và làm lại nhé!';
+                box.classList.add('q-incorrect');
             }
-            resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng. ${message}`;
-            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-    </script>
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_mcq').textContent = `Điểm: ${score} / ${state.mcq.length}`;
+        showBanner('banner_mcq', score, state.mcq.length);
+    }
 
+    function checkFill() {
+        let score = 0;
+        state.fill.forEach((item, idx) => {
+            const inp = document.getElementById(`fill_inp_${idx}`);
+            const box = document.getElementById(`fill_q_${idx}`);
+            const exp = document.getElementById(`fill_exp_${idx}`);
+            const val = normalize(inp.value);
+            const ok = item.ans.some(a => normalize(a) === val);
+            inp.classList.remove('input-correct', 'input-incorrect');
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                inp.classList.add('input-correct');
+                box.classList.add('q-correct');
+            } else {
+                inp.classList.add('input-incorrect');
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_fill').textContent = `Điểm: ${score} / ${state.fill.length}`;
+        showBanner('banner_fill', score, state.fill.length);
+    }
+
+    function checkOrder() {
+        let score = 0;
+        state.order.forEach((item, idx) => {
+            const box = document.getElementById(`order_q_${idx}`);
+            const exp = document.getElementById(`order_exp_${idx}`);
+            const sel = orderSelected[idx] || [];
+            const userSentence = sel.map(wi => item.shuffledWords[wi]).join(' ');
+            const ok = normalize(userSentence) === normalize(item.ans);
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                box.classList.add('q-correct');
+            } else {
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_order').textContent = `Điểm: ${score} / ${state.order.length}`;
+        showBanner('banner_order', score, state.order.length);
+    }
+
+    function checkRewrite() {
+        let score = 0;
+        state.rewrite.forEach((item, idx) => {
+            const inp = document.getElementById(`rewrite_inp_${idx}`);
+            const box = document.getElementById(`rewrite_q_${idx}`);
+            const exp = document.getElementById(`rewrite_exp_${idx}`);
+            const val = normalize(inp.value);
+            const ok = item.ans.some(a => normalize(a) === val);
+            inp.classList.remove('input-correct', 'input-incorrect');
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                inp.classList.add('input-correct');
+                box.classList.add('q-correct');
+            } else {
+                inp.classList.add('input-incorrect');
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_rewrite').textContent = `Điểm: ${score} / ${state.rewrite.length}`;
+        showBanner('banner_rewrite', score, state.rewrite.length);
+    }
+
+    function checkTrans() {
+        let score = 0;
+        state.trans.forEach((item, idx) => {
+            const inp = document.getElementById(`trans_inp_${idx}`);
+            const box = document.getElementById(`trans_q_${idx}`);
+            const exp = document.getElementById(`trans_exp_${idx}`);
+            const val = normalize(inp.value);
+            const ok = item.ans.some(a => normalize(a) === val);
+            inp.classList.remove('input-correct', 'input-incorrect');
+            box.classList.remove('q-correct', 'q-incorrect');
+            if (ok) {
+                score++;
+                inp.classList.add('input-correct');
+                box.classList.add('q-correct');
+            } else {
+                inp.classList.add('input-incorrect');
+                box.classList.add('q-incorrect');
+            }
+            exp.style.display = 'block';
+        });
+        document.getElementById('score_trans').textContent = `Điểm: ${score} / ${state.trans.length}`;
+        showBanner('banner_trans', score, state.trans.length);
+    }
+
+    // ===== INIT / RETRY =====
+    function retryTab(tab) {
+        if (tab === 'mcq') {
+            state.mcq = shuffle(mcqData).map(item => ({
+                ...item,
+                shuffledOpts: shuffle(item.opts.map((text, origIdx) => ({ text, origIdx })))
+            }));
+            renderMCQ();
+        } else if (tab === 'fill') {
+            state.fill = shuffle(fillData);
+            renderFill();
+        } else if (tab === 'order') {
+            orderSelected = {};
+            state.order = shuffle(orderData).map(item => ({
+                ...item,
+                shuffledWords: shuffle(item.words)
+            }));
+            renderOrder();
+        } else if (tab === 'rewrite') {
+            state.rewrite = shuffle(rewriteData);
+            renderRewrite();
+        } else if (tab === 'trans') {
+            state.trans = shuffle(transData);
+            renderTrans();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        retryTab('mcq');
+        retryTab('fill');
+        retryTab('order');
+        retryTab('rewrite');
+        retryTab('trans');
+    });
+</script>
 </body>
 </html>
