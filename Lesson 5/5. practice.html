@@ -3,527 +3,963 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>⚡ Bài tập tổng hợp | Present Perfect & Past Simple + Viết lại câu</title>
+    <title>Bài 5: Luyện tập Hiện tại hoàn thành &amp; Quá khứ đơn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --gradient-start: #667eea;
-            --gradient-end: #764ba2;
-            --primary: #2c3e50;
-            --secondary: #2980b9;
-            --success: #2ecc71;
-            --warning: #f1c40f;
-            --danger: #e74c3c;
-            --light: #f8f9fa;
-        }
-
         body {
-            font-family: 'Segoe UI', system-ui, 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            margin: 0;
-            padding: 0;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #eef1ff 0%, #f5f0ff 50%, #f8fafc 100%);
+            color: #2d3748;
         }
-
-        /* Thanh điều hướng */
-        .master-nav {
-            background: rgba(255,255,255,0.12);
-            backdrop-filter: blur(10px);
-            padding: 0.8rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
+        /* Thanh cuộn nhẹ nhàng */
+        ::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
         }
-
-        .nav-home {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255,255,255,0.2);
-            padding: 8px 22px;
-            border-radius: 50px;
-            text-decoration: none;
-            color: white;
-            font-weight: 600;
-            transition: 0.2s;
+        ::-webkit-scrollbar-track {
+            background: #eef1ff;
+            border-radius: 10px;
         }
-
-        .nav-home:hover {
-            background: white;
-            color: #667eea;
-            transform: translateY(-2px);
+        ::-webkit-scrollbar-thumb {
+            background: #b8c0f0;
+            border-radius: 10px;
         }
-
-        .nav-theory {
-            background: linear-gradient(135deg, #f39c12, #e67e22);
-            padding: 8px 26px;
-            border-radius: 50px;
-            text-decoration: none;
-            color: white;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        /* Hiệu ứng chuyển tab mượt mà */
+        .tab-panel {
+            animation: fadeIn 0.25s ease;
         }
-
-        .nav-theory:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #e67e22, #d35400);
-        }
-
-        .header-title {
-            text-align: center;
-            padding: 1.8rem 1rem 0.5rem;
-        }
-
-        .header-title h1 {
-            font-size: 2rem;
-            color: white;
-            text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
-        }
-
-        .container {
-            max-width: 1300px;
-            margin: 1.5rem auto;
-            padding: 0 1.2rem;
-        }
-
-        /* TABS */
-        .tabs {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(4px);
-            border: none;
-            padding: 12px 28px;
-            border-radius: 60px;
-            font-weight: bold;
-            font-size: 1rem;
-            color: white;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .tab-btn.active {
-            background: white;
-            color: var(--secondary);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px);}
-            to { opacity: 1; transform: translateY(0);}
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Quiz card style */
-        .quiz-panel {
-            background: white;
-            border-radius: 32px;
-            padding: 2rem;
-            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+        .chip-btn {
+            transition: all 0.15s ease;
         }
-
-        .section-badge {
-            background: #eef2ff;
-            display: inline-block;
-            padding: 6px 20px;
-            border-radius: 40px;
-            color: #2c3e50;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-
-        .question {
-            background: #fafcff;
-            border-radius: 24px;
-            padding: 1.2rem;
-            margin-bottom: 1.2rem;
-            border: 1px solid #eef2ff;
-            transition: all 0.2s;
-        }
-
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 12px;
-            color: #1e293b;
-        }
-
-        .options-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 10px;
-        }
-
-        .opt-label {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: #f1f5f9;
-            padding: 10px 16px;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
-        }
-
-        .opt-label:hover {
-            background: #e2e8f0;
-        }
-
-        .opt-label input {
-            margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
-        }
-
-        .correct {
-            background: #d4edda !important;
-            border-color: var(--success) !important;
-        }
-
-        .incorrect {
-            background: #f8d7da !important;
-            border-color: var(--danger) !important;
-        }
-
-        .explanation {
-            margin-top: 12px;
-            padding: 10px 14px;
-            background: #fff3e0;
-            border-left: 4px solid var(--warning);
-            border-radius: 16px;
-            font-size: 0.85rem;
-            display: none;
-        }
-
-        .submit-group {
-            display: flex;
-            justify-content: center;
-            margin: 2rem 0 1rem;
-        }
-
-        .submit-btn {
-            background: linear-gradient(135deg, #2ecc71, #27ae60);
-            padding: 14px 38px;
-            border: none;
-            border-radius: 60px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: white;
-            cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-        }
-
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #27ae60, #1e8449);
-        }
-
-        .result-score {
-            text-align: center;
-            font-size: 1.2rem;
-            background: #eef2ff;
-            padding: 12px;
-            border-radius: 60px;
-            margin-top: 20px;
-            display: none;
-            font-weight: bold;
-        }
-
-        footer {
-            text-align: center;
-            color: rgba(255,255,255,0.8);
-            padding: 1.8rem;
-            font-size: 0.85rem;
-        }
-
-        @media (max-width: 650px) {
-            .master-nav {
-                padding: 0.8rem 1rem;
-            }
-            .quiz-panel {
-                padding: 1rem;
-            }
+        .chip-btn:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen py-5 px-3 sm:px-6">
+    <!-- Container chính bo tròn 24px-32px, đổ bóng dịu -->
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-[0_12px_36px_-10px_rgba(90,103,216,0.14)] border border-[#e2e8f0] overflow-hidden">
 
-<div class="master-nav">
-    <a href="../index.html" class="nav-home">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/></svg>
-        🏠 Về trang chủ
-    </a>
-    <div class="header-title" style="padding:0;">
-        <h1 style="font-size:1.3rem; margin:0;">📚 60 câu luyện tập: HTHT & QKĐ + Viết lại câu</h1>
-    </div>
-    <a href="./5. present perfect and past simple.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-</div>
+        <!-- Thanh điều hướng trên cùng -->
+        <nav class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-[#f8fafc] border-b border-[#e9edf2]">
+            <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#7c8cf0] to-[#9b89c8] hover:opacity-95 text-white font-semibold text-sm transition shadow-sm">
+                🏠 ← Về trang chủ
+            </a>
+            <a href="./5. present perfect and past simple.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#52a373] hover:bg-[#3f8f60] text-white font-semibold text-sm transition shadow-sm">
+                📖 Xem lý thuyết →
+            </a>
+        </nav>
 
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('tab1')">📝 1. Phân biệt thì (30 câu)</button>
-        <button class="tab-btn" onclick="switchTab('tab2')">✍️ 2: Viết lại câu (30 câu)</button>
-    </div>
+        <!-- Header: Tiêu đề & Hộp điểm tổng -->
+        <header class="px-5 sm:px-8 pt-6 pb-5 bg-gradient-to-r from-[#f4f5ff] via-[#f8f6ff] to-[#f4f5ff] border-b border-[#e2e8f0]">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#eeedfe] text-[#3c3489] text-xs font-bold mb-2 border border-[#dcd9fb]">
+                        🌸 Ms.Nhi's English Class
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-bold text-[#1a202c] leading-snug">
+                        Bài 5: Luyện tập <span class="text-[#5a67d8]">Hiện tại hoàn thành &amp; Quá khứ đơn</span>
+                    </h1>
+                    <p class="text-sm text-[#4a5568] mt-1">
+                        Ms.Nhi's English Class &bull; 5 dạng bài tập tương tác &bull; 55 câu hỏi
+                    </p>
+                </div>
 
-    <!-- TAB 1: 30 câu phân biệt thì (Hiện tại đơn, HTHT, QKĐ) -->
-    <div id="tab1" class="tab-content active">
-        <div class="quiz-panel">
-            <div class="section-badge">🎯 Thì hiện tại đơn / hiện tại hoàn thành / quá khứ đơn</div>
-            <form id="formTab1">
-                <!-- 30 câu được tạo động bằng JS để dễ bảo trì, nhưng sẽ hiển thị đầy đủ -->
-            </form>
-            <div class="submit-group">
-                <button type="button" class="submit-btn" onclick="checkTab1()">✅ Nộp bài & Xem đáp án</button>
+                <!-- Hộp hiển thị tổng điểm 5 tab -->
+                <div class="flex-shrink-0 bg-white border border-[#e2e8f0] rounded-2xl px-5 py-3 shadow-sm text-center min-w-[170px]">
+                    <div class="text-xs font-semibold text-[#64748b] uppercase tracking-wider">Tổng điểm 5 tab</div>
+                    <div class="text-2xl font-bold text-[#5a67d8] mt-0.5" id="globalScore">0 / 55</div>
+                    <div class="w-full bg-[#eeedfe] h-2 rounded-full mt-2 overflow-hidden">
+                        <div id="globalProgressBar" class="bg-[#5a67d8] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
             </div>
-            <div id="resultTab1" class="result-score"></div>
-        </div>
-    </div>
+        </header>
 
-    <!-- TAB 2: 30 câu viết lại câu giữa HTHT và QKĐ -->
-    <div id="tab2" class="tab-content">
-        <div class="quiz-panel">
-            <div class="section-badge">🔄 Viết lại câu: Hiện tại hoàn thành ⇔ Quá khứ đơn (cuối câu phải có dấu chấm câu)</div>
-            <form id="formTab2">
-                <!-- 30 câu rewrite -->
-            </form>
-            <div class="submit-group">
-                <button type="button" class="submit-btn" onclick="checkTab2()">📌 Nộp bài & Xem kết quả</button>
+        <!-- Thanh Tab điều hướng 5 dạng bài tập -->
+        <div class="px-4 sm:px-7 pt-5 bg-white">
+            <div class="flex overflow-x-auto gap-2 pb-2" id="tabsBar">
+                <button onclick="switchTab('mcq')" id="tabBtn-mcq" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    1. Trắc nghiệm (12 câu)
+                </button>
+                <button onclick="switchTab('fill')" id="tabBtn-fill" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    2. Điền vào chỗ trống (12 câu)
+                </button>
+                <button onclick="switchTab('order')" id="tabBtn-order" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    3. Sắp xếp câu (11 câu)
+                </button>
+                <button onclick="switchTab('transform')" id="tabBtn-transform" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    4. Viết lại câu (10 câu)
+                </button>
+                <button onclick="switchTab('translate')" id="tabBtn-translate" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    5. Dịch Việt - Anh (10 câu)
+                </button>
             </div>
-            <div id="resultTab2" class="result-score"></div>
         </div>
+
+        <!-- Khu vực nội dung các Tab -->
+        <main class="p-4 sm:p-7" id="tabsContent">
+            <!-- Nội dung sẽ được render bằng JS -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-5 px-4 bg-[#f8fafc] border-t border-[#e9edf2] text-sm font-semibold text-[#64748b]">
+            ✨ Ms.Nhi's English Class — Anh ngữ Quỳnh Nhi ✨
+        </footer>
     </div>
-</div>
 
-<footer>💡 Mẹo: Không có mẹo gì đâu, học thật kĩ ngữ pháp trước khi làm bài nhé!</footer>
+    <script>
+        // ============================================================
+        // HÀM TIỆN ÍCH (XÁO TRỘN & CHUẨN HÓA CHUỖI ĐỂ CHẤM LINH HOẠT)
+        // ============================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
 
-<script>
-    // ---------- DATA CÂU TAB1 (30 câu: đa dạng khẳng định, phủ định, nghi vấn) ----------
-    const questionsTab1 = [
-        { text: "1. She _______ (work) as a teacher since 2018.", options: ["works", "has worked", "worked"], correct: "has worked", explain: "since 2018 → Hành động kéo dài đến hiện tại → HTHT."},
-        { text: "2. I _______ (not / see) that movie yet.", options: ["didn't see", "haven't seen", "don't see"], correct: "haven't seen", explain: "yet → dấu hiệu hiện tại hoàn thành phủ định."},
-        { text: "3. They _______ (visit) Paris last summer.", options: ["have visited", "visited", "visit"], correct: "visited", explain: "last summer → thời gian xác định trong quá khứ."},
-        { text: "4. _______ you ever _______ (be) to Japan?", options: ["Did / be", "Have / been", "Were / been"], correct: "Have / been", explain: "ever → trải nghiệm → HTHT."},
-        { text: "5. My father _______ (not / drink) coffee yesterday morning.", options: ["didn't drink", "hasn't drunk", "doesn't drink"], correct: "didn't drink", explain: "yesterday morning → quá khứ đơn phủ định."},
-        { text: "6. Water _______ (boil) at 100 degrees Celsius.", options: ["boils", "has boiled", "boiled"], correct: "boils", explain: "sự thật hiển nhiên → hiện tại đơn."},
-        { text: "7. We _______ (already / finish) our homework.", options: ["already finished", "have already finished", "did already finish"], correct: "have already finished", explain: "already → HTHT."},
-        { text: "8. He _______ (live) in London for two years, but now he lives in Manchester.", options: ["has lived", "lived", "has been living"], correct: "lived", explain: "hành động đã kết thúc trong quá khứ (now he lives in Manchester) → QKĐ."},
-        { text: "9. _______ she _______ (call) you yesterday?", options: ["Did / call", "Has / called", "Does / call"], correct: "Did / call", explain: "yesterday → câu hỏi QKĐ."},
-        { text: "10. He _______ (break) his leg, so he can't walk now.", options: ["broke", "has broken", "breaks"], correct: "has broken", explain: "kết quả ảnh hưởng hiện tại → HTHT."},
-        { text: "11. Tom _______ (play) football every Sunday.", options: ["plays", "has played", "played"], correct: "plays", explain: "every Sunday → thói quen hiện tại đơn."},
-        { text: "12. I _______ (not / eat) anything since breakfast.", options: ["didn't eat", "haven't eaten", "don't eat"], correct: "haven't eaten", explain: "since breakfast → HTHT phủ định."},
-        { text: "13. When _______ you _______ (buy) this car?", options: ["have / bought", "did / buy", "do / buy"], correct: "did / buy", explain: "when + thời điểm xác định → QKĐ."},
-        { text: "14. The class _______ (already / start) when I arrived.", options: ["already started", "has already started", "had started"], correct: "has already started", explain: "already → HTHT."},
-        { text: "15. They _______ (build) this bridge in 1999.", options: ["have built", "built", "build"], correct: "built", explain: "in 1999 → quá khứ xác định."},
-        { text: "16. How long _______ you _______ (know) your best friend?", options: ["have / known", "did / know", "do / know"], correct: "have / known", explain: "How long + HTHT chỉ khoảng thời gian đến hiện tại."},
-        { text: "17. My sister _______ (not / like) spicy food when she was young.", options: ["hasn't liked", "didn't like", "doesn't like"], correct: "didn't like", explain: "when she was young → QKĐ."},
-        { text: "18. The train _______ (just / leave). We have to wait.", options: ["just left", "has just left", "was just leaving"], correct: "has just left", explain: "just → HTHT, ảnh hưởng hiện tại."},
-        { text: "19. She often _______ (read) books before bedtime.", options: ["reads", "has read", "read"], correct: "reads", explain: "often → hiện tại đơn thói quen."},
-        { text: "20. _______ you _______ (finish) your report yet?", options: ["Did / finish", "Have / finished", "Do / finish"], correct: "Have / finished", explain: "yet → câu hỏi HTHT."},
-        { text: "21. I _______ (never / be) to a safari park.", options: ["never went", "have never been", "never go"], correct: "have never been", explain: "never → trải nghiệm, HTHT."},
-        { text: "22. He _______ (phone) me three times last week.", options: ["has phoned", "phoned", "phones"], correct: "phoned", explain: "last week → QKĐ."},
-        { text: "23. Where _______ you _______ (go) last night?", options: ["have / gone", "did / go", "do / go"], correct: "did / go", explain: "last night → QKĐ."},
-        { text: "24. She _______ (not / see) him since they graduated.", options: ["didn't see", "hasn't seen", "doesn't see"], correct: "hasn't seen", explain: "since they graduated → HTHT."},
-        { text: "25. They _______ (live) in this town for their whole life.", options: ["have lived", "lived", "live"], correct: "have lived", explain: "for their whole life → tiếp diễn đến nay."},
-        { text: "26. I _______ (lose) my keys! I can't find them anywhere.", options: ["lost", "have lost", "lose"], correct: "have lost", explain: "kết quả ở hiện tại → HTHT."},
-        { text: "27. We _______ (have) a great time at the party yesterday.", options: ["have had", "had", "have"], correct: "had", explain: "yesterday → QKĐ."},
-        { text: "28. The baby _______ (sleep) for ten hours every night.", options: ["sleeps", "has slept", "slept"], correct: "sleeps", explain: "every night → hiện tại đơn."},
-        { text: "29. _______ you ever _______ (try) Vietnamese Pho?", options: ["Did / try", "Have / tried", "Do / try"], correct: "Have / tried", explain: "ever → HTHT hỏi trải nghiệm."},
-        { text: "30. He _______ (not / do) his homework yet, so the teacher is angry.", options: ["didn't do", "hasn't done", "doesn't do"], correct: "hasn't done", explain: "yet + kết quả hiện tại → HTHT phủ định."}
-    ];
+        function normalizeText(str) {
+            return (str || '')
+                .toLowerCase()
+                .replace(/’/g, "'")
+                .replace(/\s+/g, ' ')
+                .replace(/\s+([?.!,])/g, '$1')
+                .trim();
+        }
 
-    // ---------- DATA TAB2: 30 câu viết lại câu HTHT <-> QKĐ ----------
-    const rewriteQuestions = [
-        { text: "1. The last time I saw her was two years ago.", correct: "I haven't seen her for two years.", explain: "The last time + QKĐ → haven't + V3/ed + for time."},
-        { text: "2. She has never visited Ha Long Bay before.", correct: "This is the first time she has visited Ha Long Bay.", explain: "never ... before ↔ This is the first time + HTHT."},
-        { text: "3. I started learning English 5 years ago.", correct: "I have learned English for 5 years.", explain: "started + ago → HTHT + for."},
-        { text: "4. How long have you studied French?", correct: "When did you start studying French?", explain: "How long + HTHT ↔ When + did + start + V-ing."},
-        { text: "5. We haven't met each other for a long time.", correct: "It's a long time since we last met each other.", explain: "haven't + for ↔ It's + time + since + S + last + V2."},
-        { text: "6. He has worked for this company since 2015.", correct: "He started working for this company in 2015.", explain: "has worked since + mốc ↔ started + V-ing + in/ago."},
-        { text: "7. I last played tennis in March.", correct: "I haven't played tennis since March.", explain: "last + V2 + in + mốc ↔ haven't + V3/ed + since."},
-        { text: "8. They have never eaten sushi before.", correct: "This is the first time they have eaten sushi.", explain: "never ... before ↔ first time + HTHT."},
-        { text: "9. When did she buy this dress?", correct: "How long has she had this dress?", explain: "When + did + buy ↔ How long + have + had (trạng thái)."},
-        { text: "10. It's two years since I went to the cinema.", correct: "I haven't gone to the cinema for two years.", explain: "It's + time + since + QKĐ ↔ haven't + V3/ed + for time."},
-        { text: "11. She began teaching at this school in 2010.", correct: "She has taught at this school since 2010.", explain: "began + in 2010 ↔ has + V3/ed + since."},
-        { text: "12. I have never seen such a beautiful sunset.", correct: "This is the most beautiful sunset I have ever seen.", explain: "never seen such ... ↔ This is the most ... S + have ever seen."},
-        { text: "13. The last time we had a barbecue was last summer.", correct: "We haven't had a barbecue since last summer.", explain: "last time + was + last summer ↔ haven't + V3/ed + since."},
-        { text: "14. How long have you owned this laptop?", correct: "When did you buy this laptop?", explain: "How long have you owned ↔ When did you buy (động từ chuyển đổi)."},
-        { text: "15. It's ages since I ate Korean food.", correct: "I haven't eaten Korean food for ages.", explain: "It's ages since ↔ haven't + V3/ed + for ages."},
-        { text: "16. He moved to this city ten months ago.", correct: "He has lived in this city for ten months.", explain: "moved to + ago → has lived + for."},
-        { text: "17. This is my first time flying on a plane.", correct: "I have never flown on a plane before.", explain: "first time + HTHT ↔ never + V3/ed + before."},
-        { text: "18. I haven't talked to him since last Christmas.", correct: "The last time I talked to him was last Christmas.", explain: "haven't + since ↔ The last time + QKĐ + was + mốc."},
-        { text: "19. She started playing the piano when she was 6.", correct: "She has played the piano since she was 6.", explain: "started + when she was 6 ↔ has + V3/ed + since."},
-        { text: "20. They have been married for 15 years.", correct: "They got married 15 years ago.", explain: "have been married for 15 years ↔ got married + 15 years ago."},
-        { text: "21. When did your father give up smoking?", correct: "How long has your father given up smoking?", explain: "When did + give up ↔ How long has + given up (hành động bắt đầu)."},
-        { text: "22. We haven't watched that film yet.", correct: "We haven't watched that film up to now.", explain: "yet ↔ up to now (đồng nghĩa). (Đáp án mang tính minh họa: giữ nguyên cấu trúc phủ định HTHT)", correct: "We haven't watched that film up to now.", explain: "yet có thể thay bằng up to now / so far."},
-        { text: "23. It's three months since I last saw my cousin.", correct: "I haven't seen my cousin for three months.", explain: "It's + time + since ↔ haven't + V3/ed + for time."},
-        { text: "24. David last visited his grandparents on his birthday.", correct: "David hasn't visited his grandparents since his birthday.", explain: "last + V2 + on + mốc ↔ hasn't + V3/ed + since."},
-        { text: "25. She has written three novels so far.", correct: "She wrote her first novel years ago. (tùy chỉnh) -> Đáp án mẫu: She started writing novels years ago.", explain: "So far HTHT có thể chuyển về QKĐ với thời gian bắt đầu", correct: "She started writing novels years ago.", explain: "has written so far ↔ started + V-ing + years ago."},
-        { text: "26. I haven't felt this happy for a long time.", correct: "It's a long time since I felt this happy.", explain: "haven't + for + time ↔ It's + time + since + QKĐ."},
-        { text: "27. How long is it since you left school?", correct: "When did you leave school?", explain: "How long is it since + QKĐ ↔ When + did + V?"},
-        { text: "28. The last time it snowed was in January.", correct: "It hasn't snowed since January.", explain: "last time was + in January ↔ hasn't + V3/ed + since."},
-        { text: "29. We began to learn English four years ago.", correct: "We have learned English for four years.", explain: "began + ago ↔ have + V3/ed + for."},
-        { text: "30. She hasn't replied to my email yet.", correct: "She still hasn't replied to my email.", explain: "hasn't ... yet ↔ still hasn't + V3/ed (cấu trúc đồng nghĩa)", correct: "She still hasn't replied to my email.", explain: "yet có thể thay bằng still + phủ định."}
-    ];
+        function normalizeSentence(str) {
+            // Bỏ dấu câu ở cuối (. ! ?) để chấm linh hoạt khi học sinh quên dấu
+            return normalizeText(str).replace(/[.!?]+$/, '');
+        }
 
-    // Render Tab 1
-    function renderTab1() {
-        const container = document.getElementById('formTab1');
-        if (!container) return;
-        let html = '';
-        questionsTab1.forEach((q, idx) => {
-            html += `<div class="question" data-correct="${q.correct}" data-idx="${idx}">
-                        <p class="question-text">${q.text}</p>
-                        <div class="options-grid">`;
-            q.options.forEach(opt => {
-                html += `<label class="opt-label">
-                            <input type="radio" name="q1_${idx}" value="${opt}">
-                            <span>${opt}</span>
-                         </label>`;
-            });
-            html += `</div><div class="explanation">${q.explain}</div></div>`;
-        });
-        container.innerHTML = html;
-    }
+        // ============================================================
+        // DỮ LIỆU 5 TAB BÀI TẬP (TỔNG 55 CÂU - BÁM SÁT LÝ THUYẾT BÀI 5)
+        // ============================================================
 
-    // Render Tab 2 (Rewrite)
-    function renderTab2() {
-        const container = document.getElementById('formTab2');
-        if (!container) return;
-        let html = '';
-        rewriteQuestions.forEach((item, idx) => {
-            html += `<div class="question" data-correct="${item.correct}" data-idx="${idx}">
-                        <p class="question-text">✍️ ${item.text}</p>
-                        <div class="options-grid" style="grid-template-columns:1fr;">
-                            <label class="opt-label" style="border-radius:60px;">
-                                <input type="text" name="rewrite_${idx}" placeholder="Nhập câu viết lại của bạn..." style="flex:1; padding:10px; border-radius:40px; border:1px solid #ccc; outline:none;">
-                            </label>
-                        </div>
-                        <div class="explanation" style="background:#eaf7ea;">📘 Gợi ý: ${item.explain}<br><strong>✅ Đáp án tham khảo: ${item.correct}</strong></div>
-                    </div>`;
-        });
-        container.innerHTML = html;
-    }
+        // Tab 1: Trắc nghiệm (12 câu)
+        const rawMCQ = [
+            {
+                id: 'm1', tag: 'Tin mới (New info)',
+                q: '"Hannah _______ a baby! It\'s a boy." — "That\'s wonderful news!"',
+                opts: ['had', 'has had', 'was having', 'has been having'],
+                ans: 'has had',
+                exp: 'Đưa tin tức mới vừa xảy ra, còn tác động đến hiện tại → Hiện tại hoàn thành ("has had").'
+            },
+            {
+                id: 'm2', tag: 'Tin mới vs Chi tiết',
+                q: '"Ow! I\'ve burnt myself." — "How _______ that?"',
+                opts: ['did you do', 'have you done', 'do you do', 'were you doing'],
+                ans: 'did you do',
+                exp: 'Quy tắc vàng: thông báo tin mới dùng HTHT ("I\'ve burnt"), hỏi chi tiết cụ thể chuyển sang QKĐ ("did you do").'
+            },
+            {
+                id: 'm3', tag: 'Sự kiện lịch sử',
+                q: 'Who _______ the telephone?',
+                opts: ['has invented', 'was inventing', 'invented', 'invents'],
+                ans: 'invented',
+                exp: 'Sự kiện lịch sử trong quá khứ đã kết thúc hoàn toàn → dùng Quá khứ đơn ("invented").'
+            },
+            {
+                id: 'm4', tag: 'for / since / ago',
+                q: 'Paul and Lucy arrived at the airport ten minutes _______.',
+                opts: ['for', 'since', 'in', 'ago'],
+                ans: 'ago',
+                exp: '"ten minutes ago" là dấu hiệu thời gian cụ thể đã qua của Quá khứ đơn.'
+            },
+            {
+                id: 'm5', tag: 'for / since / ago',
+                q: 'It\'s two years _______ I last saw my cousin Joe.',
+                opts: ['since', 'for', 'ago', 'when'],
+                ans: 'since',
+                exp: 'Cấu trúc: "It\'s + khoảng thời gian + since + S + (last) + V2/ed".'
+            },
+            {
+                id: 'm6', tag: 'today vs yesterday',
+                q: '"Where is Lisa?" — "I don\'t know. I _______ her today."',
+                opts: ["didn't see", "haven't seen", "don't see", "wasn't seeing"],
+                ans: "haven't seen",
+                exp: '"today" là khoảng thời gian chưa kết thúc → dùng Hiện tại hoàn thành ("haven\'t seen").'
+            },
+            {
+                id: 'm7', tag: 'today vs yesterday',
+                q: 'It _______ last week. It was completely dry all week.',
+                opts: ["hasn't rained", "isn't raining", "didn't rain", "doesn't rain"],
+                ans: "didn't rain",
+                exp: '"last week" là thời gian đã khép lại hoàn toàn → dùng Quá khứ đơn ("didn\'t rain").'
+            },
+            {
+                id: 'm8', tag: 'has gone out',
+                q: '(Ngữ cảnh: Ben đi ra ngoài 10 phút trước và chưa về) — Chọn câu đúng nhất:',
+                opts: ['Ben has been out since 10 minutes.', 'Ben has been to 10 minutes ago.', 'Ben is going out for 10 minutes.', 'Ben has gone out.'],
+                ans: 'Ben has gone out.',
+                exp: '"has gone out" chỉ người đó đã đi ra ngoài và hiện tại vẫn chưa trở về.'
+            },
+            {
+                id: 'm9', tag: 'Hành động đã kết thúc',
+                q: 'Jack _______ in New York for ten years. Now he lives in Los Angeles.',
+                opts: ['lived', 'has lived', 'has been living', 'lives'],
+                ans: 'lived',
+                exp: 'Bẫy "for ten years": hiện tại Jack đã sống ở LA nên việc ở New York đã kết thúc → QKĐ ("lived").'
+            },
+            {
+                id: 'm10', tag: 'Kết quả hiện tại',
+                q: '"Is Carla here?" — "No, she _______." (Cô ấy rời đi rồi, giờ không có mặt)',
+                opts: ['left yesterday', 'has left', 'leaves', 'was leaving'],
+                ans: 'has left',
+                exp: 'Nhấn mạnh kết quả ở hiện tại (bây giờ cô ấy không có ở đây) → HTHT ("has left").'
+            },
+            {
+                id: 'm11', tag: 'Thời điểm cụ thể',
+                q: 'What time _______ work this afternoon?',
+                opts: ['have you finished', 'did you finished', 'did you finish', 'do you finish'],
+                ans: 'did you finish',
+                exp: '"What time" hỏi thời điểm cụ thể trong quá khứ → QKĐ ("did you finish").'
+            },
+            {
+                id: 'm12', tag: 'Trải nghiệm',
+                q: '_______ you ever _______ Vietnamese Pho?',
+                opts: ['Did / try', 'Do / try', 'Were / trying', 'Have / tried'],
+                ans: 'Have / tried',
+                exp: '"ever" dùng để hỏi trải nghiệm tính đến hiện tại → Hiện tại hoàn thành ("Have / tried").'
+            }
+        ];
 
-    // Kiểm tra Tab1 (30 câu trắc nghiệm)
-    function checkTab1() {
-        const questions = document.querySelectorAll('#formTab1 .question');
-        let score = 0;
-        questions.forEach((q, idx) => {
-            const correctAns = q.getAttribute('data-correct');
-            const selectedRadio = q.querySelector(`input[type="radio"]:checked`);
-            const explanationDiv = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.opt-label');
-            labels.forEach(l => l.classList.remove('correct', 'incorrect'));
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            if (selectedRadio) {
-                const userVal = selectedRadio.value;
-                if (userVal === correctAns) {
-                    score++;
-                    selectedRadio.parentElement.classList.add('correct');
+        // Tab 2: Điền vào chỗ trống (12 câu) - Chấp nhận cả dạng viết tắt và đầy đủ
+        const rawFill = [
+            {
+                id: 'f1', tag: 'HTHT (+)',
+                q: 'She ___ (work) as an English teacher since 2018.',
+                ans: ['has worked', "'s worked"],
+                hint: 'work',
+                exp: 'Có "since 2018" (hành động kéo dài đến hiện tại) → HTHT: "has worked".'
+            },
+            {
+                id: 'f2', tag: 'HTHT (−)',
+                q: 'I ___ (not / see) that famous movie yet.',
+                ans: ["haven't seen", 'have not seen'],
+                hint: 'not / see',
+                exp: 'Có "yet" → Hiện tại hoàn thành phủ định: "haven\'t seen" hoặc "have not seen".'
+            },
+            {
+                id: 'f3', tag: 'QKĐ (+)',
+                q: 'They ___ (visit) Paris with their parents last summer.',
+                ans: ['visited'],
+                hint: 'visit',
+                exp: 'Có "last summer" (thời gian xác định đã qua) → QKĐ: "visited".'
+            },
+            {
+                id: 'f4', tag: 'QKĐ (−)',
+                q: 'My father ___ (not / buy) that car yesterday morning.',
+                ans: ["didn't buy", 'did not buy'],
+                hint: 'not / buy',
+                exp: 'Có "yesterday morning" → QKĐ phủ định: "didn\'t buy" hoặc "did not buy".'
+            },
+            {
+                id: 'f5', tag: 'HTHT (+)',
+                q: 'We ___ (already / finish) our group presentation.',
+                ans: ['have already finished', "'ve already finished"],
+                hint: 'already / finish',
+                exp: 'Có "already" → HTHT: "have already finished".'
+            },
+            {
+                id: 'f6', tag: 'HTHT (−)',
+                q: 'It ___ (not / rain) here since last Monday.',
+                ans: ["hasn't rained", 'has not rained'],
+                hint: 'not / rain',
+                exp: 'Có "since last Monday" → HTHT phủ định: "hasn\'t rained" hoặc "has not rained".'
+            },
+            {
+                id: 'f7', tag: 'QKĐ (+)',
+                q: 'They ___ (build) this old bridge in 1999.',
+                ans: ['built'],
+                hint: 'build',
+                exp: 'Có "in 1999" (mốc thời gian quá khứ) → QKĐ bất quy tắc: "built".'
+            },
+            {
+                id: 'f8', tag: 'HTHT (just)',
+                q: 'The train ___ (just / leave). We have to wait for the next one.',
+                ans: ['has just left', "'s just left"],
+                hint: 'just / leave',
+                exp: 'Có "just" (vừa mới xảy ra, ảnh hưởng hiện tại) → HTHT: "has just left".'
+            },
+            {
+                id: 'f9', tag: 'QKĐ (−)',
+                q: 'My sister ___ (not / like) spicy food when she was young.',
+                ans: ["didn't like", 'did not like'],
+                hint: 'not / like',
+                exp: '"when she was young" → Quá khứ đơn phủ định: "didn\'t like" hoặc "did not like".'
+            },
+            {
+                id: 'f10', tag: 'HTHT (kết quả)',
+                q: 'He ___ (break) his leg, so he can\'t walk right now.',
+                ans: ['has broken', "'s broken"],
+                hint: 'break',
+                exp: 'Kết quả ảnh hưởng trực tiếp đến hiện tại ("can\'t walk now") → HTHT: "has broken".'
+            },
+            {
+                id: 'f11', tag: 'HTHT (never)',
+                q: 'I ___ (never / be) to a safari park in my life.',
+                ans: ['have never been', "'ve never been"],
+                hint: 'never / be',
+                exp: '"never" nói về trải nghiệm đến hiện tại → HTHT: "have never been".'
+            },
+            {
+                id: 'f12', tag: 'QKĐ (+)',
+                q: 'He ___ (phone) me three times last week.',
+                ans: ['phoned'],
+                hint: 'phone',
+                exp: '"last week" đã kết thúc hoàn toàn → Quá khứ đơn: "phoned".'
+            }
+        ];
+
+        // Tab 3: Sắp xếp câu (11 câu)
+        const rawOrder = [
+            {
+                id: 'o1', tag: 'HTHT (+)',
+                words: ['She', 'has', 'lost', 'her', 'keys.'],
+                ans: 'She has lost her keys.',
+                exp: 'Cấu trúc HTHT: S + have/has + V3/ed (kết quả hiện tại chưa có chìa khóa).'
+            },
+            {
+                id: 'o2', tag: 'HTHT (−)',
+                words: ['I', "haven't", 'seen', 'Tom', 'today.'],
+                ans: "I haven't seen Tom today.",
+                exp: 'Phủ định HTHT với thời gian chưa kết thúc ("today").'
+            },
+            {
+                id: 'o3', tag: 'HTHT (?)',
+                words: ['Have', 'you', 'ever', 'visited', 'Japan?'],
+                ans: 'Have you ever visited Japan?',
+                exp: 'Câu hỏi trải nghiệm HTHT: Have + S + ever + V3/ed?'
+            },
+            {
+                id: 'o4', tag: 'HTHT (since)',
+                words: ['They', 'have', 'lived', 'here', 'since', '2015.'],
+                ans: 'They have lived here since 2015.',
+                exp: 'HTHT + since + mốc thời gian (2015).'
+            },
+            {
+                id: 'o5', tag: 'HTHT (just)',
+                words: ['He', 'has', 'just', 'gone', 'out.'],
+                ans: 'He has just gone out.',
+                exp: 'Trạng từ "just" đứng giữa trợ động từ "has" và V3 "gone".'
+            },
+            {
+                id: 'o6', tag: 'QKĐ (+)',
+                words: ['We', 'watched', 'that', 'movie', 'yesterday.'],
+                ans: 'We watched that movie yesterday.',
+                exp: '"yesterday" → chia Quá khứ đơn "watched".'
+            },
+            {
+                id: 'o7', tag: 'QKĐ (−)',
+                words: ['She', "didn't", 'call', 'me', 'last', 'night.'],
+                ans: "She didn't call me last night.",
+                exp: 'Phủ định QKĐ: S + didn\'t + V(nguyên mẫu).'
+            },
+            {
+                id: 'o8', tag: 'QKĐ (?)',
+                words: ['When', 'did', 'you', 'buy', 'this', 'car?'],
+                ans: 'When did you buy this car?',
+                exp: 'Câu hỏi thời điểm cụ thể: When + did + S + V(nguyên mẫu)?'
+            },
+            {
+                id: 'o9', tag: 'Viết lại câu (Dạng 1)',
+                words: ['The', 'last', 'time', 'I', 'saw', 'him', 'was', 'yesterday.'],
+                ans: 'The last time I saw him was yesterday.',
+                exp: 'Cấu trúc: The last time + S + V2/ed + was + mốc thời gian.'
+            },
+            {
+                id: 'o10', tag: 'Viết lại câu (Dạng 3)',
+                words: ["It's", 'ages', 'since', 'we', 'last', 'met.'],
+                ans: "It's ages since we last met.",
+                exp: 'Cấu trúc: It\'s + khoảng thời gian + since + S + (last) + V2/ed.'
+            },
+            {
+                id: 'o11', tag: 'Viết lại câu (Dạng 4)',
+                words: ['How', 'long', 'has', 'it', 'been', 'raining?'],
+                ans: 'How long has it been raining?',
+                exp: 'Câu hỏi khoảng thời gian: How long + has/have + S + been + V-ing?'
+            }
+        ];
+
+        // Tab 4: Viết lại câu (10 câu) - Áp dụng 4 công thức kinh điển
+        const rawTransform = [
+            {
+                id: 't1', tag: 'Dạng 1: chưa làm gì → last time',
+                prompt: "I haven't seen Tom for three days.",
+                instruction: 'Viết lại bắt đầu bằng "The last time":',
+                ans: ['The last time I saw Tom was three days ago.'],
+                exp: 'Công thức 1: S + haven\'t/hasn\'t + V3 + for... ↔ The last time + S + V2 + was + ... ago.'
+            },
+            {
+                id: 't2', tag: 'Dạng 1: last time → chưa làm gì',
+                prompt: 'The last time I talked to him was last Christmas.',
+                instruction: 'Viết lại bắt đầu bằng "I haven\'t":',
+                ans: ["I haven't talked to him since last Christmas.", 'I have not talked to him since last Christmas.'],
+                exp: 'Chuyển ngược về HTHT phủ định + "since" + mốc thời gian (last Christmas).'
+            },
+            {
+                id: 't3', tag: 'Dạng 2: began/started → HTHT',
+                prompt: 'I started learning English 5 years ago.',
+                instruction: 'Viết lại bắt đầu bằng "I have":',
+                ans: ['I have learned English for 5 years.', 'I have learnt English for 5 years.', 'I have been learning English for 5 years.'],
+                exp: 'Công thức 2: S + started + V-ing + ... ago ↔ S + have/has + V3/been V-ing + for...'
+            },
+            {
+                id: 't4', tag: 'Dạng 2: HTHT → started',
+                prompt: 'He has worked for this company since 2015.',
+                instruction: 'Viết lại bắt đầu bằng "He started":',
+                ans: ['He started working for this company in 2015.', 'He started to work for this company in 2015.'],
+                exp: 'Chuyển "has worked since 2015" → "started working ... in 2015".'
+            },
+            {
+                id: 't5', tag: 'Dạng 2: HTHTTD → started',
+                prompt: 'Sally has been working here for six months.',
+                instruction: 'Viết lại bắt đầu bằng "Sally started":',
+                ans: ['Sally started working here six months ago.', 'Sally started to work here six months ago.'],
+                exp: 'Công thức 2: has been working for 6 months ↔ started working 6 months ago.'
+            },
+            {
+                id: 't6', tag: 'Dạng 3: haven\'t → It\'s ... since',
+                prompt: "We haven't gone to the cinema for ages.",
+                instruction: 'Viết lại bắt đầu bằng "It\'s ages":',
+                ans: ["It's ages since we went to the cinema.", "It's ages since we last went to the cinema.", 'It is ages since we went to the cinema.', 'It is ages since we last went to the cinema.'],
+                exp: 'Công thức 3: S + haven\'t/hasn\'t + V3 + for... ↔ It\'s + time + since + S + (last) + V2.'
+            },
+            {
+                id: 't7', tag: 'Dạng 3: It\'s ... since → haven\'t',
+                prompt: "It's two years since I went to the cinema.",
+                instruction: 'Viết lại bắt đầu bằng "I haven\'t":',
+                ans: ["I haven't gone to the cinema for two years.", 'I have not gone to the cinema for two years.', "I haven't been to the cinema for two years."],
+                exp: 'Chuyển ngược: "It\'s two years since I went..." ↔ "I haven\'t gone ... for two years".'
+            },
+            {
+                id: 't8', tag: 'Dạng 3: It\'s ... since → haven\'t',
+                prompt: "It's three months since I last saw my cousin.",
+                instruction: 'Viết lại bắt đầu bằng "I haven\'t":',
+                ans: ["I haven't seen my cousin for three months.", 'I have not seen my cousin for three months.'],
+                exp: 'Công thức 3: It\'s three months since I last saw... ↔ I haven\'t seen ... for three months.'
+            },
+            {
+                id: 't9', tag: 'Dạng 4: When did → How long',
+                prompt: 'When did it start raining?',
+                instruction: 'Viết lại bắt đầu bằng "How long":',
+                ans: ['How long has it been raining?'],
+                exp: 'Công thức 4: When + did + S + start + V-ing? ↔ How long + has/have + S + been + V-ing?'
+            },
+            {
+                id: 't10', tag: 'Dạng 4: How long → When did',
+                prompt: 'How long have you studied French?',
+                instruction: 'Viết lại bắt đầu bằng "When did":',
+                ans: ['When did you start studying French?', 'When did you begin studying French?', 'When did you start to study French?'],
+                exp: 'Công thức 4: How long + have/has + S + ...? ↔ When + did + S + start + V-ing?'
+            }
+        ];
+
+        // Tab 5: Dịch Việt - Anh (10 câu)
+        const rawTranslate = [
+            {
+                id: 'v1', tag: 'HTHT (kết quả)',
+                vi: 'Cô ấy đã làm mất chìa khóa của mình.',
+                ans: ['She has lost her keys.', 'She has lost her key.', "She's lost her keys.", "She's lost her key."],
+                exp: 'Kết quả hiện tại (giờ không có chìa khóa) → dùng Hiện tại hoàn thành.'
+            },
+            {
+                id: 'v2', tag: 'HTHT (since)',
+                vi: 'Họ đã sống ở đây từ năm 2015.',
+                ans: ['They have lived here since 2015.', "They've lived here since 2015."],
+                exp: 'Có mốc thời gian "từ năm 2015" → HTHT + "since 2015".'
+            },
+            {
+                id: 'v3', tag: 'HTHT (yet)',
+                vi: 'Tôi vẫn chưa làm xong bài tập về nhà.',
+                ans: ["I haven't finished my homework yet.", 'I have not finished my homework yet.', "I haven't done my homework yet.", 'I have not done my homework yet.'],
+                exp: 'Phủ định với "vẫn chưa" → HTHT phủ định + "yet" ở cuối câu.'
+            },
+            {
+                id: 'v4', tag: 'HTHT (ever)',
+                vi: 'Bạn đã bao giờ đi Nhật Bản chưa?',
+                ans: ['Have you ever been to Japan?', 'Have you ever visited Japan?'],
+                exp: 'Hỏi trải nghiệm → "Have you ever been to / visited...?"'
+            },
+            {
+                id: 'v5', tag: 'QKĐ (yesterday)',
+                vi: 'Chúng tôi đã đi xem phim hôm qua.',
+                ans: ['We went to the cinema yesterday.', 'We went to the movies yesterday.', 'We saw a movie yesterday.'],
+                exp: 'Có "hôm qua" (yesterday) → chia Quá khứ đơn.'
+            },
+            {
+                id: 'v6', tag: 'QKĐ (phủ định)',
+                vi: 'Anh ấy đã không gọi cho tôi tối qua.',
+                ans: ["He didn't call me last night.", 'He did not call me last night.', "He didn't phone me last night."],
+                exp: 'Có "tối qua" (last night) → QKĐ phủ định: "didn\'t call/phone".'
+            },
+            {
+                id: 'v7', tag: 'QKĐ (câu hỏi)',
+                vi: 'Bạn đã mua chiếc xe này khi nào?',
+                ans: ['When did you buy this car?'],
+                exp: 'Hỏi thời điểm cụ thể trong quá khứ → "When did you buy this car?"'
+            },
+            {
+                id: 'v8', tag: 'HTHT (for)',
+                vi: 'Tôi chưa gặp cô ấy hai năm rồi.',
+                ans: ["I haven't seen her for two years.", 'I have not seen her for two years.'],
+                exp: 'Khoảng thời gian "hai năm" kéo dài đến nay → HTHT phủ định + "for two years".'
+            },
+            {
+                id: 'v9', tag: 'HTHT (just)',
+                vi: 'Tàu hỏa vừa mới rời đi.',
+                ans: ['The train has just left.', 'A train has just left.'],
+                exp: '"vừa mới" → dùng "has just left" (HTHT).'
+            },
+            {
+                id: 'v10', tag: 'HTHT (How long)',
+                vi: 'Bạn đã biết bạn thân của mình bao lâu rồi?',
+                ans: ['How long have you known your best friend?'],
+                exp: 'Hỏi khoảng thời gian đến hiện tại → "How long have you known...?"'
+            }
+        ];
+
+        // ============================================================
+        // QUẢN LÝ TRẠNG THÁI (STATE) ĐỘC LẬP TỪNG TAB
+        // ============================================================
+        const tabMeta = {
+            mcq: { title: 'Trắc nghiệm (12 câu)', desc: 'Phân biệt Hiện tại hoàn thành & Quá khứ đơn, tin mới vs chi tiết, for/since/ago, today vs yesterday, has gone out.', total: rawMCQ.length },
+            fill: { title: 'Điền vào chỗ trống (12 câu)', desc: 'Chia động từ trong ngoặc ở thì Hiện tại hoàn thành hoặc Quá khứ đơn (chấp nhận cả dạng viết tắt và đầy đủ).', total: rawFill.length },
+            order: { title: 'Sắp xếp câu (11 câu)', desc: 'Bấm vào các thẻ từ để ghép thành câu đúng. Bấm lại vào thẻ ở khung trên để bỏ chọn.', total: rawOrder.length },
+            transform: { title: 'Viết lại câu (10 câu)', desc: 'Chuyển đổi giữa Hiện tại hoàn thành & Quá khứ đơn theo 4 công thức kinh điển.', total: rawTransform.length },
+            translate: { title: 'Dịch Việt - Anh (10 câu)', desc: 'Dịch các câu tiếng Việt sang tiếng Anh đúng thì Hiện tại hoàn thành hoặc Quá khứ đơn.', total: rawTranslate.length }
+        };
+
+        let activeTab = 'mcq';
+
+        const state = {
+            mcq: { items: [], answers: {}, checked: false, score: 0 },
+            fill: { items: [], answers: {}, checked: false, score: 0 },
+            order: { items: [], selectedIndices: {}, checked: false, score: 0 },
+            transform: { items: [], answers: {}, checked: false, score: 0 },
+            translate: { items: [], answers: {}, checked: false, score: 0 }
+        };
+
+        function initTabData(tabKey) {
+            if (tabKey === 'mcq') {
+                state.mcq.items = shuffleArray(rawMCQ).map(item => ({
+                    ...item,
+                    shuffledOpts: shuffleArray(item.opts)
+                }));
+                state.mcq.answers = {};
+                state.mcq.checked = false;
+                state.mcq.score = 0;
+            } else if (tabKey === 'fill') {
+                state.fill.items = shuffleArray(rawFill);
+                state.fill.answers = {};
+                state.fill.checked = false;
+                state.fill.score = 0;
+            } else if (tabKey === 'order') {
+                state.order.items = shuffleArray(rawOrder).map(item => ({
+                    ...item,
+                    shuffledWords: shuffleArray(item.words)
+                }));
+                state.order.selectedIndices = {};
+                state.order.items.forEach(it => state.order.selectedIndices[it.id] = []);
+                state.order.checked = false;
+                state.order.score = 0;
+            } else if (tabKey === 'transform') {
+                state.transform.items = shuffleArray(rawTransform);
+                state.transform.answers = {};
+                state.transform.checked = false;
+                state.transform.score = 0;
+            } else if (tabKey === 'translate') {
+                state.translate.items = shuffleArray(rawTranslate);
+                state.translate.answers = {};
+                state.translate.checked = false;
+                state.translate.score = 0;
+            }
+        }
+
+        // Khởi tạo dữ liệu cho cả 5 tab
+        ['mcq', 'fill', 'order', 'transform', 'translate'].forEach(initTabData);
+
+        // ============================================================
+        // CẬP NHẬT ĐIỂM & CHUYỂN TAB
+        // ============================================================
+        function updateGlobalScore() {
+            const totalAll = Object.values(tabMeta).reduce((sum, m) => sum + m.total, 0);
+            const scoreAll = Object.values(state).reduce((sum, s) => sum + s.score, 0);
+            document.getElementById('globalScore').textContent = `${scoreAll} / ${totalAll}`;
+            const pct = totalAll > 0 ? Math.round((scoreAll / totalAll) * 100) : 0;
+            document.getElementById('globalProgressBar').style.width = `${pct}%`;
+        }
+
+        function updateTabButtonsUI() {
+            Object.keys(tabMeta).forEach(key => {
+                const btn = document.getElementById(`tabBtn-${key}`);
+                if (key === activeTab) {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer bg-[#5a67d8] text-white border-[#5a67d8] shadow-[0_4px_12px_rgba(90,103,216,0.28)]';
                 } else {
-                    selectedRadio.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctAns) {
-                            label.classList.add('correct');
-                        }
-                    });
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer bg-[#f4f5ff] text-[#4a5568] border-[#e2e8f0] hover:bg-[#eeedfe]';
                 }
-            } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctAns) {
-                        label.classList.add('correct');
-                    }
+            });
+        }
+
+        function switchTab(tabKey) {
+            activeTab = tabKey;
+            updateTabButtonsUI();
+            renderActiveTab();
+        }
+
+        // ============================================================
+        // KIỂM TRA ĐÁP ÁN & LÀM LẠI / XÁO TRỘN TỪNG TAB
+        // ============================================================
+        function checkCurrentTab(tabKey) {
+            const s = state[tabKey];
+            let score = 0;
+
+            if (tabKey === 'mcq') {
+                s.items.forEach(it => {
+                    if (s.answers[it.id] === it.ans) score++;
+                });
+            } else if (tabKey === 'fill') {
+                s.items.forEach(it => {
+                    const userVal = normalizeText(s.answers[it.id]);
+                    if (it.ans.some(a => normalizeText(a) === userVal)) score++;
+                });
+            } else if (tabKey === 'order') {
+                s.items.forEach(it => {
+                    const built = (s.selectedIndices[it.id] || [])
+                        .map(idx => it.shuffledWords[idx])
+                        .join(' ');
+                    if (normalizeText(built) === normalizeText(it.ans)) score++;
+                });
+            } else if (tabKey === 'transform' || tabKey === 'translate') {
+                s.items.forEach(it => {
+                    const userVal = normalizeSentence(s.answers[it.id]);
+                    if (it.ans.some(a => normalizeSentence(a) === userVal)) score++;
                 });
             }
-        });
-        const total = questions.length;
-        const resultDiv = document.getElementById('resultTab1');
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `📊 Tab 1: Bạn đúng ${score}/${total} câu. ${score === total ? '🎉 Xuất sắc! Nắm chắc phân biệt thì.' : '💪 Xem giải thích bên dưới mỗi câu để cải thiện!'}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth' });
-    }
 
-    // Kiểm tra Tab2 (Rewrite – so sánh không phân biệt hoa/thường và khoảng trắng)
-    function checkTab2() {
-        const questions = document.querySelectorAll('#formTab2 .question');
-        let score = 0;
-        questions.forEach((q, idx) => {
-            const correctAnswerRaw = q.getAttribute('data-correct');
-            const inputField = q.querySelector('input[type="text"]');
-            const explanationDiv = q.querySelector('.explanation');
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            if (inputField && inputField.value.trim() !== "") {
-                const userAnswer = inputField.value.trim().toLowerCase().replace(/\s+/g, ' ');
-                const correctNorm = correctAnswerRaw.toLowerCase().replace(/\s+/g, ' ');
-                if (userAnswer === correctNorm) {
-                    score++;
-                    inputField.style.border = "2px solid #2ecc71";
-                    inputField.style.background = "#e6ffed";
-                } else {
-                    inputField.style.border = "2px solid #e74c3c";
-                    inputField.style.background = "#ffe6e6";
-                }
-            } else {
-                if (inputField) inputField.style.border = "2px solid #f39c12";
-            }
-        });
-        const total = questions.length;
-        const resDiv = document.getElementById('resultTab2');
-        resDiv.style.display = 'block';
-        resDiv.innerHTML = `✍️ Tab 2: Bạn viết đúng ${score}/${total} câu (so khớp đáp án tham khảo). Hãy xem phần giải thích bên dưới mỗi câu để học công thức.`;
-        resDiv.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function switchTab(tabId) {
-        const tab1 = document.getElementById('tab1');
-        const tab2 = document.getElementById('tab2');
-        const btns = document.querySelectorAll('.tab-btn');
-        btns.forEach(btn => btn.classList.remove('active'));
-        if (tabId === 'tab1') {
-            tab1.classList.add('active');
-            tab2.classList.remove('active');
-            btns[0].classList.add('active');
-        } else {
-            tab2.classList.add('active');
-            tab1.classList.remove('active');
-            btns[1].classList.add('active');
+            s.score = score;
+            s.checked = true;
+            updateGlobalScore();
+            renderActiveTab();
         }
-    }
 
-    renderTab1();
-    renderTab2();
-</script>
+        function resetAndShuffleTab(tabKey) {
+            initTabData(tabKey);
+            updateGlobalScore();
+            renderActiveTab();
+        }
+
+        function selectMCQOption(itemId, opt) {
+            if (state.mcq.checked) return;
+            state.mcq.answers[itemId] = opt;
+            renderActiveTab();
+        }
+
+        function handleInputChange(tabKey, itemId, val) {
+            state[tabKey].answers[itemId] = val;
+        }
+
+        function toggleWordChip(itemId, wordIdx) {
+            if (state.order.checked) return;
+            const list = state.order.selectedIndices[itemId];
+            const pos = list.indexOf(wordIdx);
+            if (pos === -1) {
+                list.push(wordIdx);
+            } else {
+                list.splice(pos, 1);
+            }
+            renderActiveTab();
+        }
+
+        // ============================================================
+        // RENDER THANH ĐIỂM & NÚT HÀNH ĐỘNG CỦA TAB
+        // ============================================================
+        function renderActionBar(tabKey, position = 'top') {
+            const s = state[tabKey];
+            const meta = tabMeta[tabKey];
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-[#f4f5ff] border border-[#e2e8f0] rounded-2xl px-4 py-3 ${position === 'top' ? 'mb-5' : 'mt-6'}">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-[#4a5568]">Điểm:</span>
+                        <span class="px-3 py-1 rounded-full bg-[#eeedfe] border border-[#d6d3fb] text-[#3c3489] font-bold text-sm">
+                            ${s.score} / ${meta.total}
+                        </span>
+                        ${s.checked ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full ${s.score === meta.total ? 'bg-[#eaf3de] text-[#2f6b0a] border border-[#8bc34a]' : 'bg-[#fef3c7] text-[#92400e] border border-[#fde68a]'}">${s.score === meta.total ? 'Xuất sắc! 🎉' : 'Đã chấm bài'}</span>` : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="checkCurrentTab('${tabKey}')" class="px-4 py-2 rounded-full bg-[#5a67d8] hover:bg-[#4c51bf] text-white font-bold text-sm transition shadow-sm cursor-pointer">
+                            ✅ Kiểm tra đáp án
+                        </button>
+                        <button onclick="resetAndShuffleTab('${tabKey}')" class="px-4 py-2 rounded-full bg-white hover:bg-[#edf2f7] text-[#4a5568] border border-[#cbd5e0] font-bold text-sm transition shadow-sm cursor-pointer">
+                            🔄 Làm lại &amp; Xáo trộn
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // RENDER NỘI DUNG TỪNG TAB
+        // ============================================================
+        function renderActiveTab() {
+            const container = document.getElementById('tabsContent');
+            const meta = tabMeta[activeTab];
+            const s = state[activeTab];
+
+            let html = `
+                <div class="tab-panel">
+                    <div class="mb-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-[#1a202c]">${meta.title}</h2>
+                        <p class="text-sm text-[#64748b]">${meta.desc}</p>
+                    </div>
+                    ${renderActionBar(activeTab, 'top')}
+                    <div class="space-y-4">
+            `;
+
+            if (activeTab === 'mcq') {
+                s.items.forEach((it, idx) => {
+                    const userAns = s.answers[it.id];
+                    const isCorrect = s.checked && userAns === it.ans;
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/60 border-[#8bc34a]'
+                            : 'bg-[#fcebeb]/65 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-semibold text-[#1a202c] mb-3">${it.q}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${it.shuffledOpts.map((opt, oi) => {
+                                    const letter = ['A', 'B', 'C', 'D'][oi];
+                                    const isSelected = userAns === opt;
+                                    let optStyle = 'bg-[#f8fafc] border-[#e2e8f0] text-[#2d3748] hover:bg-[#eeedfe] hover:border-[#a5b4fc]';
+                                    if (!s.checked && isSelected) {
+                                        optStyle = 'bg-[#eeedfe] border-[#5a67d8] text-[#3c3489] font-bold shadow-sm';
+                                    } else if (s.checked) {
+                                        if (opt === it.ans) {
+                                            optStyle = 'bg-[#eaf3de] border-[#8bc34a] text-[#2f6b0a] font-bold';
+                                        } else if (isSelected && opt !== it.ans) {
+                                            optStyle = 'bg-[#fcebeb] border-[#f5b8b8] text-[#b91c1c] line-through';
+                                        } else {
+                                            optStyle = 'bg-white border-[#edf2f7] text-[#94a3b8]';
+                                        }
+                                    }
+                                    return `
+                                        <button onclick="selectMCQOption('${it.id}', '${opt.replace(/'/g, "\\'")}')"
+                                            class="text-left px-4 py-2.5 rounded-xl border text-sm transition flex items-center gap-2.5 cursor-pointer ${optStyle}">
+                                            <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold border border-current/20 flex-shrink-0">${letter}</span>
+                                            <span>${opt}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Đáp án đúng là: <span class="underline">${it.ans}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'fill') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeText(a) === normalizeText(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/60 border-[#8bc34a]'
+                            : 'bg-[#fcebeb]/65 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-semibold text-[#1a202c] mb-3">${it.q}</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <input type="text"
+                                    value="${userVal.replace(/"/g, '&quot;')}"
+                                    oninput="handleInputChange('fill', '${it.id}', this.value)"
+                                    placeholder="Nhập đáp án (${it.hint})..."
+                                    ${s.checked ? 'disabled' : ''}
+                                    class="w-full sm:w-80 px-4 py-2 rounded-xl border border-[#cbd5e0] bg-white text-[#1a202c] text-sm font-medium focus:outline-none focus:border-[#5a67d8] focus:ring-2 focus:ring-[#5a67d8]/25 disabled:bg-[#f8fafc]">
+                            </div>
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Đáp án chuẩn: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'order') {
+                s.items.forEach((it, idx) => {
+                    const selected = s.selectedIndices[it.id] || [];
+                    const builtSentence = selected.map(wi => it.shuffledWords[wi]).join(' ');
+                    const isCorrect = s.checked && normalizeText(builtSentence) === normalizeText(it.ans);
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/60 border-[#8bc34a]'
+                            : 'bg-[#fcebeb]/65 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
+
+                            <!-- Khung ghép câu -->
+                            <div class="min-h-[52px] p-2.5 rounded-xl border-2 border-dashed border-[#c7d2fe] bg-[#f8f9ff] flex flex-wrap gap-2 items-center mb-3">
+                                ${selected.length === 0
+                                    ? `<span class="text-xs text-[#64748b] italic">Bấm chọn các từ bên dưới để ghép câu...</span>`
+                                    : selected.map(wi => `
+                                        <button onclick="toggleWordChip('${it.id}', ${wi})"
+                                            class="chip-btn px-3 py-1.5 rounded-lg bg-[#5a67d8] hover:bg-[#4c51bf] text-white font-semibold text-sm shadow-sm cursor-pointer">
+                                            ${it.shuffledWords[wi]}
+                                        </button>
+                                    `).join('')
+                                }
+                            </div>
+
+                            <!-- Khung từ đã xáo trộn -->
+                            <div class="flex flex-wrap gap-2">
+                                ${it.shuffledWords.map((w, wi) => {
+                                    const isUsed = selected.includes(wi);
+                                    return `
+                                        <button onclick="toggleWordChip('${it.id}', ${wi})"
+                                            ${isUsed || s.checked ? 'disabled' : ''}
+                                            class="chip-btn px-3 py-1.5 rounded-lg border text-sm font-semibold transition ${
+                                                isUsed
+                                                    ? 'bg-[#f1f5f9] border-[#e2e8f0] text-[#cbd5e1] cursor-not-allowed'
+                                                    : 'bg-white border-[#cbd5e0] text-[#2d3748] hover:bg-[#eeedfe] hover:border-[#5a67d8] cursor-pointer shadow-sm'
+                                            }">
+                                            ${w}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Câu chuẩn là: <span class="underline">${it.ans}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'transform') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeSentence(a) === normalizeSentence(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/60 border-[#8bc34a]'
+                            : 'bg-[#fcebeb]/65 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#e6f1fb] text-[#1e4a76]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-bold text-[#1a202c] mb-1">${it.prompt}</p>
+                            <p class="text-xs text-[#64748b] mb-2.5">${it.instruction}</p>
+                            <input type="text"
+                                value="${userVal.replace(/"/g, '&quot;')}"
+                                oninput="handleInputChange('transform', '${it.id}', this.value)"
+                                placeholder="Gõ câu viết lại của bạn..."
+                                ${s.checked ? 'disabled' : ''}
+                                class="w-full px-4 py-2.5 rounded-xl border border-[#cbd5e0] bg-white text-[#1a202c] text-sm font-medium focus:outline-none focus:border-[#5a67d8] focus:ring-2 focus:ring-[#5a67d8]/25 disabled:bg-[#f8fafc]">
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Đáp án chuẩn: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'translate') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeSentence(a) === normalizeSentence(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/60 border-[#8bc34a]'
+                            : 'bg-[#fcebeb]/65 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-bold text-[#1a202c] mb-2.5">🇻🇳 ${it.vi}</p>
+                            <input type="text"
+                                value="${userVal.replace(/"/g, '&quot;')}"
+                                oninput="handleInputChange('translate', '${it.id}', this.value)"
+                                placeholder="Dịch sang tiếng Anh..."
+                                ${s.checked ? 'disabled' : ''}
+                                class="w-full px-4 py-2.5 rounded-xl border border-[#cbd5e0] bg-white text-[#1a202c] text-sm font-medium focus:outline-none focus:border-[#5a67d8] focus:ring-2 focus:ring-[#5a67d8]/25 disabled:bg-[#f8fafc]">
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Gợi ý chuẩn: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            html += `
+                    </div>
+                    ${renderActionBar(activeTab, 'bottom')}
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // Khởi chạy ứng dụng khi tải trang xong
+        window.onload = function () {
+            updateTabButtonsUI();
+            updateGlobalScore();
+            renderActiveTab();
+        };
+    </script>
 </body>
 </html>
