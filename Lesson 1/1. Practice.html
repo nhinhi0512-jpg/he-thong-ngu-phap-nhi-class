@@ -3,1009 +3,968 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài tập - Đại từ | To Be | Động từ thường</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Bài tập thực hành — Bài 1: Đại từ | To Be | Động từ thường</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 24px 16px;
-            min-height: 100vh;
-        }
-
-        .grammar-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: 32px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .nav-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 20px 28px;
-            background: #f8fafc;
-            border-bottom: 2px solid #e9edf2;
-        }
-
-        .home-link, .theory-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .home-link {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-        }
-
-        .theory-link {
-            background: #48bb78;
-            color: white;
-            box-shadow: 0 2px 8px rgba(72, 187, 120, 0.3);
-        }
-
-        .home-link:hover, .theory-link:hover {
-            transform: translateY(-2px);
-        }
-
-        .hero-header {
-            background: linear-gradient(135deg, #1E3C5C 0%, #2B4C6E 100%);
-            padding: 1.8rem 2rem;
-            color: white;
-        }
-
-        .hero-header h1 {
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: -0.3px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .hero-header h1 i {
-            background: #ffb347;
-            padding: 8px;
-            border-radius: 1.2rem;
-            color: #1e3c5c;
-            font-size: 1.2rem;
-        }
-
-        .hero-header p {
-            font-weight: 400;
-            opacity: 0.85;
-            margin-top: 10px;
-            font-size: 0.95rem;
-            border-left: 3px solid #ffb347;
-            padding-left: 12px;
-        }
-
-        .progress-indicator {
-            background: #edf2f7;
-            border-radius: 12px;
-            padding: 12px 20px;
-            margin: 20px 28px 0 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .progress-text {
-            font-size: 14px;
-            color: #4a5568;
-            font-weight: 500;
-        }
-
-        .progress-text strong {
-            color: #5a67d8;
-        }
-
-        .score-panel {
-            background: white;
-            margin: 1.2rem 1.8rem 0 1.8rem;
-            border-radius: 1.2rem;
-            padding: 0.7rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.05);
-            border: 1px solid #e9edf2;
-        }
-
-        .score-box {
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-            background: #f0f4f9;
-            padding: 6px 18px;
-            border-radius: 40px;
-        }
-
-        .score-box span:first-child {
-            font-weight: 500;
-            color: #2c4e6e;
-        }
-
-        .score-val {
-            font-size: 1.7rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            line-height: 1;
-        }
-
-        .reset-btn-modern {
-            background: #f1f5f9;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 2rem;
-            font-weight: 500;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            color: #1e3c5c;
-            border: 1px solid #dce3ec;
-        }
-
-        .reset-btn-modern:hover {
-            background: #e2eaf3;
-            transform: translateY(-1px);
-        }
-
-        .tabs-modern {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 1.8rem 1.8rem 0 1.8rem;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 8px;
-        }
-
-        .tab-btn {
-            background: transparent;
-            border: none;
-            padding: 8px 18px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border-radius: 2rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            color: #4a627a;
-            font-family: 'Inter', monospace;
-        }
-
-        .tab-btn i {
-            margin-right: 6px;
-            font-size: 0.8rem;
-        }
-
-        .tab-btn.active {
-            background: #ffffff;
-            color: #667eea;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.03), 0 0 0 1px #cddfe7;
-            font-weight: 600;
-        }
-
-        .content-area {
-            padding: 1.8rem;
-        }
-
-        .section-card {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .section-card.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-
-        .section-header {
-            margin-bottom: 1.5rem;
-        }
-
-        .section-header h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(120deg, #667eea, #764ba2);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .section-header p {
-            color: #5c6f87;
-            font-size: 0.85rem;
-            margin-top: 4px;
-        }
-
-        .exercise-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .exercise-item {
-            background: #ffffff;
-            border-radius: 1.2rem;
-            padding: 1rem 1.4rem;
-            transition: all 0.2s;
-            border: 1px solid #eef2f8;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        }
-
-        .exercise-item:hover {
-            border-color: #cbdde9;
-            box-shadow: 0 6px 12px -8px rgba(0,0,0,0.08);
-        }
-
-        .ex-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #6b8aae;
-            margin-bottom: 0.5rem;
-        }
-
-        .ex-question {
-            font-size: 1rem;
-            font-weight: 500;
-            color: #1f2f3e;
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-
-        .context-box {
-            background: #f0f4f9;
-            border-radius: 8px;
-            padding: 8px 14px;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #eef1ff 0%, #f5f0ff 50%, #f8fafc 100%);
             color: #2d3748;
-            border-left: 3px solid #667eea;
-            font-style: italic;
         }
-
-        .context-box strong {
-            color: #5a67d8;
+        /* Thanh cuộn nhẹ nhàng */
+        ::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
         }
-
-        .mc-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 10px 0 6px;
-        }
-
-        .mc-option-btn {
-            background: #f8fafd;
-            border: 1px solid #dce5ef;
-            padding: 6px 20px;
-            border-radius: 2rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.15s;
-            color: #2a4b6e;
-        }
-
-        .mc-option-btn:hover {
-            background: #eef3fc;
-            border-color: #667eea;
-            transform: scale(0.97);
-        }
-
-        .mc-opt-correct {
-            background: #dff0e2 !important;
-            border-color: #48bb78 !important;
-            color: #1b5e2a !important;
-        }
-
-        .mc-opt-wrong {
-            background: #ffe6e5 !important;
-            border-color: #f56565 !important;
-            color: #b33c38 !important;
-            text-decoration: line-through;
-        }
-
-        .feedback {
-            font-size: 0.85rem;
-            margin-top: 12px;
-            padding: 10px 14px;
+        ::-webkit-scrollbar-track {
+            background: #eef1ff;
             border-radius: 10px;
-            display: inline-block;
-            width: 100%;
-            line-height: 1.6;
         }
-        .feedback.correct {
-            background: #e1f3e5;
-            color: #1e6b3b;
-            border-left: 4px solid #48bb78;
+        ::-webkit-scrollbar-thumb {
+            background: #b8c0f0;
+            border-radius: 10px;
         }
-        .feedback.wrong {
-            background: #ffe6e3;
-            color: #8B1A1A;
-            border-left: 4px solid #f56565;
+        /* Hiệu ứng chuyển tab */
+        .tab-panel {
+            animation: fadeIn 0.3s ease;
         }
-        .feedback .explain {
-            display: block;
-            margin-top: 4px;
-            font-weight: 400;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .feedback .explain strong {
-            font-weight: 700;
+        .chip-btn {
+            transition: all 0.15s ease;
         }
-
-        .sub-section-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #2d3748;
-            margin: 20px 0 12px 0;
-            padding: 6px 14px;
-            background: #f0f4f9;
-            border-radius: 30px;
-            display: inline-block;
-        }
-
-        .tag {
-            display: inline-block;
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 2px 10px;
-            border-radius: 20px;
-            margin-left: 8px;
-            background: #e2e8f0;
-            color: #4a5568;
-        }
-        .tag.pronoun { background: #EEEDFE; color: #3C3489; }
-        .tag.possessive { background: #E1F5EE; color: #085041; }
-        .tag.demonstrative { background: #FAEEDA; color: #633806; }
-        .tag.reflexive { background: #FBEAF0; color: #72243E; }
-        .tag.relative { background: #E6F1FB; color: #0C447C; }
-        .tag.indefinite { background: #F0E6FA; color: #6B2D8B; }
-        .tag.quantifier { background: #FFF3D6; color: #8B6B1A; }
-        .tag.tobe { background: #EAF3DE; color: #27500A; }
-        .tag.verb { background: #FAECE7; color: #712B13; }
-
-        .fill-input {
-            width: 100%;
-            max-width: 360px;
-            border: 1px solid #cfdfed;
-            border-radius: 60px;
-            padding: 10px 18px;
-            font-size: 0.9rem;
-            background: white;
-            transition: 0.2s;
-        }
-        .fill-input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
-        }
-        .check-btn {
-            background: #eef2f7;
-            border: none;
-            margin-left: 12px;
-            padding: 8px 20px;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: 0.1s;
-        }
-        .check-btn:hover {
-            background: #667eea;
-            color: white;
-        }
-
-        footer {
-            text-align: center;
-            font-size: 0.7rem;
-            padding: 1.5rem;
-            color: #7f8c9a;
-            border-top: 1px solid #e2edf5;
-            margin-top: 0.5rem;
-        }
-
-        @media (max-width: 680px) {
-            .hero-header h1 { font-size: 1.3rem; }
-            .exercise-item { padding: 0.9rem; }
-            .mc-options { gap: 8px; }
-            .nav-bar { flex-direction: column; align-items: stretch; }
-            .home-link, .theory-link { justify-content: center; }
-            .progress-indicator { margin: 15px 18px 0 18px; }
-            .score-panel { margin: 1rem 1rem 0 1rem; }
-            .tabs-modern { margin: 1rem 1rem 0 1rem; }
-            .content-area { padding: 1rem; }
-            .tab-btn { padding: 6px 12px; font-size: 0.75rem; }
+        .chip-btn:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
-<body>
-<div class="grammar-container">
-    <div class="nav-bar">
-        <a href="../index.html" class="home-link">
-            🏠 ← Về trang chủ
-        </a>
-        <a href="./1. Personal Pronoun and Verb tobe.html" class="theory-link">
-            📖 Xem lại lý thuyết →
-        </a>
-    </div>
+<body class="min-h-screen py-5 px-3 sm:px-6">
+    <!-- Container chính -->
+    <div class="max-w-5xl mx-auto bg-white rounded-[28px] shadow-[0_12px_36px_-10px_rgba(90,103,216,0.14)] border border-[#e2e8f0] overflow-hidden">
 
-    <div class="progress-indicator">
-        <span class="progress-text">📝 <strong>Bài tập Bài 1:</strong> Đại từ | To Be | Động từ thường</span>
-        <span class="progress-text">🎯 90 câu hỏi - Chọn tab theo bài học</span>
-    </div>
+        <!-- Thanh điều hướng trên cùng -->
+        <nav class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-[#f8fafc] border-b border-[#e9edf2]">
+            <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#7c8cf0] to-[#9b89c8] hover:opacity-95 text-white font-semibold text-sm transition shadow-sm">
+                🏠 ← Về trang chủ
+            </a>
+            <a href="./1. Personal Pronoun and Verb tobe.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#52a373] hover:bg-[#3f8f60] text-white font-semibold text-sm transition shadow-sm">
+                📖 Xem lại lý thuyết →
+            </a>
+        </nav>
 
-    <div class="hero-header">
-        <h1><i class="fas fa-tasks"></i> Bài tập thực hành</h1>
-        <p>Chọn tab tương ứng với phần kiến thức bạn đang học — Đại từ (8 dạng) · To Be · Động từ thường</p>
-    </div>
-
-    <div class="score-panel">
-        <div class="score-box">
-            <span><i class="fas fa-star-of-life" style="font-size:12px;"></i> Tổng điểm</span>
-            <span class="score-val" id="scoreDisplay">0 / 0</span>
-        </div>
-        <button class="reset-btn-modern" id="globalResetBtn"><i class="fas fa-rotate-right"></i> Làm lại tất cả</button>
-    </div>
-
-    <div class="tabs-modern" id="tabsContainer"></div>
-    <div class="content-area" id="sectionsContainer"></div>
-    <footer>✨ Lớp Tiếng Anh cô Quỳnh Nhi ✨</footer>
-</div>
-
-<script>
-    // ============================================================
-    // PRONOUNS - Group 1: Personal + Possessive
-    // ============================================================
-    const pronounsGroup1 = [
-        // Personal Pronouns
-        { q: "___ sent the report to the manager.", opts: ["She","Her","Hers","Herself"], ans: 0, tag: "pronoun", context: "Subject pronoun needed for the person who sent the report." },
-        { q: "The client called ___ this morning.", opts: ["we","us","our","ours"], ans: 1, tag: "pronoun", context: "Object pronoun needed after the verb 'called'." },
-        { q: "___ is a very important meeting.", opts: ["It","Its","Itself","They"], ans: 0, tag: "pronoun", context: "Subject pronoun replacing 'the meeting' (singular)." },
-        { q: "Please give ___ the documents.", opts: ["he","his","him","himself"], ans: 2, tag: "pronoun", context: "Object pronoun needed after the verb 'give'." },
-        { q: "___ worked overtime last night.", opts: ["They","Them","Their","Theirs"], ans: 0, tag: "pronoun", context: "Subject pronoun for plural people." },
-        { q: "Can you contact ___?", opts: ["she","her","hers","herself"], ans: 1, tag: "pronoun", context: "Object pronoun needed after the verb 'contact'." },
-        { q: "___ have a meeting at 3 PM.", opts: ["We","Us","Our","Ours"], ans: 0, tag: "pronoun", context: "Subject pronoun for first person plural." },
-        { q: "The CEO asked ___ to prepare a presentation.", opts: ["I","my","me","mine"], ans: 2, tag: "pronoun", context: "Object pronoun needed after the verb 'asked'." },
-        { q: "___ was promoted last week.", opts: ["He","Him","His","Himself"], ans: 0, tag: "pronoun", context: "Subject pronoun for a male person." },
-        { q: "Please inform ___ of any changes.", opts: ["they","them","their","theirs"], ans: 1, tag: "pronoun", context: "Object pronoun needed after the verb 'inform'." },
-
-        // Possessive Pronouns
-        { q: "This is ___ office on the third floor.", opts: ["my","me","I","mine"], ans: 0, tag: "possessive", context: "Possessive adjective needed before the noun 'office'." },
-        { q: "The final decision is ___.", opts: ["your","you","yours","yourself"], ans: 2, tag: "possessive", context: "Possessive pronoun standing alone after 'is'." },
-        { q: "___ proposal was accepted by the board.", opts: ["Our","Ours","We","Us"], ans: 0, tag: "possessive", context: "Possessive adjective needed before the noun 'proposal'." },
-        { q: "The company increased ___ profits this year.", opts: ["it","its","it's","itself"], ans: 1, tag: "possessive", context: "Possessive adjective for a thing (no apostrophe)." },
-        { q: "Is that report ___?", opts: ["her","hers","herself","she"], ans: 1, tag: "possessive", context: "Possessive pronoun standing alone after 'is'." },
-        { q: "___ team finished the project early.", opts: ["Their","Theirs","They","Them"], ans: 0, tag: "possessive", context: "Possessive adjective needed before the noun 'team'." },
-        { q: "Mr. Lee left ___ laptop in the meeting room.", opts: ["he","his","him","himself"], ans: 1, tag: "possessive", context: "Possessive adjective needed before the noun 'laptop'." },
-        { q: "The success of the project was ___.", opts: ["our","ours","us","we"], ans: 1, tag: "possessive", context: "Possessive pronoun standing alone after 'was'." },
-        { q: "Please send ___ résumé to HR.", opts: ["you","your","yours","yourself"], ans: 1, tag: "possessive", context: "Possessive adjective needed before the noun 'résumé'." },
-        { q: "That client is ___; we introduced them first.", opts: ["our","ours","us","we"], ans: 1, tag: "possessive", context: "Possessive pronoun standing alone after 'is'." }
-    ];
-
-    // ============================================================
-    // PRONOUNS - Group 2: Reflexive + Relative
-    // ============================================================
-    const pronounsGroup2 = [
-        // Reflexive Pronouns
-        { q: "The director introduced ___ to the new staff.", opts: ["him","himself","his","he"], ans: 1, tag: "reflexive", context: "Subject and object are the same person — 'he' → himself." },
-        { q: "I reviewed the contract ___.", opts: ["me","my","mine","myself"], ans: 3, tag: "reflexive", context: "Emphasizing that 'I' did it without help." },
-        { q: "Please help ___ to the refreshments.", opts: ["you","your","yours","yourself"], ans: 3, tag: "reflexive", context: "Fixed expression: 'help yourself'." },
-        { q: "She taught ___ to use the new software.", opts: ["she","her","hers","herself"], ans: 3, tag: "reflexive", context: "Subject 'she' performed the action on herself." },
-        { q: "The system will restart ___.", opts: ["it","its","itself","it's"], ans: 2, tag: "reflexive", context: "The machine performs the action on itself." },
-        { q: "We handled all the negotiations ___.", opts: ["us","our","ours","ourselves"], ans: 3, tag: "reflexive", context: "Emphasizing that 'we' did it without help." },
-        { q: "They organized the entire conference ___.", opts: ["them","their","theirs","themselves"], ans: 3, tag: "reflexive", context: "Plural third person reflexive pronoun." },
-        { q: "Make ___ comfortable in the waiting area.", opts: ["you","your","yours","yourself"], ans: 3, tag: "reflexive", context: "Fixed expression: 'make yourself comfortable'." },
-        { q: "He sent the email ___ without asking for help.", opts: ["him","his","himself","he"], ans: 2, tag: "reflexive", context: "Emphasizing that he did it independently." },
-        { q: "I hurt ___ while moving the furniture.", opts: ["I","me","my","myself"], ans: 3, tag: "reflexive", context: "Subject and object are the same person — 'I' → myself." },
-
-        // Relative Pronouns
-        { q: "The employee ___ won the award is in our team.", opts: ["which","who","whom","whose"], ans: 1, tag: "relative", context: "Replaces a person and acts as the subject." },
-        { q: "The report ___ she submitted was excellent.", opts: ["who","whom","which","whose"], ans: 2, tag: "relative", context: "Replaces a thing (the report)." },
-        { q: "This is the client ___ contract we signed last week.", opts: ["who","which","that","whose"], ans: 3, tag: "relative", context: "Shows possession (the client's contract)." },
-        { q: "The email ___ I received this morning is very urgent.", opts: ["who","whom","whose","that"], ans: 3, tag: "relative", context: "Replaces a thing; 'that' is commonly used." },
-        { q: "The manager ___ interviewed me was very professional.", opts: ["which","whose","who","whom"], ans: 2, tag: "relative", context: "Replaces a person and acts as the subject." },
-        { q: "The company ___ we work for is very successful.", opts: ["who","whom","which","whose"], ans: 2, tag: "relative", context: "Replaces an organization (not a person)." },
-        { q: "The person ___ we should contact is Ms. Lan.", opts: ["who","which","whose","whom"], ans: 3, tag: "relative", context: "Object pronoun for a person (formal)." },
-        { q: "Is there anything ___ I can help you with?", opts: ["who","whose","which","that"], ans: 3, tag: "relative", context: "'That' is used after 'anything'." },
-        { q: "The staff member ___ desk is next to mine is very helpful.", opts: ["who","whom","which","whose"], ans: 3, tag: "relative", context: "Shows possession (the staff member's desk)." },
-        { q: "I found the file ___ was missing.", opts: ["who","whom","which","whose"], ans: 2, tag: "relative", context: "Replaces a thing (the file) and acts as the subject." }
-    ];
-
-    // ============================================================
-    // PRONOUNS - Group 3: Indefinite + Demonstrative
-    // ============================================================
-    const pronounsGroup3 = [
-        // Indefinite Pronouns
-        { q: "___ called the office but didn't leave a name.", opts: ["Anyone","Someone","Everyone","No one"], ans: 1, tag: "indefinite", context: "Affirmative sentence — someone unspecified." },
-        { q: "Is ___ available to take this call?", opts: ["someone","everyone","anyone","no one"], ans: 2, tag: "indefinite", context: "Question — use 'anyone'." },
-        { q: "___ attended the training session — it was cancelled.", opts: ["Someone","Anyone","Everyone","Nobody"], ans: 3, tag: "indefinite", context: "Complete negation — no one showed up." },
-        { q: "___ must submit their timesheet by Friday.", opts: ["Anyone","Someone","Everyone","No one"], ans: 2, tag: "indefinite", context: "Refers to the whole group." },
-        { q: "I need to tell you ___.", opts: ["anything","nothing","everything","something"], ans: 3, tag: "indefinite", context: "Affirmative sentence — something unspecified." },
-        { q: "Did ___ go wrong with the shipment?", opts: ["something","anything","nothing","everything"], ans: 1, tag: "indefinite", context: "Question — use 'anything'." },
-        { q: "___ was resolved at the meeting — we need another session.", opts: ["Something","Anything","Nothing","Everything"], ans: 2, tag: "indefinite", context: "Complete negation — nothing was resolved." },
-        { q: "___ is ready for the product launch tomorrow.", opts: ["Something","Anything","Nothing","Everything"], ans: 3, tag: "indefinite", context: "All things are ready." },
-        { q: "Has ___ seen the sales report I left on the desk?", opts: ["someone","anyone","everyone","no one"], ans: 1, tag: "indefinite", context: "Question with 'has' — use 'anyone'." },
-        { q: "___ in the department knows how to use this system.", opts: ["Anyone","Someone","Everyone","No one"], ans: 2, tag: "indefinite", context: "Refers to the whole group, affirmative." },
-
-        // Demonstrative Pronouns
-        { q: "___ is the invoice you requested.", opts: ["That","This","These","Those"], ans: 1, tag: "demonstrative", context: "Singular, near the speaker (holding it)." },
-        { q: "___ are the files from last quarter.", opts: ["This","That","These","Those"], ans: 2, tag: "demonstrative", context: "Plural, near the speaker (pointing at them)." },
-        { q: "Who sent ___ email yesterday?", opts: ["this","that","these","those"], ans: 1, tag: "demonstrative", context: "Singular, distant in time (yesterday)." },
-        { q: "___ were the best sales figures we've ever had.", opts: ["This","That","These","Those"], ans: 3, tag: "demonstrative", context: "Plural, distant in time." },
-        { q: "___ is Mr. Park calling from Seoul.", opts: ["That","This","These","Those"], ans: 0, tag: "demonstrative", context: "Used on the phone for the person on the other end." },
-        { q: "Can you take a look at ___ documents on the table?", opts: ["this","that","these","those"], ans: 2, tag: "demonstrative", context: "Plural, near the speaker (on the table nearby)." },
-        { q: "___ is not what I ordered.", opts: ["That","This","These","Those"], ans: 1, tag: "demonstrative", context: "Singular, pointing at the item in front." },
-        { q: "___ were challenging times for the company.", opts: ["This","That","These","Those"], ans: 3, tag: "demonstrative", context: "Plural, distant in time (past)." },
-        { q: "Is ___ the branch manager speaking?", opts: ["this","that","these","those"], ans: 0, tag: "demonstrative", context: "Question on the phone — 'Is this...?'" },
-        { q: "___ are the main reasons for the delay.", opts: ["This","That","These","Those"], ans: 2, tag: "demonstrative", context: "Plural, listing reasons right now." }
-    ];
-
-    // ============================================================
-    // PRONOUNS - Group 4: Quantifiers
-    // ============================================================
-    const pronounsGroup4 = [
-        { 
-            q: "___ candidates passed the interview — they start Monday.", 
-            opts: ["Neither","Both","None","Either"], 
-            ans: 1, 
-            tag: "quantifier", 
-            context: "There are 2 candidates. Both passed." 
-        },
-        { 
-            q: "___ of the proposals met our requirements.", 
-            opts: ["Both","Either","Neither","All"], 
-            ans: 2, 
-            tag: "quantifier", 
-            context: "There are 2 proposals. Neither met the requirements." 
-        },
-        { 
-            q: "You can choose ___ date — Monday or Tuesday.", 
-            opts: ["both","neither","either","all"], 
-            ans: 2, 
-            tag: "quantifier", 
-            context: "There are 2 options. Choose one of them." 
-        },
-        { 
-            q: "___ staff members are required to complete the online training.", 
-            opts: ["Both","Either","Neither","All"], 
-            ans: 3, 
-            tag: "quantifier", 
-            context: "There are many staff members (3+). All must complete it." 
-        },
-        { 
-            q: "___ of the applications were complete — they all had missing documents.", 
-            opts: ["Both","Either","All","None"], 
-            ans: 3, 
-            tag: "quantifier", 
-            context: "There are many applications (3+). None were complete." 
-        },
-        { 
-            q: "This solution doesn't work. Can you suggest ___?", 
-            opts: ["other","the other","another","the others"], 
-            ans: 2, 
-            tag: "quantifier", 
-            context: "One more, not yet specified — 'another' = an + other." 
-        },
-        { 
-            q: "Some team members agreed; ___ were still unsure.", 
-            opts: ["other","another","the other","others"], 
-            ans: 3, 
-            tag: "quantifier", 
-            context: "Other people, not specifically identified — plural 'others'." 
-        },
-        { 
-            q: "We have two meeting rooms. One is occupied; ___ is free.", 
-            opts: ["other","another","the other","the others"], 
-            ans: 2, 
-            tag: "quantifier", 
-            context: "There are exactly 2 rooms. The one that remains." 
-        },
-        { 
-            q: "Three reports were submitted. Two were approved; ___ are pending.", 
-            opts: ["other","another","the other","the others"], 
-            ans: 3, 
-            tag: "quantifier", 
-            context: "There are 3 reports. The remaining one(s) are pending." 
-        },
-        { 
-            q: "___ the CEO and the CFO signed the agreement.", 
-            opts: ["Either","Neither","Both","All"], 
-            ans: 2, 
-            tag: "quantifier", 
-            context: "There are 2 people. Both signed." 
-        }
-    ];
-
-    // ============================================================
-    // TO BE SECTION
-    // ============================================================
-    const tobeItems = [
-        { q: "My father _____ a doctor.", opts: ["am","is","are","be"], ans: 1, tag: "tobe", context: "Subject 'My father' is singular → use 'is'." },
-        { q: "Mai and I _____ in the same class.", opts: ["am","is","are","be"], ans: 2, tag: "tobe", context: "Subject 'Mai and I' = We → plural → use 'are'." },
-        { q: "The students _____ in the classroom.", opts: ["am","is","are","be"], ans: 2, tag: "tobe", context: "Subject 'The students' = They → plural → use 'are'." },
-        { q: "The weather _____ cold today.", opts: ["am","is","are","be"], ans: 1, tag: "tobe", context: "Subject 'The weather' = It → singular → use 'is'." },
-        { q: "_____ he your brother?", opts: ["Do","Does","Is","Are"], ans: 2, tag: "tobe", context: "Subject 'he' → use 'Is' in questions." },
-        { q: "We _____ not from Ha Noi. We are from Hue.", opts: ["is","am","are","do"], ans: 2, tag: "tobe", context: "Subject 'We' → plural → use 'are'." },
-        { q: "I _____ 13 years old.", opts: ["am","is","are","be"], ans: 0, tag: "tobe", context: "Subject 'I' → use 'am'." },
-        { q: "_____ you a student?", opts: ["Is","Are","Am","Do"], ans: 1, tag: "tobe", context: "Subject 'you' → use 'Are' in questions." },
-        { q: "My parents _____ teachers.", opts: ["am","is","are","be"], ans: 2, tag: "tobe", context: "Subject 'My parents' = They → plural → use 'are'." },
-        { q: "My father _____ a doctor.", type: "fill", ans: "is", tag: "tobe", context: "Subject 'My father' is singular → use 'is'." },
-        { q: "My parents _____ teachers.", type: "fill", ans: "are", tag: "tobe", context: "Subject 'My parents' is plural → use 'are'." },
-        { q: "She is my friend. _____ name is Hoa.", type: "fill", ans: "Her", tag: "tobe", context: "Possessive adjective needed before 'name' → 'Her'." },
-        { q: "He _____ not a doctor. He is a teacher.", type: "fill", ans: "is", tag: "tobe", context: "Subject 'He' → use 'is'." },
-        { q: "You _____ very smart!", type: "fill", ans: "are", tag: "tobe", context: "Subject 'you' → use 'are'." },
-        { q: "She is a student. → Negative:", type: "fill", ans: "She is not a student.", alt: ["She isn't a student."], tag: "tobe", context: "Add 'not' after 'is'." },
-        { q: "I am from Vietnam. → Question:", type: "fill", ans: "Am I from Vietnam?", tag: "tobe", context: "Put 'am' before the subject." },
-        { q: "We are students. → Negative:", type: "fill", ans: "We are not students.", alt: ["We aren't students."], tag: "tobe", context: "Add 'not' after 'are'." },
-        { q: "You are my friend. → Negative:", type: "fill", ans: "You are not my friend.", alt: ["You aren't my friend."], tag: "tobe", context: "Add 'not' after 'are'." },
-        { q: "He is not happy. → Affirmative:", type: "fill", ans: "He is happy.", tag: "tobe", context: "Remove 'not' to make affirmative." },
-        { q: "Is she your teacher? → Answer 'No':", type: "fill", ans: "No, she isn't.", alt: ["No, she is not."], tag: "tobe", context: "Negative short answer for to be question." },
-        { q: "Are they doctors? → Answer 'Yes':", type: "fill", ans: "Yes, they are.", tag: "tobe", context: "Affirmative short answer for to be question." }
-    ];
-
-    // ============================================================
-    // VERBS SECTION
-    // ============================================================
-    const verbItems = [
-        { q: "My sister _____ not like spicy food.", opts: ["do","does","is","are"], ans: 1, tag: "verb", context: "Subject 'My sister' = She → use 'does' for negation." },
-        { q: "Peter _____ to school every day.", opts: ["go","goes","is go","do go"], ans: 1, tag: "verb", context: "Subject 'Peter' = He → verb + 'es'." },
-        { q: "_____ your parents work in a hospital?", opts: ["Does","Is","Do","Are"], ans: 2, tag: "verb", context: "Subject 'your parents' = They → use 'Do'." },
-        { q: "The cat _____ on the table right now.", opts: ["sit","sits","is sit","do sit"], ans: 1, tag: "verb", context: "Subject 'The cat' = It → verb + 's'." },
-        { q: "She _____ not play football.", opts: ["do","does","is","are"], ans: 1, tag: "verb", context: "Subject 'She' → use 'does' for negation." },
-        { q: "The boys _____ soccer after school every day.", opts: ["play","plays","is play","are play"], ans: 0, tag: "verb", context: "Subject 'The boys' = They → base verb (no -s)." },
-        { q: "She _____ (go) to school by bike.", type: "fill", ans: "goes", tag: "verb", context: "Subject 'She' → go + 'es'." },
-        { q: "The baby _____ (cry) at night.", type: "fill", ans: "cries", tag: "verb", context: "Subject = He/She → y → ies." },
-        { q: "They _____ (not/watch) cartoons.", type: "fill", ans: "don't watch", alt: ["do not watch"], tag: "verb", context: "Subject 'They' → don't + base verb." },
-        { q: "Tom _____ (not/brush) his teeth.", type: "fill", ans: "doesn't brush", alt: ["does not brush"], tag: "verb", context: "Subject 'Tom' = He → doesn't + base verb." },
-        { q: "My friends and I _____ music every day.", type: "fill", ans: "like", tag: "verb", context: "Subject 'My friends and I' = We → base verb." },
-        { q: "_____ she drink milk every morning?", type: "fill", ans: "Does", tag: "verb", context: "Subject 'she' → use 'Does'." },
-        { q: "My father _____ (work) in a bank.", type: "fill", ans: "works", tag: "verb", context: "Subject 'My father' = He → verb + 's'." },
-        { q: "My brother _____ (study) English every night.", type: "fill", ans: "studies", tag: "verb", context: "Subject 'My brother' = He → y → ies." },
-        { q: "The children _____ (not watch) TV in the morning.", type: "fill", ans: "don't watch", alt: ["do not watch"], tag: "verb", context: "Subject 'The children' = They → don't + base verb." },
-        { q: "We _____ (like) playing games.", type: "fill", ans: "like", tag: "verb", context: "Subject 'We' → base verb." },
-        { q: "Tom _____ (wash) the dishes after dinner.", type: "fill", ans: "washes", tag: "verb", context: "Subject 'Tom' = He → wash + 'es'." },
-        { q: "My sister _____ (not speak) French.", type: "fill", ans: "doesn't speak", alt: ["does not speak"], tag: "verb", context: "Subject 'My sister' = She → doesn't + base verb." },
-        { q: "They play football. → Negative:", type: "fill", ans: "They don't play football.", alt: ["They do not play football."], tag: "verb", context: "Subject 'They' → don't + base verb." },
-        { q: "He works at a hospital. → Question:", type: "fill", ans: "Does he work at a hospital?", tag: "verb", context: "Subject 'He' → Does + S + base verb?" },
-        { q: "She likes cats. → Question:", type: "fill", ans: "Does she like cats?", tag: "verb", context: "Subject 'She' → Does + S + base verb?" },
-        { q: "Tom and Lily study hard. → Question:", type: "fill", ans: "Do Tom and Lily study hard?", tag: "verb", context: "Plural subject → Do + S + base verb?" },
-        { q: "Do you live in Hanoi? → Answer 'Yes':", type: "fill", ans: "Yes, I do.", tag: "verb", context: "Affirmative short answer with 'do'." },
-        { q: "My dog runs fast. → Negative:", type: "fill", ans: "My dog doesn't run fast.", alt: ["My dog does not run fast."], tag: "verb", context: "Subject 'My dog' = It → doesn't + base verb." },
-        { q: "She doesn't eat meat. → Affirmative:", type: "fill", ans: "She eats meat.", tag: "verb", context: "Remove 'doesn't' → verb + 's'." },
-        { q: "We don't go to school on Sunday. → Affirmative:", type: "fill", ans: "We go to school on Sunday.", tag: "verb", context: "Remove 'don't' → base verb." }
-    ];
-
-    // ============================================================
-    // BUILD SECTIONS
-    // ============================================================
-    const sectionsData = [
-        { 
-            id: "pronouns1", 
-            label: "Personal + Possessive", 
-            icon: "fas fa-user", 
-            desc: "Đại từ nhân xưng (Personal) & Đại từ sở hữu (Possessive) — 20 câu", 
-            items: pronounsGroup1 
-        },
-        { 
-            id: "pronouns2", 
-            label: "Reflexive + Relative", 
-            icon: "fas fa-arrows-spin", 
-            desc: "Đại từ phản thân (Reflexive) & Đại từ quan hệ (Relative) — 20 câu", 
-            items: pronounsGroup2 
-        },
-        { 
-            id: "pronouns3", 
-            label: "Indefinite + Demonstrative", 
-            icon: "fas fa-circle-question", 
-            desc: "Đại từ bất định (Indefinite) & Đại từ chỉ định (Demonstrative) — 20 câu", 
-            items: pronounsGroup3 
-        },
-        { 
-            id: "pronouns4", 
-            label: "Quantifiers", 
-            icon: "fas fa-weight-scale", 
-            desc: "Lượng từ: Both/Neither/Either/All/None/Another/Other/Others — 10 câu", 
-            items: pronounsGroup4 
-        },
-        { 
-            id: "tobe", 
-            label: "To Be", 
-            icon: "fas fa-link", 
-            desc: "Động từ to be — am/is/are (21 câu)", 
-            items: tobeItems 
-        },
-        { 
-            id: "verbs", 
-            label: "Động từ thường", 
-            icon: "fas fa-bolt", 
-            desc: "Động từ thường thì hiện tại đơn — V/s/es (26 câu)", 
-            items: verbItems 
-        }
-    ];
-
-    let answerState = {};
-    let correctCount = 0;
-    let totalAnswered = 0;
-
-    function updateGlobalScoreUI() {
-        document.getElementById("scoreDisplay").innerText = `${correctCount} / ${totalAnswered}`;
-    }
-
-    function markAnswered(sectionId, idx, isCorrect) {
-        const key = `${sectionId}-${idx}`;
-        if (answerState[key]) return false;
-        answerState[key] = true;
-        totalAnswered++;
-        if (isCorrect) correctCount++;
-        updateGlobalScoreUI();
-        return true;
-    }
-
-    function isAlreadyAnswered(sectionId, idx) {
-        const key = `${sectionId}-${idx}`;
-        return !!answerState[key];
-    }
-
-    function getTagClass(tag) {
-        const map = {
-            'pronoun': 'pronoun',
-            'possessive': 'possessive',
-            'demonstrative': 'demonstrative',
-            'reflexive': 'reflexive',
-            'relative': 'relative',
-            'indefinite': 'indefinite',
-            'quantifier': 'quantifier',
-            'tobe': 'tobe',
-            'verb': 'verb'
-        };
-        return map[tag] || '';
-    }
-
-    function getTagLabel(tag) {
-        const map = {
-            'pronoun': 'Nhân xưng',
-            'possessive': 'Sở hữu',
-            'demonstrative': 'Chỉ định',
-            'reflexive': 'Phản thân',
-            'relative': 'Quan hệ',
-            'indefinite': 'Bất định',
-            'quantifier': 'Lượng từ',
-            'tobe': 'To Be',
-            'verb': 'Động từ'
-        };
-        return map[tag] || '';
-    }
-
-    function getExplanation(item, isCorrect, chosen) {
-        let exp = '';
-        if (isCorrect) {
-            exp = `✅ <strong>Chính xác!</strong> "${chosen}" là đáp án đúng.`;
-        } else {
-            exp = `❌ <strong>Sai!</strong> Đáp án đúng là: <strong>"${item.opts[item.ans]}"</strong>`;
-        }
-        
-        // Add explanation based on tag
-        const tag = item.tag;
-        const context = item.context || '';
-        
-        let detail = '';
-        if (tag === 'pronoun') {
-            detail = `Đây là đại từ nhân xưng. ${context}`;
-        } else if (tag === 'possessive') {
-            detail = `Đây là đại từ sở hữu. ${context}`;
-        } else if (tag === 'reflexive') {
-            detail = `Đây là đại từ phản thân. ${context}`;
-        } else if (tag === 'relative') {
-            detail = `Đây là đại từ quan hệ. ${context}`;
-        } else if (tag === 'indefinite') {
-            detail = `Đây là đại từ bất định. ${context}`;
-        } else if (tag === 'demonstrative') {
-            detail = `Đây là đại từ chỉ định. ${context}`;
-        } else if (tag === 'quantifier') {
-            detail = `Đây là lượng từ. ${context}`;
-        } else if (tag === 'tobe') {
-            detail = `Đây là động từ to be. ${context}`;
-        } else if (tag === 'verb') {
-            detail = `Đây là động từ thường. ${context}`;
-        }
-        
-        return `${exp}<span class="explain">💡 ${detail}</span>`;
-    }
-
-    function buildUI() {
-        const tabsContainer = document.getElementById("tabsContainer");
-        const sectionsContainer = document.getElementById("sectionsContainer");
-        tabsContainer.innerHTML = "";
-        sectionsContainer.innerHTML = "";
-
-        sectionsData.forEach((section, secIndex) => {
-            const tabBtn = document.createElement("button");
-            tabBtn.className = "tab-btn" + (secIndex === 0 ? " active" : "");
-            tabBtn.innerHTML = `<i class="${section.icon}"></i> ${section.label}`;
-            tabBtn.addEventListener("click", () => {
-                document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-                tabBtn.classList.add("active");
-                document.querySelectorAll(".section-card").forEach(card => card.classList.remove("active"));
-                document.getElementById(`card-${section.id}`).classList.add("active");
-            });
-            tabsContainer.appendChild(tabBtn);
-
-            const card = document.createElement("div");
-            card.className = "section-card" + (secIndex === 0 ? " active" : "");
-            card.id = `card-${section.id}`;
-            
-            let html = `
-                <div class="section-header">
-                    <h3><i class="${section.icon}" style="margin-right:8px;"></i> ${section.label}</h3>
-                    <p>${section.desc}</p>
+        <!-- Header -->
+        <header class="px-5 sm:px-8 pt-6 pb-5 bg-gradient-to-r from-[#f3f5ff] via-[#f8f6ff] to-[#f3f5ff] border-b border-[#e2e8f0]">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#eeedfe] text-[#3c3489] text-xs font-bold mb-2 border border-[#dcd9fb]">
+                        🌸 Ms.Nhi's English Class
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-bold text-[#1a202c] leading-snug">
+                        Bài tập thực hành — Bài 1: <span class="text-[#5a67d8]">Đại từ | To Be | Động từ thường</span>
+                    </h1>
+                    <p class="text-sm text-[#4a5568] mt-1">
+                        Hoàn thành từng tab bài tập bên dưới, kiểm tra đáp án và xem giải thích chi tiết nhé!
+                    </p>
                 </div>
-                <div class="exercise-grid" id="grid-${section.id}">
+
+                <!-- Hộp hiển thị điểm tổng -->
+                <div class="flex-shrink-0 bg-white border border-[#e2e8f0] rounded-2xl px-5 py-3 shadow-sm text-center min-w-[160px]">
+                    <div class="text-xs font-semibold text-[#64748b] uppercase tracking-wider">Điểm tổng tất cả</div>
+                    <div class="text-2xl font-bold text-[#5a67d8] mt-0.5" id="globalScore">0 / 55</div>
+                    <div class="w-full bg-[#eeedfe] h-2 rounded-full mt-2 overflow-hidden">
+                        <div id="globalProgressBar" class="bg-[#5a67d8] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Thanh Tab điều hướng các dạng bài -->
+        <div class="px-4 sm:px-7 pt-5 bg-white">
+            <div class="flex overflow-x-auto gap-2 pb-2" id="tabsBar">
+                <button onclick="switchTab('mcq')" id="tabBtn-mcq" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    1. Trắc nghiệm (MCQ)
+                </button>
+                <button onclick="switchTab('fill')" id="tabBtn-fill" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    2. Điền vào chỗ trống
+                </button>
+                <button onclick="switchTab('order')" id="tabBtn-order" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    3. Sắp xếp câu
+                </button>
+                <button onclick="switchTab('transform')" id="tabBtn-transform" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    4. Chuyển đổi câu
+                </button>
+                <button onclick="switchTab('translate')" id="tabBtn-translate" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    5. Dịch Việt - Anh
+                </button>
+            </div>
+        </div>
+
+        <!-- Khu vực nội dung các Tab -->
+        <main class="p-4 sm:p-7" id="tabsContent">
+            <!-- Nội dung sẽ được render bằng JS -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-5 px-4 bg-[#f8fafc] border-t border-[#e9edf2] text-sm font-semibold text-[#64748b]">
+            ✨ Ms.Nhi's English Class — Anh ngữ Quỳnh Nhi ✨
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // HỖ TRỢ TIỆN ÍCH (XÁO TRỘN, CHUẨN HÓA CHUỖI)
+        // ============================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function normalizeText(str) {
+            return (str || '')
+                .toLowerCase()
+                .replace(/’/g, "'")
+                .replace(/\s+/g, ' ')
+                .replace(/\s+([?.!,])/g, '$1')
+                .trim();
+        }
+
+        function normalizeSentence(str) {
+            // Bỏ dấu chấm cuối để linh hoạt hơn khi chấm nhưng vẫn kiểm tra cấu trúc chính
+            return normalizeText(str).replace(/[.]+$/, '');
+        }
+
+        // ============================================================
+        // DỮ LIỆU 5 TAB BÀI TẬP (55 CÂU - BÁM SÁT LÝ THUYẾT BÀI 1)
+        // ============================================================
+
+        // Tab 1: Trắc nghiệm (12 câu) - Đại từ nhân xưng, sở hữu, chỉ định, phản thân, lượng từ
+        const rawMCQ = [
+            {
+                id: 'm1', tag: 'Đại từ nhân xưng',
+                q: 'This is Anna. ___ is my sister. I love ___ very much.',
+                opts: ['She / her', 'Her / she', 'She / hers', 'Hers / her'],
+                ans: 'She / her',
+                exp: 'Chỗ trống 1 làm chủ ngữ thay cho "Anna" (nữ) → She. Chỗ trống 2 làm tân ngữ sau động từ "love" → her.'
+            },
+            {
+                id: 'm2', tag: 'Đại từ nhân xưng',
+                q: 'Peter and I are in the same class. ___ play football every afternoon.',
+                opts: ['They', 'We', 'You', 'He'],
+                ans: 'We',
+                exp: 'Nhóm người có mặt người nói ("Peter and I") → dùng đại từ nhân xưng "We".'
+            },
+            {
+                id: 'm3', tag: 'Sở hữu',
+                q: 'This is not my bag. ___ bag is on the chair, and this one is ___.',
+                opts: ['Mine / your', 'My / your', 'My / yours', 'Mine / yours'],
+                ans: 'My / yours',
+                exp: 'Trước danh từ "bag" dùng tính từ sở hữu "My". Đứng một mình không có danh từ sau dùng đại từ sở hữu "yours".'
+            },
+            {
+                id: 'm4', tag: 'Sở hữu',
+                q: 'The little cat is licking ___ paw right now.',
+                opts: ['it’s', 'it', 'itself', 'its'],
+                ans: 'its',
+                exp: 'Trước danh từ "paw" cần tính từ sở hữu của "it" là "its" (không có dấu nháy). "It\'s" nghĩa là "it is".'
+            },
+            {
+                id: 'm5', tag: 'Đại từ chỉ định',
+                q: 'Look at ___ birds flying high in the sky over there!',
+                opts: ['this', 'that', 'these', 'those'],
+                ans: 'those',
+                exp: 'Danh từ số nhiều "birds" ở xa ("over there") → dùng "those".'
+            },
+            {
+                id: 'm6', tag: 'Đại từ chỉ định',
+                q: '___ is my new watch right here on my wrist.',
+                opts: ['That', 'This', 'Those', 'These'],
+                ans: 'This',
+                exp: 'Vật số ít ở gần ("right here on my wrist") → dùng "This".'
+            },
+            {
+                id: 'm7', tag: 'Đại từ phản thân',
+                q: 'Tom accidentally cut ___ while cooking dinner yesterday.',
+                opts: ['him', 'his', 'himself', 'myself'],
+                ans: 'himself',
+                exp: 'Chủ ngữ "Tom" (He) và tân ngữ là cùng một người → dùng đại từ phản thân "himself".'
+            },
+            {
+                id: 'm8', tag: 'Đại từ phản thân',
+                q: 'We painted the whole living room ___ without any help.',
+                opts: ['ourselves', 'ourself', 'themselves', 'ours'],
+                ans: 'ourselves',
+                exp: 'Chủ ngữ "We" → đại từ phản thân nhấn mạnh tự làm là "ourselves".'
+            },
+            {
+                id: 'm9', tag: 'Lượng từ',
+                q: 'I have two brothers. ___ of them are doctors.',
+                opts: ['All', 'Both', 'None', 'Another'],
+                ans: 'Both',
+                exp: 'Dùng "Both" để chỉ cả hai người/vật ("two brothers"). "All" dùng cho từ 3 trở lên.'
+            },
+            {
+                id: 'm10', tag: 'Lượng từ',
+                q: '___ answer is correct. Both of them are wrong!',
+                opts: ['Both', 'All', 'Neither', 'None'],
+                ans: 'Neither',
+                exp: 'Không cái nào đúng trong hai lựa chọn ("Both of them are wrong") → dùng "Neither".'
+            },
+            {
+                id: 'm11', tag: 'Lượng từ',
+                q: 'This shirt is too small. Can I try ___ one?',
+                opts: ['another', 'other', 'others', 'the others'],
+                ans: 'another',
+                exp: 'Một cái khác không xác định, số ít ("one") → dùng "another".'
+            },
+            {
+                id: 'm12', tag: 'Lượng từ',
+                q: 'Some students like milk tea, while ___ prefer fruit juice.',
+                opts: ['other', 'another', 'the other', 'others'],
+                ans: 'others',
+                exp: 'Đóng vai trò đại từ số nhiều không xác định ("những học sinh khác") → dùng "others".'
+            }
+        ];
+
+        // Tab 2: Điền vào chỗ trống (12 câu) - To Be, Động từ thường, sở hữu/phản thân
+        const rawFill = [
+            {
+                id: 'f1', tag: 'To Be',
+                q: 'My father ___ (be) a hardworking engineer.',
+                ans: ['is'],
+                hint: 'am / is / are',
+                exp: 'Chủ ngữ "My father" tương ứng với "He" (số ít) → chia "is".'
+            },
+            {
+                id: 'f2', tag: 'To Be',
+                q: 'Mai and I ___ (be) very excited about the trip.',
+                ans: ['are'],
+                hint: 'am / is / are',
+                exp: 'Chủ ngữ "Mai and I" tương ứng với "We" (số nhiều) → chia "are".'
+            },
+            {
+                id: 'f3', tag: 'To Be',
+                q: 'I ___ (not / be) tired today. I feel great!',
+                ans: ["am not", "'m not"],
+                hint: 'phủ định với I',
+                exp: 'Với chủ ngữ "I", phủ định của To Be là "am not".'
+            },
+            {
+                id: 'f4', tag: 'Động từ thường',
+                q: 'She ___ (go) to school by bicycle every morning.',
+                ans: ['goes'],
+                hint: 'chia động từ go',
+                exp: 'Chủ ngữ "She", động từ "go" tận cùng bằng "o" → thêm "-es" thành "goes".'
+            },
+            {
+                id: 'f5', tag: 'Động từ thường',
+                q: 'The baby always ___ (cry) at night.',
+                ans: ['cries'],
+                hint: 'chia động từ cry',
+                exp: 'Chủ ngữ "The baby" (số ít), "cry" tận cùng phụ âm + y → đổi y thành "ies" → "cries".'
+            },
+            {
+                id: 'f6', tag: 'Động từ thường',
+                q: 'My brother ___ (watch) cartoons after dinner.',
+                ans: ['watches'],
+                hint: 'chia động từ watch',
+                exp: 'Chủ ngữ "My brother" (He), "watch" tận cùng bằng "ch" → thêm "-es" thành "watches".'
+            },
+            {
+                id: 'f7', tag: 'Động từ thường',
+                q: 'They ___ (not / like) spicy food.',
+                ans: ["don't like", 'do not like'],
+                hint: 'phủ định động từ thường',
+                exp: 'Chủ ngữ "They" (số nhiều) → mượn trợ động từ "don\'t" + V nguyên mẫu "like".'
+            },
+            {
+                id: 'f8', tag: 'Động từ thường',
+                q: 'Linda ___ (not / drink) coffee in the evening.',
+                ans: ["doesn't drink", 'does not drink'],
+                hint: 'phủ định động từ thường',
+                exp: 'Chủ ngữ "Linda" (She) → mượn "doesn\'t" + V nguyên mẫu "drink" (không thêm -s).'
+            },
+            {
+                id: 'f9', tag: 'Đại từ sở hữu',
+                q: 'This laptop belongs to me. It is ___.',
+                ans: ['mine'],
+                hint: 'đại từ sở hữu của I',
+                exp: 'Đứng một mình thay cho "my laptop" → dùng đại từ sở hữu "mine".'
+            },
+            {
+                id: 'f10', tag: 'Đại từ sở hữu',
+                q: 'That house belongs to them. That house is ___.',
+                ans: ['theirs'],
+                hint: 'đại từ sở hữu của they',
+                exp: 'Đứng một mình thay cho "their house" → dùng đại từ sở hữu "theirs".'
+            },
+            {
+                id: 'f11', tag: 'Đại từ phản thân',
+                q: 'She looked at ___ in the bathroom mirror.',
+                ans: ['herself'],
+                hint: 'phản thân của she',
+                exp: 'Chủ ngữ "She" tự nhìn chính mình → dùng "herself".'
+            },
+            {
+                id: 'f12', tag: 'Đại từ phản thân',
+                q: 'Be careful! Don’t hurt ___ with that knife.',
+                ans: ['yourself', 'yourselves'],
+                hint: 'phản thân của you',
+                exp: 'Câu mệnh lệnh hướng tới "you" → dùng "yourself" (hoặc "yourselves" nếu số nhiều).'
+            }
+        ];
+
+        // Tab 3: Sắp xếp câu (11 câu) - Dạng bấm chọn chip từ
+        const rawOrder = [
+            {
+                id: 'o1', tag: 'To Be (+)',
+                words: ['She', 'is', 'my', 'best', 'friend.'],
+                ans: 'She is my best friend.',
+                exp: 'Cấu trúc khẳng định To Be: S + am/is/are + ... → She is my best friend.'
+            },
+            {
+                id: 'o2', tag: 'To Be (−)',
+                words: ['They', "aren't", 'at', 'school', 'today.'],
+                ans: "They aren't at school today.",
+                exp: 'Cấu trúc phủ định To Be: S + am/is/are + not + ... → They aren\'t at school today.'
+            },
+            {
+                id: 'o3', tag: 'To Be (?)',
+                words: ['Is', 'he', 'your', 'English', 'teacher?'],
+                ans: 'Is he your English teacher?',
+                exp: 'Câu hỏi với To Be: Is/Are/Am + S + ...? → Is he your English teacher?'
+            },
+            {
+                id: 'o4', tag: 'Động từ thường (+)',
+                words: ['My', 'sister', 'studies', 'English', 'every', 'night.'],
+                ans: 'My sister studies English every night.',
+                exp: 'Chủ ngữ "My sister" (She) nên động từ "study" đổi thành "studies".'
+            },
+            {
+                id: 'o5', tag: 'Động từ thường (−)',
+                words: ['We', "don't", 'play', 'football', 'on', 'Mondays.'],
+                ans: "We don't play football on Mondays.",
+                exp: 'Phủ định với "We": S + don\'t + V nguyên mẫu.'
+            },
+            {
+                id: 'o6', tag: 'Động từ thường (?)',
+                words: ['Does', 'she', 'drink', 'milk', 'every', 'morning?'],
+                ans: 'Does she drink milk every morning?',
+                exp: 'Câu hỏi với "she": Does + S + V (nguyên mẫu)?'
+            },
+            {
+                id: 'o7', tag: 'Sở hữu',
+                words: ['This', 'red', 'notebook', 'is', 'mine.'],
+                ans: 'This red notebook is mine.',
+                exp: 'Đại từ chỉ định "This" + danh từ + is + đại từ sở hữu "mine".'
+            },
+            {
+                id: 'o8', tag: 'Chỉ định',
+                words: ['Those', 'are', 'my', 'new', 'shoes.'],
+                ans: 'Those are my new shoes.',
+                exp: '"Those" đi với động từ to be số nhiều "are".'
+            },
+            {
+                id: 'o9', tag: 'Phản thân',
+                words: ['I', 'made', 'this', 'cake', 'myself.'],
+                ans: 'I made this cake myself.',
+                exp: '"myself" dùng để nhấn mạnh chính tôi đã làm chiếc bánh này.'
+            },
+            {
+                id: 'o10', tag: 'Lượng từ',
+                words: ['Both', 'of', 'them', 'are', 'students.'],
+                ans: 'Both of them are students.',
+                exp: '"Both of them" (cả hai người họ) là số nhiều nên đi với "are".'
+            },
+            {
+                id: 'o11', tag: 'Lượng từ',
+                words: ['Can', 'I', 'have', 'another', 'cup?'],
+                ans: 'Can I have another cup?',
+                exp: '"another" đứng trước danh từ số ít không xác định "cup".'
+            }
+        ];
+
+        // Tab 4: Chuyển đổi câu (10 câu)
+        const rawTransform = [
+            {
+                id: 't1', tag: 'To Be → Phủ định (−)',
+                prompt: 'She is my teacher.',
+                instruction: 'Chuyển sang câu phủ định (−):',
+                ans: ["She is not my teacher.", "She isn't my teacher."],
+                exp: 'Thêm "not" ngay sau động từ To Be "is" → She isn\'t my teacher.'
+            },
+            {
+                id: 't2', tag: 'To Be → Nghi vấn (?)',
+                prompt: 'They are at home.',
+                instruction: 'Chuyển sang câu nghi vấn (?):',
+                ans: ['Are they at home?'],
+                exp: 'Đảo "Are" lên trước chủ ngữ "they" → Are they at home?'
+            },
+            {
+                id: 't3', tag: 'To Be → Khẳng định (+)',
+                prompt: 'He isn’t happy today.',
+                instruction: 'Chuyển sang câu khẳng định (+):',
+                ans: ['He is happy today.'],
+                exp: 'Bỏ "not" sau động từ To Be → He is happy today.'
+            },
+            {
+                id: 't4', tag: 'To Be → Nghi vấn (?)',
+                prompt: 'I am a good student.',
+                instruction: 'Chuyển sang câu nghi vấn (?):',
+                ans: ['Am I a good student?', 'Are you a good student?'],
+                exp: 'Đảo "Am" lên đầu câu → Am I a good student?'
+            },
+            {
+                id: 't5', tag: 'Động từ thường → Phủ định (−)',
+                prompt: 'She likes milk.',
+                instruction: 'Chuyển sang câu phủ định (−):',
+                ans: ["She doesn't like milk.", "She does not like milk."],
+                exp: 'Chủ ngữ "She" → mượn "doesn\'t" và đưa "likes" về nguyên mẫu "like".'
+            },
+            {
+                id: 't6', tag: 'Động từ thường → Phủ định (−)',
+                prompt: 'They play basketball every day.',
+                instruction: 'Chuyển sang câu phủ định (−):',
+                ans: ["They don't play basketball every day.", "They do not play basketball every day."],
+                exp: 'Chủ ngữ "They" → mượn "don\'t" + động từ nguyên mẫu "play".'
+            },
+            {
+                id: 't7', tag: 'Động từ thường → Nghi vấn (?)',
+                prompt: 'He watches TV at night.',
+                instruction: 'Chuyển sang câu nghi vấn (?):',
+                ans: ['Does he watch TV at night?'],
+                exp: 'Đảo "Does" lên đầu câu, đưa "watches" về nguyên mẫu "watch".'
+            },
+            {
+                id: 't8', tag: 'Động từ thường → Nghi vấn (?)',
+                prompt: 'You go to school by bus.',
+                instruction: 'Chuyển sang câu nghi vấn (?):',
+                ans: ['Do you go to school by bus?'],
+                exp: 'Chủ ngữ "you" → mượn trợ động từ "Do" đặt ở đầu câu.'
+            },
+            {
+                id: 't9', tag: 'Động từ thường → Khẳng định (+)',
+                prompt: "She doesn't study English.",
+                instruction: 'Chuyển sang câu khẳng định (+):',
+                ans: ['She studies English.'],
+                exp: 'Bỏ "doesn\'t", chia động từ "study" với "She" → "studies".'
+            },
+            {
+                id: 't10', tag: 'Động từ thường → Khẳng định (+)',
+                prompt: "We don't eat fast food.",
+                instruction: 'Chuyển sang câu khẳng định (+):',
+                ans: ['We eat fast food.'],
+                exp: 'Bỏ "don\'t", giữ nguyên động từ "eat" với chủ ngữ "We".'
+            }
+        ];
+
+        // Tab 5: Dịch Việt - Anh (10 câu)
+        const rawTranslate = [
+            {
+                id: 'v1', tag: 'Đại từ & To Be',
+                vi: 'Cô ấy là em gái của tôi.',
+                ans: ['She is my sister.', "She's my sister."],
+                exp: '"Cô ấy" → She, "là" → is, "em gái của tôi" → my sister.'
+            },
+            {
+                id: 'v2', tag: 'Đại từ & Động từ thường',
+                vi: 'Họ chơi bóng đá mỗi ngày.',
+                ans: ['They play football every day.', 'They play soccer every day.'],
+                exp: '"Họ" → They, động từ thường nguyên mẫu "play football/soccer every day".'
+            },
+            {
+                id: 'v3', tag: 'Đại từ sở hữu',
+                vi: 'Quyển sách này là của tôi.',
+                ans: ['This book is mine.'],
+                exp: 'Dùng đại từ chỉ định gần số ít "This" + danh từ + is + đại từ sở hữu "mine".'
+            },
+            {
+                id: 'v4', tag: 'Đại từ chỉ định',
+                vi: 'Những người kia là bạn của tôi.',
+                ans: ['Those are my friends.'],
+                exp: 'Số nhiều ở xa ("những người kia") → "Those are my friends."'
+            },
+            {
+                id: 'v5', tag: 'Đại từ phản thân',
+                vi: 'Tôi tự làm mình đau.',
+                ans: ['I hurt myself.'],
+                exp: 'Chủ ngữ "I" tự tác động lên bản thân → "I hurt myself."'
+            },
+            {
+                id: 'v6', tag: 'Lượng từ (Both)',
+                vi: 'Cả hai đều là học sinh.',
+                ans: ['Both of them are students.', 'They are both students.'],
+                exp: '"Cả hai" → dùng "Both of them are students."'
+            },
+            {
+                id: 'v7', tag: 'Lượng từ (Another)',
+                vi: 'Tôi có thể có một cái cốc khác không?',
+                ans: ['Can I have another cup?'],
+                exp: '"Một cái khác" (không xác định, số ít) → dùng "another".'
+            },
+            {
+                id: 'v8', tag: 'Phủ định với To Be',
+                vi: 'Họ không ở nhà.',
+                ans: ["They aren't at home.", 'They are not at home.'],
+                exp: 'Phủ định To Be với "They" → "They aren\'t / are not at home."'
+            },
+            {
+                id: 'v9', tag: 'Phủ định động từ thường',
+                vi: 'Anh ấy không thích sữa.',
+                ans: ["He doesn't like milk.", 'He does not like milk.'],
+                exp: 'Chủ ngữ "He" → mượn "doesn\'t" + V nguyên mẫu "like".'
+            },
+            {
+                id: 'v10', tag: 'Câu hỏi động từ thường',
+                vi: 'Bạn có thích âm nhạc không?',
+                ans: ['Do you like music?'],
+                exp: 'Câu hỏi với "you" → "Do you like music?"'
+            }
+        ];
+
+        // ============================================================
+        // QUẢN LÝ TRẠNG THÁI (STATE) TỪNG TAB ĐỘC LẬP
+        // ============================================================
+        const tabMeta = {
+            mcq: { title: 'Trắc nghiệm (MCQ)', desc: 'Chọn đáp án đúng nhất cho các câu về Đại từ & Lượng từ.', total: rawMCQ.length },
+            fill: { title: 'Điền vào chỗ trống', desc: 'Chia động từ To Be, Động từ thường hoặc điền đúng Đại từ vào ô trống.', total: rawFill.length },
+            order: { title: 'Sắp xếp câu', desc: 'Bấm vào các thẻ từ để ghép thành câu hoàn chỉnh. Bấm lại vào thẻ ở khung trên để bỏ chọn.', total: rawOrder.length },
+            transform: { title: 'Chuyển đổi câu', desc: 'Chuyển câu sang dạng khẳng định (+), phủ định (−) hoặc nghi vấn (?) theo yêu cầu.', total: rawTransform.length },
+            translate: { title: 'Dịch Việt - Anh', desc: 'Dịch các câu tiếng Việt ngắn gọn dưới đây sang tiếng Anh đúng ngữ pháp.', total: rawTranslate.length }
+        };
+
+        let activeTab = 'mcq';
+
+        const state = {
+            mcq: { items: [], answers: {}, checked: false, score: 0 },
+            fill: { items: [], answers: {}, checked: false, score: 0 },
+            order: { items: [], selectedIndices: {}, checked: false, score: 0 },
+            transform: { items: [], answers: {}, checked: false, score: 0 },
+            translate: { items: [], answers: {}, checked: false, score: 0 }
+        };
+
+        function initTabData(tabKey) {
+            if (tabKey === 'mcq') {
+                state.mcq.items = shuffleArray(rawMCQ).map(item => ({
+                    ...item,
+                    shuffledOpts: shuffleArray(item.opts)
+                }));
+                state.mcq.answers = {};
+                state.mcq.checked = false;
+                state.mcq.score = 0;
+            } else if (tabKey === 'fill') {
+                state.fill.items = shuffleArray(rawFill);
+                state.fill.answers = {};
+                state.fill.checked = false;
+                state.fill.score = 0;
+            } else if (tabKey === 'order') {
+                state.order.items = shuffleArray(rawOrder).map(item => ({
+                    ...item,
+                    shuffledWords: shuffleArray(item.words)
+                }));
+                state.order.selectedIndices = {};
+                state.order.items.forEach(it => state.order.selectedIndices[it.id] = []);
+                state.order.checked = false;
+                state.order.score = 0;
+            } else if (tabKey === 'transform') {
+                state.transform.items = shuffleArray(rawTransform);
+                state.transform.answers = {};
+                state.transform.checked = false;
+                state.transform.score = 0;
+            } else if (tabKey === 'translate') {
+                state.translate.items = shuffleArray(rawTranslate);
+                state.translate.answers = {};
+                state.translate.checked = false;
+                state.translate.score = 0;
+            }
+        }
+
+        // Khởi tạo dữ liệu ban đầu cho cả 5 tab
+        ['mcq', 'fill', 'order', 'transform', 'translate'].forEach(initTabData);
+
+        // ============================================================
+        // CẬP NHẬT GIAO DIỆN & ĐIỂM SỐ
+        // ============================================================
+        function updateGlobalScore() {
+            const totalAll = Object.values(tabMeta).reduce((sum, m) => sum + m.total, 0);
+            const scoreAll = Object.values(state).reduce((sum, s) => sum + s.score, 0);
+            document.getElementById('globalScore').textContent = `${scoreAll} / ${totalAll}`;
+            const pct = totalAll > 0 ? Math.round((scoreAll / totalAll) * 100) : 0;
+            document.getElementById('globalProgressBar').style.width = `${pct}%`;
+        }
+
+        function updateTabButtonsUI() {
+            Object.keys(tabMeta).forEach(key => {
+                const btn = document.getElementById(`tabBtn-${key}`);
+                if (key === activeTab) {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer bg-[#5a67d8] text-white border-[#5a67d8] shadow-[0_4px_12px_rgba(90,103,216,0.28)]';
+                } else {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer bg-[#f8fafc] text-[#4a5568] border-[#e2e8f0] hover:bg-[#edf2f7]';
+                }
+            });
+        }
+
+        function switchTab(tabKey) {
+            activeTab = tabKey;
+            updateTabButtonsUI();
+            renderActiveTab();
+        }
+
+        // ============================================================
+        // HÀM CHẤM ĐIỂM & LÀM LẠI TỪNG TAB
+        // ============================================================
+        function checkCurrentTab(tabKey) {
+            const s = state[tabKey];
+            let score = 0;
+
+            if (tabKey === 'mcq') {
+                s.items.forEach(it => {
+                    if (s.answers[it.id] === it.ans) score++;
+                });
+            } else if (tabKey === 'fill') {
+                s.items.forEach(it => {
+                    const userVal = normalizeText(s.answers[it.id]);
+                    if (it.ans.some(a => normalizeText(a) === userVal)) score++;
+                });
+            } else if (tabKey === 'order') {
+                s.items.forEach(it => {
+                    const built = (s.selectedIndices[it.id] || [])
+                        .map(idx => it.shuffledWords[idx])
+                        .join(' ');
+                    if (normalizeText(built) === normalizeText(it.ans)) score++;
+                });
+            } else if (tabKey === 'transform') {
+                s.items.forEach(it => {
+                    const userVal = normalizeSentence(s.answers[it.id]);
+                    if (it.ans.some(a => normalizeSentence(a) === userVal)) score++;
+                });
+            } else if (tabKey === 'translate') {
+                s.items.forEach(it => {
+                    const userVal = normalizeSentence(s.answers[it.id]);
+                    if (it.ans.some(a => normalizeSentence(a) === userVal)) score++;
+                });
+            }
+
+            s.score = score;
+            s.checked = true;
+            updateGlobalScore();
+            renderActiveTab();
+        }
+
+        function resetAndShuffleTab(tabKey) {
+            initTabData(tabKey);
+            updateGlobalScore();
+            renderActiveTab();
+        }
+
+        // Tương tác chọn đáp án MCQ
+        function selectMCQOption(itemId, opt) {
+            if (state.mcq.checked) return;
+            state.mcq.answers[itemId] = opt;
+            renderActiveTab();
+        }
+
+        // Tương tác nhập liệu Input (không re-render để giữ focus)
+        function handleInputChange(tabKey, itemId, val) {
+            state[tabKey].answers[itemId] = val;
+        }
+
+        // Tương tác chọn / bỏ chọn chip từ (Tab Sắp xếp câu)
+        function toggleWordChip(itemId, wordIdx) {
+            if (state.order.checked) return;
+            const list = state.order.selectedIndices[itemId];
+            const pos = list.indexOf(wordIdx);
+            if (pos === -1) {
+                list.push(wordIdx);
+            } else {
+                list.splice(pos, 1);
+            }
+            renderActiveTab();
+        }
+
+        // ============================================================
+        // RENDER NỘI DUNG TỪNG TAB
+        // ============================================================
+        function renderActionBar(tabKey, position = 'top') {
+            const s = state[tabKey];
+            const meta = tabMeta[tabKey];
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-2xl px-4 py-3 ${position === 'top' ? 'mb-5' : 'mt-6'}">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-[#4a5568]">Điểm tab này:</span>
+                        <span class="px-3 py-1 rounded-full bg-[#eeedfe] border border-[#d6d3fb] text-[#3c3489] font-bold text-sm">
+                            ${s.score} / ${meta.total}
+                        </span>
+                        ${s.checked ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full ${s.score === meta.total ? 'bg-[#eaf3de] text-[#2f6b0a] border border-[#b8da8a]' : 'bg-[#fef3c7] text-[#92400e] border border-[#fde68a]'}">${s.score === meta.total ? 'Xuất sắc! 🎉' : 'Đã chấm bài'}</span>` : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="checkCurrentTab('${tabKey}')" class="px-4 py-2 rounded-full bg-[#5a67d8] hover:bg-[#4c51bf] text-white font-bold text-sm transition shadow-sm cursor-pointer">
+                            ✅ Kiểm tra đáp án
+                        </button>
+                        <button onclick="resetAndShuffleTab('${tabKey}')" class="px-4 py-2 rounded-full bg-white hover:bg-[#edf2f7] text-[#4a5568] border border-[#cbd5e0] font-bold text-sm transition shadow-sm cursor-pointer">
+                            🔄 Làm lại &amp; Xáo trộn
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderActiveTab() {
+            const container = document.getElementById('tabsContent');
+            const meta = tabMeta[activeTab];
+            const s = state[activeTab];
+
+            let html = `
+                <div class="tab-panel">
+                    <div class="mb-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-[#1a202c]">${meta.title}</h2>
+                        <p class="text-sm text-[#64748b]">${meta.desc}</p>
+                    </div>
+                    ${renderActionBar(activeTab, 'top')}
+                    <div class="space-y-4">
             `;
 
-            section.items.forEach((item, idx) => {
-                const num = getGlobalNumber(secIndex, idx);
-                const tagLabel = getTagLabel(item.tag);
-                const tagClass = getTagClass(item.tag);
-                
-                html += `
-                    <div class="exercise-item" id="item-${section.id}-${idx}">
-                        <div class="ex-label">
-                            📝 Câu ${num}
-                            <span class="tag ${tagClass}">${tagLabel}</span>
+            if (activeTab === 'mcq') {
+                s.items.forEach((it, idx) => {
+                    const userAns = s.answers[it.id];
+                    const isCorrect = s.checked && userAns === it.ans;
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/45 border-[#b8da8a]'
+                            : 'bg-[#fcebeb]/50 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-semibold text-[#1a202c] mb-3">${it.q}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${it.shuffledOpts.map((opt, oi) => {
+                                    const letter = ['A', 'B', 'C', 'D'][oi];
+                                    const isSelected = userAns === opt;
+                                    let optStyle = 'bg-[#f8fafc] border-[#e2e8f0] text-[#2d3748] hover:bg-[#eeedfe] hover:border-[#a5b4fc]';
+                                    if (!s.checked && isSelected) {
+                                        optStyle = 'bg-[#eeedfe] border-[#5a67d8] text-[#3c3489] font-bold shadow-sm';
+                                    } else if (s.checked) {
+                                        if (opt === it.ans) {
+                                            optStyle = 'bg-[#eaf3de] border-[#b8da8a] text-[#2f6b0a] font-bold';
+                                        } else if (isSelected && opt !== it.ans) {
+                                            optStyle = 'bg-[#fcebeb] border-[#f5b8b8] text-[#b91c1c] line-through';
+                                        } else {
+                                            optStyle = 'bg-white border-[#edf2f7] text-[#94a3b8]';
+                                        }
+                                    }
+                                    return `
+                                        <button onclick="selectMCQOption('${it.id}', '${opt.replace(/'/g, "\\'")}')"
+                                            class="text-left px-4 py-2.5 rounded-xl border text-sm transition flex items-center gap-2.5 cursor-pointer ${optStyle}">
+                                            <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold border border-current/20 flex-shrink-0">${letter}</span>
+                                            <span>${opt}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Đáp án đúng là: <span class="underline">${it.ans}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
                         </div>
-                        <div class="ex-question">${item.q}</div>
-                        ${item.context ? `<div class="context-box">📌 ${item.context}</div>` : ''}
-                        <div id="content-${section.id}-${idx}"></div>
-                        <div class="feedback" id="fb-${section.id}-${idx}" style="display:none;"></div>
-                    </div>
-                `;
-            });
+                    `;
+                });
+            } else if (activeTab === 'fill') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeText(a) === normalizeText(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/45 border-[#b8da8a]'
+                            : 'bg-[#fcebeb]/50 border-[#f5b8b8]';
 
-            html += `</div>`;
-            card.innerHTML = html;
-            sectionsContainer.appendChild(card);
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-semibold text-[#1a202c] mb-3">${it.q}</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <input type="text"
+                                    value="${userVal.replace(/"/g, '&quot;')}"
+                                    oninput="handleInputChange('fill', '${it.id}', this.value)"
+                                    placeholder="Nhập đáp án (${it.hint})..."
+                                    ${s.checked ? 'disabled' : ''}
+                                    class="w-full sm:w-72 px-4 py-2 rounded-xl border border-[#cbd5e0] bg-white text-[#1a202c] text-sm font-medium focus:outline-none focus:border-[#5a67d8] focus:ring-2 focus:ring-[#5a67d8]/25 disabled:bg-[#f8fafc]">
+                            </div>
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Đáp án đúng: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'order') {
+                s.items.forEach((it, idx) => {
+                    const selected = s.selectedIndices[it.id] || [];
+                    const builtSentence = selected.map(wi => it.shuffledWords[wi]).join(' ');
+                    const isCorrect = s.checked && normalizeText(builtSentence) === normalizeText(it.ans);
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/45 border-[#b8da8a]'
+                            : 'bg-[#fcebeb]/50 border-[#f5b8b8]';
 
-            // Render each item
-            section.items.forEach((item, idx) => {
-                const contentHolder = document.getElementById(`content-${section.id}-${idx}`);
-                if (item.opts) {
-                    renderMC(section.id, idx, item, contentHolder);
-                } else {
-                    renderFill(section.id, idx, item, contentHolder);
-                }
-            });
-        });
-    }
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
 
-    function getGlobalNumber(secIdx, itemIdx) {
-        let sum = 0;
-        for (let i = 0; i < secIdx; i++) sum += sectionsData[i].items.length;
-        return sum + itemIdx + 1;
-    }
+                            <!-- Khung ghép câu -->
+                            <div class="min-h-[52px] p-2.5 rounded-xl border-2 border-dashed border-[#c7d2fe] bg-[#f8f9ff] flex flex-wrap gap-2 items-center mb-3">
+                                ${selected.length === 0
+                                    ? `<span class="text-xs text-[#64748b] italic">Bấm chọn các từ bên dưới để ghép câu...</span>`
+                                    : selected.map(wi => `
+                                        <button onclick="toggleWordChip('${it.id}', ${wi})"
+                                            class="chip-btn px-3 py-1.5 rounded-lg bg-[#5a67d8] hover:bg-[#4c51bf] text-white font-semibold text-sm shadow-sm cursor-pointer">
+                                            ${it.shuffledWords[wi]}
+                                        </button>
+                                    `).join('')
+                                }
+                            </div>
 
-    function renderMC(sectionId, idx, item, container) {
-        const optsDiv = document.createElement("div");
-        optsDiv.className = "mc-options";
-        const btns = [];
-        item.opts.forEach((opt, optIndex) => {
-            const btn = document.createElement("button");
-            btn.className = "mc-option-btn";
-            btn.innerText = opt;
-            btn.addEventListener("click", () => {
-                if (isAlreadyAnswered(sectionId, idx)) return;
-                const isCorrect = (optIndex === item.ans);
-                const success = markAnswered(sectionId, idx, isCorrect);
-                if (!success) return;
-                const fbDiv = document.getElementById(`fb-${sectionId}-${idx}`);
-                fbDiv.style.display = "block";
-                
-                const explanation = getExplanation(item, isCorrect, opt);
-                
-                if (isCorrect) {
-                    fbDiv.className = "feedback correct";
-                    fbDiv.innerHTML = explanation;
-                    btn.classList.add("mc-opt-correct");
-                } else {
-                    fbDiv.className = "feedback wrong";
-                    fbDiv.innerHTML = explanation;
-                    btn.classList.add("mc-opt-wrong");
-                    btns[item.ans].classList.add("mc-opt-correct");
-                }
-                btns.forEach(b => { b.style.pointerEvents = "none"; });
-            });
-            btns.push(btn);
-            optsDiv.appendChild(btn);
-        });
-        container.appendChild(optsDiv);
-    }
+                            <!-- Khung từ đã xáo trộn -->
+                            <div class="flex flex-wrap gap-2">
+                                ${it.shuffledWords.map((w, wi) => {
+                                    const isUsed = selected.includes(wi);
+                                    return `
+                                        <button onclick="toggleWordChip('${it.id}', ${wi})"
+                                            ${isUsed || s.checked ? 'disabled' : ''}
+                                            class="chip-btn px-3 py-1.5 rounded-lg border text-sm font-semibold transition ${
+                                                isUsed
+                                                    ? 'bg-[#f1f5f9] border-[#e2e8f0] text-[#cbd5e1] cursor-not-allowed'
+                                                    : 'bg-white border-[#cbd5e0] text-[#2d3748] hover:bg-[#eeedfe] hover:border-[#5a67d8] cursor-pointer shadow-sm'
+                                            }">
+                                            ${w}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
 
-    function renderFill(sectionId, idx, item, container) {
-        const wrapper = document.createElement("div");
-        const input = document.createElement("input");
-        input.type = "text";
-        input.placeholder = "Nhập đáp án...";
-        input.className = "fill-input";
-        const btn = document.createElement("button");
-        btn.innerText = "Kiểm tra";
-        btn.className = "check-btn";
-        btn.addEventListener("click", () => {
-            if (isAlreadyAnswered(sectionId, idx)) return;
-            const val = input.value.trim();
-            if (!val) return;
-            const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ");
-            const isMatch = norm(val) === norm(item.ans) || (item.alt && item.alt.some(a => norm(val) === norm(a)));
-            const success = markAnswered(sectionId, idx, isMatch);
-            if (!success) return;
-            const fbDiv = document.getElementById(`fb-${sectionId}-${idx}`);
-            fbDiv.style.display = "block";
-            
-            let explanation = '';
-            if (isMatch) {
-                explanation = `✅ <strong>Chính xác!</strong> "${val}" là đáp án đúng.<span class="explain">💡 ${item.context || ''}</span>`;
-                fbDiv.className = "feedback correct";
-                input.style.borderColor = "#48bb78";
-            } else {
-                explanation = `❌ <strong>Sai!</strong> Đáp án đúng là: <strong>"${item.ans}"</strong><span class="explain">💡 ${item.context || ''}</span>`;
-                fbDiv.className = "feedback wrong";
-                input.style.borderColor = "#f56565";
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Câu đúng là: <span class="underline">${it.ans}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'transform') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeSentence(a) === normalizeSentence(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/45 border-[#b8da8a]'
+                            : 'bg-[#fcebeb]/50 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#e6f1fb] text-[#1e4a76]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-bold text-[#1a202c] mb-1">${it.prompt}</p>
+                            <p class="text-xs text-[#64748b] mb-2.5">${it.instruction}</p>
+                            <input type="text"
+                                value="${userVal.replace(/"/g, '&quot;')}"
+                                oninput="handleInputChange('transform', '${it.id}', this.value)"
+                                placeholder="Gõ câu đã chuyển đổi vào đây..."
+                                ${s.checked ? 'disabled' : ''}
+                                class="w-full px-4 py-2.5 rounded-xl border border-[#cbd5e0] bg-white text-[#1a202c] text-sm font-medium focus:outline-none focus:border-[#5a67d8] focus:ring-2 focus:ring-[#5a67d8]/25 disabled:bg-[#f8fafc]">
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Đáp án đúng: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'translate') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeSentence(a) === normalizeSentence(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[#e9edf2]'
+                        : isCorrect
+                            ? 'bg-[#eaf3de]/45 border-[#b8da8a]'
+                            : 'bg-[#fcebeb]/50 border-[#f5b8b8]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#5a67d8]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#eeedfe] text-[#3c3489]">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-bold text-[#1a202c] mb-2.5">🇻🇳 ${it.vi}</p>
+                            <input type="text"
+                                value="${userVal.replace(/"/g, '&quot;')}"
+                                oninput="handleInputChange('translate', '${it.id}', this.value)"
+                                placeholder="Dịch sang tiếng Anh..."
+                                ${s.checked ? 'disabled' : ''}
+                                class="w-full px-4 py-2.5 rounded-xl border border-[#cbd5e0] bg-white text-[#1a202c] text-sm font-medium focus:outline-none focus:border-[#5a67d8] focus:ring-2 focus:ring-[#5a67d8]/25 disabled:bg-[#f8fafc]">
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#2f6b0a]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#b91c1c]">❌ Chưa đúng. Gợi ý chuẩn: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a5568] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
             }
-            fbDiv.innerHTML = explanation;
-            input.disabled = true;
-            btn.disabled = true;
-        });
-        wrapper.appendChild(input);
-        wrapper.appendChild(btn);
-        container.appendChild(wrapper);
-    }
 
-    function resetEverything() {
-        answerState = {};
-        correctCount = 0;
-        totalAnswered = 0;
-        updateGlobalScoreUI();
-        buildUI();
-    }
+            html += `
+                    </div>
+                    ${renderActionBar(activeTab, 'bottom')}
+                </div>
+            `;
 
-    document.getElementById("globalResetBtn").addEventListener("click", resetEverything);
-    buildUI();
-</script>
+            container.innerHTML = html;
+        }
+
+        // Khởi chạy giao diện
+        window.onload = function () {
+            updateTabButtonsUI();
+            updateGlobalScore();
+            renderActiveTab();
+        };
+    </script>
 </body>
 </html>
