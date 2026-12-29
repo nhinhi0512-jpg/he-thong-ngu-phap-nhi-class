@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài 12: Luyện tập Câu ghép & Câu phức | Anh Ngữ Toàn Diện</title>
+    <title>Bài 12: Luyện tập Câu ghép &amp; Câu phức | Lớp Tiếng Anh Cô Quỳnh Nhi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* ----- Reset & Biến màu xanh dương nhạt – xanh biển ----- */
         * {
             margin: 0;
             padding: 0;
@@ -21,21 +23,25 @@
             --light: #eef6fa;
             --dark: #1e4a5e;
             --gradient-start: #e3f0f7;
-            --gradient-end: #b6d4e6;
+            --gradient-mid: #caddf0;
+            --gradient-end: #b0cee2;
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Segoe UI', system-ui, Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            background: linear-gradient(145deg, #e3f0f7 0%, #caddf0 40%, #b0cee2 100%);
+            background: linear-gradient(145deg, var(--gradient-start) 0%, var(--gradient-mid) 40%, var(--gradient-end) 100%);
             min-height: 100vh;
             margin: 0;
-            padding: 0;
+            padding: 0 0 28px;
+            color: var(--primary);
         }
 
+        /* ----- HEADER đồng bộ file lý thuyết ----- */
         .master-header {
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -47,47 +53,57 @@
         }
 
         .nav-home {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: rgba(44, 110, 143, 0.10);
-            padding: 8px 20px;
+            padding: 9px 20px;
             border-radius: 60px;
             transition: all 0.2s ease;
             text-decoration: none;
             color: var(--primary);
             font-weight: 600;
+            font-size: 0.94rem;
         }
 
         .nav-home:hover {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             transform: translateY(-2px);
             box-shadow: 0 6px 14px rgba(44, 110, 143, 0.3);
         }
 
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: var(--primary);
-            transition: fill 0.2s;
+        .title-section {
+            text-align: center;
+            padding: 0.2rem 1rem;
         }
 
-        .nav-home:hover svg {
-            fill: white;
+        .title-section h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(44, 110, 143, 0.10);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+
+        .title-section .sub {
+            color: var(--dark);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 2px;
         }
 
         .nav-theory {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #2c6e8f, #1a4a60);
-            padding: 8px 24px;
+            padding: 9px 24px;
             border-radius: 60px;
             text-decoration: none;
-            color: white;
+            color: #ffffff;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.94rem;
             transition: all 0.2s;
             box-shadow: 0 4px 10px rgba(44, 110, 143, 0.25);
         }
@@ -98,69 +114,57 @@
             box-shadow: 0 8px 18px rgba(44, 110, 143, 0.35);
         }
 
-        .title-section {
-            text-align: center;
-            padding: 0.3rem 1rem;
-        }
-
-        .title-section h1 {
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-shadow: 0 2px 4px rgba(44, 110, 143, 0.10);
-            letter-spacing: -0.3px;
-        }
-
-        .title-section .sub {
-            color: var(--dark);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
+        /* ----- CONTAINER ----- */
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1180px;
+            margin: 1.6rem auto 1.5rem;
             padding: 0 1.2rem;
         }
 
+        /* ----- TABS dạng pill ----- */
         .tabs {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(4px);
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-radius: 60px;
             padding: 8px 12px;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
             flex-wrap: wrap;
             border: 1px solid #b0cee2;
         }
 
         .tab-btn {
-            padding: 12px 24px;
+            flex: 1 1 auto;
+            min-width: 170px;
+            padding: 11px 16px;
             border: none;
             background: rgba(44, 110, 143, 0.08);
-            font-weight: bold;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 0.88rem;
             color: var(--primary);
             cursor: pointer;
             border-radius: 40px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
+            font-family: inherit;
         }
 
-        .tab-btn:hover {
+        .tab-btn:hover:not(.active) {
             background: rgba(44, 110, 143, 0.20);
             transform: translateY(-2px);
         }
 
         .tab-btn.active {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             box-shadow: 0 6px 12px rgba(44, 110, 143, 0.25);
         }
 
         .tab-content {
             display: none;
-            animation: fadeSlide 0.4s ease;
+            animation: fadeSlide 0.32s ease;
         }
 
         .tab-content.active {
@@ -168,1131 +172,1332 @@
         }
 
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(10px);}
-            to { opacity: 1; transform: translateY(0);}
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ----- CARD CONTAINER ----- */
         .quiz-container {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(4px);
             border-radius: 32px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(44, 110, 143, 0.12);
-            border: 1px solid #d4e3ed;
-        }
-
-        h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 1rem;
-        }
-
-        .question {
-            background: #f6fbfe;
-            border-radius: 24px;
-            padding: 1.2rem;
             margin-bottom: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(44, 110, 143, 0.14);
             border: 1px solid #d4e3ed;
-            transition: all 0.2s;
         }
 
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-        }
-
-        .option-label {
+        .card-header-row {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
             gap: 12px;
-            background: #eef6fa;
-            padding: 10px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
+            margin-bottom: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px dashed #c8dce9;
         }
 
-        .option-label:hover {
-            background: #dcebf5;
-            transform: scale(0.98);
-        }
-
-        .option-label input {
+        .card-header-row h2 {
+            color: var(--primary);
+            border-left: 6px solid var(--secondary);
+            padding-left: 14px;
+            font-size: 1.32rem;
             margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
         }
 
-        .correct {
-            background: #c2e0d0 !important;
-            border-color: var(--success) !important;
-            color: #143e28;
+        .count-badge {
+            background: var(--light);
+            color: var(--secondary);
+            border: 1px solid #b0cee2;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
         }
 
-        .incorrect {
-            background: #f5d0d0 !important;
-            border-color: var(--danger) !important;
-            color: #752a2a;
+        .tab-desc {
+            background: var(--light);
+            border-left: 5px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.92rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.58;
         }
 
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #eef6fa;
-            border-left: 4px solid var(--accent);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
+        /* ----- PROGRESS BAR ----- */
+        .progress-wrap {
+            margin-bottom: 1.4rem;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, #2c6e8f, #1a4a60);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(44, 110, 143, 0.25);
-        }
-
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #1e5a78, #0f3b4f);
-            box-shadow: 0 8px 18px rgba(44, 110, 143, 0.35);
-        }
-
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #eef6fa;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
-            border: 2px solid #b0cee2;
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
         }
 
         .progress-bar {
             width: 100%;
-            height: 8px;
-            background: #e0e7ef;
-            border-radius: 4px;
-            margin-bottom: 1.5rem;
+            height: 10px;
+            background: #e0ecf3;
+            border-radius: 10px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, #2c6e8f, #4a8db7);
-            border-radius: 4px;
-            transition: width 0.3s ease;
+            border-radius: 10px;
+            transition: width 0.35s ease;
             width: 0%;
+        }
+
+        /* ----- QUESTIONS ----- */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-item {
+            background: #f6fbfe;
+            border-radius: 22px;
+            padding: 1.15rem 1.3rem;
+            border: 1.5px solid #d4e3ed;
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: #edf8f1;
+            border-color: var(--success);
+        }
+
+        .question-item.is-wrong {
+            background: #fdf2f2;
+            border-color: var(--danger);
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-label {
+            flex: 1 1 340px;
+            font-weight: 600;
+            font-size: 0.97rem;
+            color: var(--primary);
+            line-height: 1.62;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2c6e8f, #1a4a60);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #dcebf5;
+            color: var(--primary);
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.84rem;
+            color: var(--secondary);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .error-text {
+            color: #8b2020;
+            background: #fae2e2;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: underline wavy var(--danger);
+            text-underline-offset: 3px;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 10px 14px;
+            border: 1.5px solid #a9c7da;
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--primary);
+            font-family: inherit;
+            transition: all 0.2s ease;
+            min-width: 190px;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 141, 183, 0.22);
+        }
+
+        .question-item.is-correct .answer-input {
+            border: 2px solid var(--success);
+        }
+
+        .question-item.is-wrong .answer-input {
+            border: 2px solid var(--danger);
+        }
+
+        /* ----- WORD CHIPS (Tab 3) ----- */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .word-chip {
+            background: #e1eff7;
+            color: var(--primary);
+            border: 1px solid #b0cee2;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+            user-select: none;
+        }
+
+        .word-chip:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        .chip-tools {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 7px;
+            font-size: 0.82rem;
+            color: var(--dark);
+        }
+
+        .chip-tool-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chip-action-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.82rem;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        /* ----- FEEDBACK / EXPLANATION ----- */
+        .q-feedback {
+            display: none;
+            margin-top: 11px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.89rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.show {
+            display: block;
+        }
+
+        .q-feedback.correct {
+            background: #c2e0d0;
+            color: #143e28;
+            border-left: 4px solid var(--success);
+        }
+
+        .q-feedback.wrong {
+            background: #f5d0d0;
+            color: #752a2a;
+            border-left: 4px solid var(--danger);
+        }
+
+        /* ----- ACTION BUTTONS ----- */
+        .tab-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #c8dce9;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #2b7a4b, #1f5c38);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(43, 122, 75, 0.25);
+        }
+
+        .btn-reset {
+            background: var(--light);
+            color: var(--primary);
+            border: 1.5px solid #b0cee2;
+        }
+
+        .btn-reset:hover {
+            background: #dcebf5;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #2c6e8f, #1a4a60);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(44, 110, 143, 0.25);
+        }
+
+        .score-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 1rem;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #b0cee2;
+        }
+
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-banner.perfect {
+            background: #c2e0d0;
+            color: #143e28;
+            border-color: var(--success);
+        }
+
+        .score-banner.good {
+            background: #eef6fa;
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+
+        .score-banner.try-again {
+            background: #f5d0d0;
+            color: #752a2a;
+            border-color: var(--danger);
+        }
+
+        .note-tip {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid #b0cee2;
+            color: var(--primary);
+            border-radius: 18px;
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            text-align: center;
+            line-height: 1.5;
         }
 
         footer {
             text-align: center;
             color: var(--dark);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.8;
+            padding: 1.5rem 1rem 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            opacity: 0.9;
         }
 
-        @media (max-width: 700px) {
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 720px) {
             .master-header {
-                padding: 1rem;
+                padding: 0.9rem 1rem;
+                justify-content: center;
+            }
+            .title-section {
+                width: 100%;
+                order: -1;
+            }
+            .title-section h1 {
+                font-size: 1.18rem;
+            }
+            .nav-home, .nav-theory {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.86rem;
+            }
+            .tabs {
+                border-radius: 26px;
+                padding: 8px;
             }
             .tab-btn {
-                padding: 8px 16px;
+                min-width: calc(50% - 6px);
                 font-size: 0.8rem;
+                padding: 9px 10px;
             }
             .quiz-container {
-                padding: 1.2rem;
+                padding: 1.25rem 1rem;
+                border-radius: 24px;
+            }
+            .card-header-row h2 {
+                font-size: 1.1rem;
+            }
+            .answer-input {
+                max-width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="master-header">
-    <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/>
-        </svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
-    <div class="title-section">
-        <h1>✍️ Bài 12: Luyện tập Câu ghép & Câu phức</h1>
-        <div class="sub">Compound & Complex Sentences Practice</div>
-    </div>
-    <a href="./12. compound sentences and complex sentences.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-    </a>
-</div>
-
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('cau_ghep')">🔗 1. Câu ghép</button>
-        <button class="tab-btn" onclick="openTab('cau_phuc')">🧩 2. Câu phức</button>
-        <button class="tab-btn" onclick="openTab('tong_hop')">🎯 3. Tổng hợp</button>
+    <!-- ===== HEADER ===== -->
+    <div class="master-header">
+        <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
+            <span>🏠 Về trang chủ</span>
+        </a>
+        <div class="title-section">
+            <h1>✍️ Bài 12: Luyện tập Câu ghép &amp; Câu phức</h1>
+            <div class="sub">Compound &amp; Complex Sentences Practice</div>
+        </div>
+        <a href="./12. compound sentences and complex sentences.html" class="nav-theory">
+            <span>📖 Xem lý thuyết</span>
+        </a>
     </div>
 
-    <!-- TAB 1: CÂU GHÉP (25 câu) -->
-    <div id="cau_ghep" class="tab-content active">
-        <div class="quiz-container">
-            <h2>🔗 Luyện tập: Câu ghép (Compound Sentences)</h2>
-            <p>✅ Chọn liên từ kết hợp (FANBOYS) phù hợp để hoàn thành câu ghép.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress1"></div></div>
-            <form id="quizForm1">
-                <!-- 25 câu hỏi câu ghép -->
-                <div class="question" data-correct="A">
-                    <p class="question-text">1. She wanted to go out, _______ it was raining.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_1" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_1" value="D"> or</label>
-                    </div>
-                    <div class="explanation">☔ Hai ý trái ngược → dùng "but".</div>
-                </div>
+    <div class="container">
+        <!-- ===== 5 TABS ===== -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab1">🔗 1. Câu ghép (15 câu)</button>
+            <button class="tab-btn" data-tab="tab2">🧩 2. Câu phức (15 câu)</button>
+            <button class="tab-btn" data-tab="tab3">🔤 3. Sắp xếp từ (10 câu)</button>
+            <button class="tab-btn" data-tab="tab4">🔍 4. Tìm &amp; sửa lỗi sai (12 câu)</button>
+            <button class="tab-btn" data-tab="tab5">✍️ 5. Nối &amp; viết lại câu (10 câu)</button>
+        </div>
 
-                <div class="question" data-correct="B">
-                    <p class="question-text">2. I was tired, _______ I went to bed early.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_2" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="B"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="C"> for</label>
-                        <label class="option-label"><input type="radio" name="q1_2" value="D"> yet</label>
-                    </div>
-                    <div class="explanation">😴 Mệt → đi ngủ sớm (kết quả) → "so".</div>
-                </div>
+        <!-- ===== TAB PANELS ===== -->
+        <div id="tab1" class="tab-content active"></div>
+        <div id="tab2" class="tab-content"></div>
+        <div id="tab3" class="tab-content"></div>
+        <div id="tab4" class="tab-content"></div>
+        <div id="tab5" class="tab-content"></div>
 
-                <div class="question" data-correct="A">
-                    <p class="question-text">3. He doesn't like coffee, _______ does he like tea.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_3" value="A"> nor</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_3" value="D"> so</label>
-                    </div>
-                    <div class="explanation">🚫 "Nor" nối hai mệnh đề phủ định.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">4. You can have cake _______ ice cream for dessert.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_4" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="B"> or</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_4" value="D"> for</label>
-                    </div>
-                    <div class="explanation">🍰 Lựa chọn giữa hai món → "or".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. She is very young, _______ she is very wise.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_5" value="A"> yet</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_5" value="D"> nor</label>
-                    </div>
-                    <div class="explanation">🧠 Tương phản bất ngờ → "yet".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">6. He stayed home, _______ he was feeling unwell.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_6" value="A"> for</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="B"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_6" value="D"> or</label>
-                    </div>
-                    <div class="explanation">🤒 "For" = bởi vì (giải thích lý do).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">7. They wanted to go on a picnic, _______ the weather was bad.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_7" value="A"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_7" value="D"> for</label>
-                    </div>
-                    <div class="explanation">🌧️ Mong muốn nhưng thời tiết xấu → "but".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">8. I was late, _______ I missed the bus.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_8" value="A"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="C"> for</label>
-                        <label class="option-label"><input type="radio" name="q1_8" value="D"> yet</label>
-                    </div>
-                    <div class="explanation">🚌 Trễ → lỡ xe buýt (kết quả) → "so".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">9. He didn't study, _______ he passed the exam.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_9" value="A"> yet</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_9" value="D"> for</label>
-                    </div>
-                    <div class="explanation">📝 Không học nhưng vẫn đỗ → "yet".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">10. You can stay here, _______ you can go home.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_10" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="B"> or</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_10" value="D"> nor</label>
-                    </div>
-                    <div class="explanation">🚪 Lựa chọn giữa hai hành động → "or".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">11. She is intelligent, _______ she lacks experience.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_11" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_11" value="D"> for</label>
-                    </div>
-                    <div class="explanation">🧠 Thông minh nhưng thiếu kinh nghiệm → "but".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">12. I like tea, _______ he likes coffee.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_12" value="A"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_12" value="D"> yet</label>
-                    </div>
-                    <div class="explanation">☕ Thêm thông tin tương đồng → "and".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">13. We can go to the beach, _______ we can stay home.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_13" value="A"> or</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_13" value="D"> so</label>
-                    </div>
-                    <div class="explanation">🏖️ Hai lựa chọn → "or".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">14. I want to go, _______ I'm too busy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_14" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_14" value="D"> for</label>
-                    </div>
-                    <div class="explanation">⏳ Muốn đi nhưng bận → "but".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">15. She speaks English, _______ she doesn't speak French.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_15" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_15" value="D"> or</label>
-                    </div>
-                    <div class="explanation">🗣️ Nói tiếng Anh nhưng không nói tiếng Pháp → "but".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">16. He didn't eat breakfast, _______ he was hungry.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_16" value="A"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="C"> for</label>
-                        <label class="option-label"><input type="radio" name="q1_16" value="D"> yet</label>
-                    </div>
-                    <div class="explanation">🍽️ Không ăn sáng nên đói → "so".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">17. She studied hard, _______ she passed the test.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_17" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="B"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="C"> for</label>
-                        <label class="option-label"><input type="radio" name="q1_17" value="D"> yet</label>
-                    </div>
-                    <div class="explanation">📚 Học chăm nên đỗ → "so".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. He is rich, _______ he is not happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_18" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_18" value="D"> or</label>
-                    </div>
-                    <div class="explanation">💰 Giàu nhưng không hạnh phúc → "but".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">19. She can sing, _______ she can dance.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_19" value="A"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_19" value="D"> yet</label>
-                    </div>
-                    <div class="explanation">🎤 Vừa hát vừa nhảy → "and".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">20. He didn't call, _______ did he send a message.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_20" value="A"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="B"> nor</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_20" value="D"> so</label>
-                    </div>
-                    <div class="explanation">📱 Không gọi cũng không nhắn → "nor".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">21. She was tired, _______ she kept working.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_21" value="A"> yet</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_21" value="D"> for</label>
-                    </div>
-                    <div class="explanation">😓 Mệt nhưng vẫn làm việc → "yet".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">22. I woke up late, _______ I missed the bus.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_22" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="B"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="C"> for</label>
-                        <label class="option-label"><input type="radio" name="q1_22" value="D"> yet</label>
-                    </div>
-                    <div class="explanation">⏰ Dậy muộn nên lỡ xe → "so".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">23. He loves her, _______ she doesn't love him.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_23" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_23" value="D"> or</label>
-                    </div>
-                    <div class="explanation">💔 Yêu nhưng không được đáp lại → "but".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">24. We can go now, _______ we can wait.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_24" value="A"> or</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_24" value="D"> so</label>
-                    </div>
-                    <div class="explanation">⏳ Lựa chọn đi ngay hay chờ → "or".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">25. She is both smart _______ hardworking.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1_25" value="A"> and</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q1_25" value="D"> or</label>
-                    </div>
-                    <div class="explanation">🧠 Both... and → "and".</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm1', 'progress1', 'result1')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result1" class="result-score"></div>
+        <div class="note-tip">
+            💡 Hệ thống tự động bỏ khoảng trắng thừa, không phân biệt chữ hoa/thường, bỏ dấu câu cuối câu và chấp nhận các đáp án tương đương (ví dụ: <strong>although / though / even though</strong>, <strong>because / since / as</strong>, <strong>don't / do not</strong>).
         </div>
     </div>
 
-    <!-- TAB 2: CÂU PHỨC (25 câu) -->
-    <div id="cau_phuc" class="tab-content">
-        <div class="quiz-container">
-            <h2>🧩 Luyện tập: Câu phức (Complex Sentences)</h2>
-            <p>✅ Chọn liên từ phụ thuộc phù hợp để hoàn thành câu phức.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress2"></div></div>
-            <form id="quizForm2">
-                <div class="question" data-correct="A">
-                    <p class="question-text">1. _______ it was raining, we stayed inside.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_1" value="A"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_1" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">🌧️ Lý do → "Because".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">2. We stayed inside _______ it was raining.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_2" value="A"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="B"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="C"> if</label>
-                        <label class="option-label"><input type="radio" name="q2_2" value="D"> unless</label>
-                    </div>
-                    <div class="explanation">🌧️ Lý do → "because".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">3. _______ she was tired, she finished her homework.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_3" value="A"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="B"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_3" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">😓 Mặc dù mệt vẫn làm bài → "Although".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">4. She finished her homework _______ she was tired.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_4" value="A"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="B"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="C"> if</label>
-                        <label class="option-label"><input type="radio" name="q2_4" value="D"> unless</label>
-                    </div>
-                    <div class="explanation">😓 Mặc dù mệt → "although".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. _______ you study, you will pass the exam.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_5" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="C"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_5" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">📚 Điều kiện → "If".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">6. He called me _______ I was eating.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_6" value="A"> when</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="B"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="C"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_6" value="D"> if</label>
-                    </div>
-                    <div class="explanation">🍽️ Thời điểm → "when".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">7. _______ it was late, we went home.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_7" value="A"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_7" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">🌙 Lý do → "Because".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">8. She saved money _______ she could travel.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_8" value="A"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="B"> so that</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="C"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_8" value="D"> if</label>
-                    </div>
-                    <div class="explanation">✈️ Mục đích → "so that".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">9. _______ the weather was bad, they went on a picnic.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_9" value="A"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="B"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_9" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">🌧️ Mặc dù thời tiết xấu → "Although".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">10. We went out _______ it was raining.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_10" value="A"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="B"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="C"> if</label>
-                        <label class="option-label"><input type="radio" name="q2_10" value="D"> unless</label>
-                    </div>
-                    <div class="explanation">🌧️ Mặc dù mưa vẫn đi → "although".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">11. _______ you don't study, you will fail.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_11" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="C"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_11" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">📚 Điều kiện → "If".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">12. He left _______ I arrived.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_12" value="A"> before</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="B"> after</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="C"> when</label>
-                        <label class="option-label"><input type="radio" name="q2_12" value="D"> while</label>
-                    </div>
-                    <div class="explanation">⏰ Thời gian → "before".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. She called me _______ I had left.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_13" value="A"> before</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="B"> after</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="C"> when</label>
-                        <label class="option-label"><input type="radio" name="q2_13" value="D"> while</label>
-                    </div>
-                    <div class="explanation">⏰ Thời gian → "after".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">14. _______ he was hungry, he ate a sandwich.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_14" value="A"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_14" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">🍽️ Lý do → "Because".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">15. He ate a sandwich _______ he was hungry.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_15" value="A"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="B"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="C"> if</label>
-                        <label class="option-label"><input type="radio" name="q2_15" value="D"> unless</label>
-                    </div>
-                    <div class="explanation">🍽️ Lý do → "because".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">16. _______ she was sick, she went to school.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_16" value="A"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="B"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_16" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">🤒 Mặc dù ốm vẫn đi học → "Although".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">17. We waited _______ he arrived.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_17" value="A"> until</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="B"> after</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="C"> before</label>
-                        <label class="option-label"><input type="radio" name="q2_17" value="D"> while</label>
-                    </div>
-                    <div class="explanation">⏳ Thời gian → "until".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. _______ you are ready, we will start.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_18" value="A"> When</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="C"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_18" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">⏰ Thời điểm → "When".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">19. He studied hard _______ he could get a scholarship.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_19" value="A"> so that</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="B"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="C"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_19" value="D"> if</label>
-                    </div>
-                    <div class="explanation">🎓 Mục đích → "so that".</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">20. _______ it was sunny, we stayed inside.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_20" value="A"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_20" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">☀️ Mặc dù trời nắng vẫn ở trong → "Although".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">21. _______ you apologize, I won't forgive you.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_21" value="A"> Unless</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="B"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="C"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_21" value="D"> Because</label>
-                    </div>
-                    <div class="explanation">😤 Trừ khi xin lỗi → "Unless".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">22. She was singing _______ she was cooking.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_22" value="A"> while</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="B"> before</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="C"> after</label>
-                        <label class="option-label"><input type="radio" name="q2_22" value="D"> until</label>
-                    </div>
-                    <div class="explanation">🎵 Cùng lúc → "while".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">23. _______ you finish your homework, you can watch TV.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_23" value="A"> After</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="B"> Before</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="C"> While</label>
-                        <label class="option-label"><input type="radio" name="q2_23" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">📺 Thời gian → "After".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">24. He ran fast _______ he could catch the train.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_24" value="A"> so that</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="B"> although</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="C"> because</label>
-                        <label class="option-label"><input type="radio" name="q2_24" value="D"> if</label>
-                    </div>
-                    <div class="explanation">🚄 Mục đích → "so that".</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">25. _______ he is rich, he is not happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2_25" value="A"> Although</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="B"> Because</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q2_25" value="D"> Unless</label>
-                    </div>
-                    <div class="explanation">💰 Mặc dù giàu không hạnh phúc → "Although".</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm2', 'progress2', 'result2')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result2" class="result-score"></div>
-        </div>
-    </div>
-
-    <!-- TAB 3: TỔNG HỢP (25 câu) -->
-    <div id="tong_hop" class="tab-content">
-        <div class="quiz-container">
-            <h2>🎯 Luyện tập tổng hợp: Câu ghép & Câu phức</h2>
-            <p>✅ Chọn đáp án đúng (có thể là liên từ kết hợp hoặc phụ thuộc).</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress3"></div></div>
-            <form id="quizForm3">
-                <div class="question" data-correct="A">
-                    <p class="question-text">1. She was tired, _______ she went to bed early.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_1" value="A"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="B"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="C"> although</label>
-                        <label class="option-label"><input type="radio" name="q3_1" value="D"> if</label>
-                    </div>
-                    <div class="explanation">😴 Mệt nên đi ngủ → "so" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">2. _______ she was tired, she went to bed early.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_2" value="A"> So</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="B"> Because</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="C"> Although</label>
-                        <label class="option-label"><input type="radio" name="q3_2" value="D"> If</label>
-                    </div>
-                    <div class="explanation">😴 Vì mệt nên đi ngủ → "Because" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">3. He is rich, _______ he is not happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_3" value="A"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="C"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_3" value="D"> although</label>
-                    </div>
-                    <div class="explanation">💰 Giàu nhưng không hạnh phúc → "but" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">4. _______ he is rich, he is not happy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_4" value="A"> Because</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="B"> If</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="C"> So</label>
-                        <label class="option-label"><input type="radio" name="q3_4" value="D"> Although</label>
-                    </div>
-                    <div class="explanation">💰 Mặc dù giàu không hạnh phúc → "Although" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">5. I woke up late, _______ I missed the bus.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_5" value="A"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="B"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="C"> although</label>
-                        <label class="option-label"><input type="radio" name="q3_5" value="D"> if</label>
-                    </div>
-                    <div class="explanation">⏰ Dậy muộn nên lỡ xe → "so" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">6. _______ I woke up late, I missed the bus.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_6" value="A"> So</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="B"> Because</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="C"> Although</label>
-                        <label class="option-label"><input type="radio" name="q3_6" value="D"> If</label>
-                    </div>
-                    <div class="explanation">⏰ Vì dậy muộn nên lỡ xe → "Because" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">7. You can have tea _______ coffee.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_7" value="A"> or</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_7" value="D"> so</label>
-                    </div>
-                    <div class="explanation">☕ Lựa chọn → "or" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">8. She studied hard, _______ she passed the test.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_8" value="A"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="B"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="C"> although</label>
-                        <label class="option-label"><input type="radio" name="q3_8" value="D"> if</label>
-                    </div>
-                    <div class="explanation">📚 Học chăm nên đỗ → "so" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">9. _______ she studied hard, she passed the test.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_9" value="A"> So</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="B"> Because</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="C"> Although</label>
-                        <label class="option-label"><input type="radio" name="q3_9" value="D"> If</label>
-                    </div>
-                    <div class="explanation">📚 Vì học chăm nên đỗ → "Because" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">10. He doesn't like tea, _______ does he like coffee.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_10" value="A"> nor</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_10" value="D"> so</label>
-                    </div>
-                    <div class="explanation">🚫 Không thích cả hai → "nor" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">11. _______ it was raining, we went out.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_11" value="A"> Because</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q3_11" value="D"> So</label>
-                    </div>
-                    <div class="explanation">🌧️ Mặc dù mưa vẫn đi → "Although" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">12. We went out _______ it was raining.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_12" value="A"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="B"> although</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="C"> if</label>
-                        <label class="option-label"><input type="radio" name="q3_12" value="D"> so</label>
-                    </div>
-                    <div class="explanation">🌧️ Mặc dù mưa → "although" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">13. She is young, _______ she is very wise.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_13" value="A"> yet</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_13" value="D"> because</label>
-                    </div>
-                    <div class="explanation">🧠 Trẻ nhưng khôn ngoan → "yet" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">14. _______ you work hard, you will succeed.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_14" value="A"> If</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="C"> Because</label>
-                        <label class="option-label"><input type="radio" name="q3_14" value="D"> So</label>
-                    </div>
-                    <div class="explanation">💪 Điều kiện → "If" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">15. He called me _______ I was sleeping.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_15" value="A"> while</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="B"> before</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="C"> after</label>
-                        <label class="option-label"><input type="radio" name="q3_15" value="D"> until</label>
-                    </div>
-                    <div class="explanation">😴 Cùng lúc → "while" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">16. She wanted to go, _______ she was too busy.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_16" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_16" value="D"> or</label>
-                    </div>
-                    <div class="explanation">⏳ Muốn đi nhưng bận → "but" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">17. _______ she was busy, she helped me.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_17" value="A"> Because</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="B"> Although</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="C"> If</label>
-                        <label class="option-label"><input type="radio" name="q3_17" value="D"> So</label>
-                    </div>
-                    <div class="explanation">🤝 Mặc dù bận vẫn giúp → "Although" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">18. I like tea, _______ he likes coffee.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_18" value="A"> and</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="B"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_18" value="D"> or</label>
-                    </div>
-                    <div class="explanation">☕ Thêm thông tin → "and" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">19. She not only sings _______ also dances.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_19" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_19" value="D"> or</label>
-                    </div>
-                    <div class="explanation">🎤 Not only... but also → "but" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">20. _______ you apologize, I won't forgive you.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_20" value="A"> Unless</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="B"> If</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="C"> Although</label>
-                        <label class="option-label"><input type="radio" name="q3_20" value="D"> Because</label>
-                    </div>
-                    <div class="explanation">😤 Trừ khi xin lỗi → "Unless" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">21. He is both smart _______ hardworking.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_21" value="A"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="B"> and</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="C"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_21" value="D"> or</label>
-                    </div>
-                    <div class="explanation">🧠 Both... and → "and" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">22. She stayed home _______ she was sick.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_22" value="A"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="B"> although</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="C"> if</label>
-                        <label class="option-label"><input type="radio" name="q3_22" value="D"> unless</label>
-                    </div>
-                    <div class="explanation">🤒 Vì ốm → "because" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">23. She was sick, _______ she stayed home.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_23" value="A"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="B"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="C"> but</label>
-                        <label class="option-label"><input type="radio" name="q3_23" value="D"> or</label>
-                    </div>
-                    <div class="explanation">🤒 Ốm nên ở nhà → "so" (câu ghép).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">24. We waited _______ he arrived.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_24" value="A"> until</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="B"> after</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="C"> before</label>
-                        <label class="option-label"><input type="radio" name="q3_24" value="D"> while</label>
-                    </div>
-                    <div class="explanation">⏳ Chờ đến khi → "until" (câu phức).</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">25. She ran fast, _______ she caught the train.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3_25" value="A"> so</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="B"> because</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="C"> although</label>
-                        <label class="option-label"><input type="radio" name="q3_25" value="D"> if</label>
-                    </div>
-                    <div class="explanation">🏃 Chạy nhanh nên bắt kịp → "so" (câu ghép).</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm3', 'progress3', 'result3')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result3" class="result-score"></div>
-        </div>
-    </div>
-</div>
-
-<footer>
-    ✨ Bài 12: Luyện tập Câu ghép & Câu phức | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
-</footer>
+    <footer>
+        ✨ Bài 12: Luyện tập Câu ghép &amp; Câu phức | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
+    </footer>
 
 <script>
-    function openTab(tabId) {
-        const contents = document.querySelectorAll('.tab-content');
-        contents.forEach(c => c.classList.remove('active'));
-        const btns = document.querySelectorAll('.tab-btn');
-        btns.forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        const activeBtn = Array.from(btns).find(btn => btn.getAttribute('onclick').includes(tabId));
-        if (activeBtn) activeBtn.classList.add('active');
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU 5 TAB BÀI TẬP (TỔNG CỘNG 62 CÂU - KHÔNG DÙNG TRẮC NGHIỆM)
+    // =========================================================================
+    const TABS_DATA = {
+        tab1: {
+            title: "🔗 1. Câu ghép (Compound Sentences)",
+            desc: "Điền liên từ kết hợp <strong>FANBOYS</strong> (<em>for, and, nor, but, or, yet, so</em>) hoặc từ còn thiếu trong cặp <strong>liên từ tương quan</strong> (<em>both...and, either...or, neither...nor, not only...but also</em>).",
+            type: "input",
+            questions: [
+                {
+                    prompt: "He stayed home, ____ he was feeling unwell. (vì, bởi vì)",
+                    tag: "FANBOYS - For",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["for", "because"],
+                    displayAnswer: "for",
+                    explanation: "'for' là liên từ kết hợp nghĩa 'vì, bởi vì', nối 2 mệnh đề độc lập có dấu phẩy."
+                },
+                {
+                    prompt: "She sings beautifully, ____ he plays the guitar well. (và)",
+                    tag: "FANBOYS - And",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["and"],
+                    displayAnswer: "and",
+                    explanation: "Hai ý bổ sung tương đồng → dùng 'and'."
+                },
+                {
+                    prompt: "He didn't call me, ____ did he send a text message. (cũng không)",
+                    tag: "FANBOYS - Nor",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["nor"],
+                    displayAnswer: "nor",
+                    explanation: "'nor' nối hai mệnh đề phủ định và kèm đảo ngữ 'did he send'."
+                },
+                {
+                    prompt: "She wanted to go out, ____ it was raining heavily. (nhưng)",
+                    tag: "FANBOYS - But",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["but", "yet"],
+                    displayAnswer: "but",
+                    explanation: "Hai ý trái ngược nhau → dùng 'but' (hoặc 'yet')."
+                },
+                {
+                    prompt: "You can stay here, ____ you can go home with me. (hoặc)",
+                    tag: "FANBOYS - Or",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["or"],
+                    displayAnswer: "or",
+                    explanation: "Đưa ra lựa chọn giữa hai hành động → dùng 'or'."
+                },
+                {
+                    prompt: "She is very young, ____ she is remarkably wise. (tuy nhiên, nhưng)",
+                    tag: "FANBOYS - Yet",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["yet", "but"],
+                    displayAnswer: "yet",
+                    explanation: "Tương phản bất ngờ → dùng 'yet' (hoặc 'but')."
+                },
+                {
+                    prompt: "I woke up late, ____ I missed the morning bus. (vì vậy)",
+                    tag: "FANBOYS - So",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["so"],
+                    displayAnswer: "so",
+                    explanation: "Chỉ kết quả của hành động trước → dùng 'so'."
+                },
+                {
+                    prompt: "He studied hard, ____ he passed the final exam easily. (cho nên)",
+                    tag: "FANBOYS - So",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["so"],
+                    displayAnswer: "so",
+                    explanation: "Học chăm → kết quả là thi đỗ → dùng 'so'."
+                },
+                {
+                    prompt: "I tried my best, ____ I couldn't solve that puzzle. (nhưng)",
+                    tag: "FANBOYS - But",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["but", "yet"],
+                    displayAnswer: "but",
+                    explanation: "Trái ngược giữa nỗ lực và kết quả → dùng 'but'."
+                },
+                {
+                    prompt: "We must leave now, ____ we will be late for class. (nếu không thì / hoặc)",
+                    tag: "FANBOYS - Or",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["or"],
+                    displayAnswer: "or",
+                    explanation: "'or' diễn tả hậu quả lựa chọn ('đi ngay, nếu không sẽ trễ')."
+                },
+                {
+                    prompt: "She is both smart ____ hardworking.",
+                    tag: "Both...and",
+                    placeholder: "Nhập từ còn thiếu...",
+                    answers: ["and"],
+                    displayAnswer: "and",
+                    explanation: "Cấu trúc liên từ tương quan: 'both ... and ...' (cả... và...)."
+                },
+                {
+                    prompt: "You can either call me ____ send me an email.",
+                    tag: "Either...or",
+                    placeholder: "Nhập từ còn thiếu...",
+                    answers: ["or"],
+                    displayAnswer: "or",
+                    explanation: "Cấu trúc liên từ tương quan: 'either ... or ...' (hoặc... hoặc...)."
+                },
+                {
+                    prompt: "Neither the cat ____ the dog is in the yard.",
+                    tag: "Neither...nor",
+                    placeholder: "Nhập từ còn thiếu...",
+                    answers: ["nor"],
+                    displayAnswer: "nor",
+                    explanation: "Cấu trúc liên từ tương quan: 'neither ... nor ...' (không... cũng không...)."
+                },
+                {
+                    prompt: "He is not only a great teacher, ____ also a talented writer.",
+                    tag: "Not only...but also",
+                    placeholder: "Nhập từ còn thiếu...",
+                    answers: ["but"],
+                    displayAnswer: "but",
+                    explanation: "Cấu trúc: 'not only ... but also ...' (không những... mà còn...)."
+                },
+                {
+                    prompt: "She didn't eat breakfast, ____ did she drink any coffee.",
+                    tag: "FANBOYS - Nor",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["nor"],
+                    displayAnswer: "nor",
+                    explanation: "Mệnh đề trước phủ định + sau có đảo ngữ 'did she drink' → dùng 'nor'."
+                }
+            ]
+        },
+
+        tab2: {
+            title: "🧩 2. Câu phức (Complex Sentences)",
+            desc: "Điền liên từ phụ thuộc phù hợp (<em>because, since, as, although, though, even though, if, unless, when, while, before, after, until, so that</em>) dựa trên ngữ cảnh và gợi ý nghĩa tiếng Việt.",
+            type: "input",
+            questions: [
+                {
+                    prompt: "____ it was raining heavily, we stayed inside. (bởi vì)",
+                    tag: "Lý do",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["because", "since", "as"],
+                    displayAnswer: "Because (hoặc Since / As)",
+                    explanation: "Chỉ nguyên nhân/lý do ở đầu câu → dùng 'Because / Since / As'."
+                },
+                {
+                    prompt: "She stayed home ____ she was feeling sick. (bởi vì)",
+                    tag: "Lý do",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["because", "since", "as"],
+                    displayAnswer: "because",
+                    explanation: "Mệnh đề phụ chỉ lý do đứng sau → dùng 'because' (không cần dấu phẩy)."
+                },
+                {
+                    prompt: "____ she was very tired, she finished her homework. (mặc dù)",
+                    tag: "Nhượng bộ",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["although", "though", "even though"],
+                    displayAnswer: "Although (hoặc Though / Even though)",
+                    explanation: "Hai vế tương phản nhượng bộ → dùng 'Although / Though / Even though'."
+                },
+                {
+                    prompt: "They went on a picnic ____ the weather was bad. (mặc dù)",
+                    tag: "Nhượng bộ",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["although", "though", "even though"],
+                    displayAnswer: "although",
+                    explanation: "Mệnh đề phụ chỉ sự nhượng bộ đứng sau → dùng 'although'."
+                },
+                {
+                    prompt: "____ you study harder, you will pass the exam. (nếu)",
+                    tag: "Điều kiện",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["if"],
+                    displayAnswer: "If",
+                    explanation: "Câu điều kiện loại 1 diễn tả giả định có thể xảy ra → dùng 'If'."
+                },
+                {
+                    prompt: "____ you apologize, I won't forgive you. (trừ khi)",
+                    tag: "Điều kiện phủ định",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["unless"],
+                    displayAnswer: "Unless",
+                    explanation: "'Unless' = 'If ... not' (trừ khi / nếu không)."
+                },
+                {
+                    prompt: "He called me ____ I was eating dinner. (khi / trong lúc)",
+                    tag: "Thời gian",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["when", "while", "as"],
+                    displayAnswer: "while (hoặc when)",
+                    explanation: "Hành động cắt ngang hành động đang diễn ra → dùng 'while' hoặc 'when'."
+                },
+                {
+                    prompt: "She was singing ____ she was cooking in the kitchen. (trong khi)",
+                    tag: "Thời gian",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["while", "as"],
+                    displayAnswer: "while",
+                    explanation: "Hai hành động xảy ra song song cùng lúc → dùng 'while'."
+                },
+                {
+                    prompt: "Wash your hands ____ you have dinner. (trước khi)",
+                    tag: "Thời gian",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["before"],
+                    displayAnswer: "before",
+                    explanation: "Rửa tay TRƯỚC KHI ăn tối → dùng 'before'."
+                },
+                {
+                    prompt: "____ you finish your homework, you can watch TV. (sau khi)",
+                    tag: "Thời gian",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["after", "when"],
+                    displayAnswer: "After",
+                    explanation: "Hoàn thành bài tập SAU ĐÓ mới xem TV → dùng 'After'."
+                },
+                {
+                    prompt: "We waited at the station ____ the train arrived. (cho đến khi)",
+                    tag: "Thời gian",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["until", "till"],
+                    displayAnswer: "until",
+                    explanation: "Chờ ĐẾN KHI tàu tới → dùng 'until'."
+                },
+                {
+                    prompt: "She saved money ____ she could travel abroad. (để mà)",
+                    tag: "Mục đích",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["so that", "in order that"],
+                    displayAnswer: "so that",
+                    explanation: "Diễn tả mục đích kèm mệnh đề 'could + V' → dùng 'so that' (hoặc 'in order that')."
+                },
+                {
+                    prompt: "He ran fast ____ he could catch the last bus. (để mà)",
+                    tag: "Mục đích",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["so that", "in order that"],
+                    displayAnswer: "so that",
+                    explanation: "Chạy nhanh ĐỂ MÀ bắt kịp xe buýt → dùng 'so that'."
+                },
+                {
+                    prompt: "____ it was late, we decided to go home. (bởi vì / vì)",
+                    tag: "Lý do",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["since", "because", "as"],
+                    displayAnswer: "Since (hoặc Because / As)",
+                    explanation: "'Since / Because / As' đứng đầu câu diễn tả nguyên nhân."
+                },
+                {
+                    prompt: "He went to school ____ he had a slight fever. (mặc dù / dù cho)",
+                    tag: "Nhượng bộ",
+                    placeholder: "Nhập liên từ...",
+                    answers: ["even though", "although", "though"],
+                    displayAnswer: "even though (hoặc although / though)",
+                    explanation: "Tương phản mạnh giữa bị sốt và vẫn đi học → dùng 'even though / although'."
+                }
+            ]
+        },
+
+        tab3: {
+            title: "🔤 3. Sắp xếp từ thành câu hoàn chỉnh",
+            desc: "Click vào các <strong>chip từ</strong> bị xáo trộn để tự động ghép vào ô (hoặc gõ tay). Chú ý <strong>dấu phẩy</strong> trước FANBOYS trong câu ghép và sau mệnh đề phụ đứng đầu trong câu phức.",
+            type: "reorder",
+            questions: [
+                {
+                    words: ["tired,", "so", "I", "was", "went", "to", "bed.", "I"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["i was tired, so i went to bed", "i was tired so i went to bed"],
+                    displayAnswer: "I was tired, so I went to bed.",
+                    explanation: "Câu ghép dùng 'so' có dấu phẩy đứng trước liên từ."
+                },
+                {
+                    words: ["likes", "coffee.", "tea,", "She", "likes", "he", "but"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["she likes tea, but he likes coffee", "she likes tea but he likes coffee"],
+                    displayAnswer: "She likes tea, but he likes coffee.",
+                    explanation: "Câu ghép nối 2 mệnh đề độc lập bằng ', but'."
+                },
+                {
+                    words: ["stayed", "raining,", "we", "inside.", "it", "was", "Because"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["because it was raining, we stayed inside", "because it was raining we stayed inside"],
+                    displayAnswer: "Because it was raining, we stayed inside.",
+                    explanation: "Mệnh đề phụ bắt đầu bằng 'Because' đứng đầu câu → có dấu phẩy ngăn cách."
+                },
+                {
+                    words: ["it", "was", "We", "because", "stayed", "raining.", "inside"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["we stayed inside because it was raining"],
+                    displayAnswer: "We stayed inside because it was raining.",
+                    explanation: "Mệnh đề phụ đứng sau → KHÔNG cần dấu phẩy."
+                },
+                {
+                    words: ["went", "rained,", "we", "out.", "it", "Although"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["although it rained, we went out", "although it rained we went out"],
+                    displayAnswer: "Although it rained, we went out.",
+                    explanation: "Mệnh đề nhượng bộ 'Although' đứng đầu câu → có dấu phẩy."
+                },
+                {
+                    words: ["pass", "the", "you", "will", "study,", "exam.", "you", "If"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["if you study, you will pass the exam", "if you study you will pass the exam"],
+                    displayAnswer: "If you study, you will pass the exam.",
+                    explanation: "Câu điều kiện loại 1 với mệnh đề 'If' đứng đầu."
+                },
+                {
+                    words: ["nor", "he", "He", "call,", "didn't", "did", "text."],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["he didn't call, nor did he text", "he did not call, nor did he text"],
+                    displayAnswer: "He didn't call, nor did he text.",
+                    explanation: "Sau 'nor' phải đảo trợ động từ 'did' lên trước chủ ngữ 'he'."
+                },
+                {
+                    words: ["could", "money", "she", "She", "that", "travel.", "saved", "so"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["she saved money so that she could travel"],
+                    displayAnswer: "She saved money so that she could travel.",
+                    explanation: "Cấu trúc mục đích: 'so that + S + could + V'."
+                },
+                {
+                    words: ["you", "ready,", "are", "we", "start.", "will", "When"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["when you are ready, we will start", "when you are ready we will start"],
+                    displayAnswer: "When you are ready, we will start.",
+                    explanation: "Mệnh đề thời gian 'When...' đứng đầu câu nên có dấu phẩy."
+                },
+                {
+                    words: ["is", "very", "young,", "wise.", "is", "yet", "she", "She"],
+                    placeholder: "Click chip từ hoặc gõ câu hoàn chỉnh...",
+                    answers: ["she is young, yet she is very wise", "she is very young, yet she is wise"],
+                    displayAnswer: "She is young, yet she is very wise.",
+                    explanation: "Câu ghép chỉ sự tương phản dùng ', yet'."
+                }
+            ]
+        },
+
+        tab4: {
+            title: "🔍 4. Tìm & sửa lỗi sai",
+            desc: "Phát hiện lỗi sai về câu ghép/câu phức (<em>Comma splice, Although...but, Because...so, sai liên từ, thiếu đảo ngữ sau nor, thiếu dấu phẩy</em>) và <strong>gõ lại câu đúng hoàn chỉnh</strong> (hoặc phần sửa đúng).",
+            type: "full",
+            questions: [
+                {
+                    prompt: "<span class='error-text'>I went home, I was tired.</span>",
+                    hint: "Lỗi Comma splice (nối 2 mệnh đề độc lập chỉ bằng dấu phẩy).",
+                    placeholder: "Gõ lại câu đúng (dùng , for / , because / dấu ;)...",
+                    answers: [
+                        "i went home, for i was tired",
+                        "i went home; i was tired",
+                        "i went home because i was tired",
+                        "i went home, so i was tired"
+                    ],
+                    displayAnswer: "I went home, for I was tired. (hoặc I went home; I was tired.)",
+                    explanation: "Không dùng dấu phẩy đơn lẻ nối 2 mệnh đề độc lập → thêm 'for / because' hoặc dùng dấu chấm phẩy ';'."
+                },
+                {
+                    prompt: "<span class='error-text'>Although it rained, but we went out.</span>",
+                    hint: "Lỗi dùng thừa liên từ 'Although ... but'.",
+                    placeholder: "Gõ lại câu đúng...",
+                    answers: [
+                        "although it rained, we went out",
+                        "it rained, but we went out"
+                    ],
+                    displayAnswer: "Although it rained, we went out. (hoặc It rained, but we went out.)",
+                    explanation: "Tiếng Anh KHÔNG dùng đồng thời cả 'Although' và 'but' trong cùng một câu."
+                },
+                {
+                    prompt: "<span class='error-text'>Because he was sick, so he stayed home.</span>",
+                    hint: "Lỗi dùng thừa liên từ 'Because ... so'.",
+                    placeholder: "Gõ lại câu đúng...",
+                    answers: [
+                        "because he was sick, he stayed home",
+                        "he was sick, so he stayed home"
+                    ],
+                    displayAnswer: "Because he was sick, he stayed home. (hoặc He was sick, so he stayed home.)",
+                    explanation: "KHÔNG dùng đồng thời cả 'Because' và 'so' trong cùng một câu."
+                },
+                {
+                    prompt: "He didn't call, <span class='error-text'>nor he texted</span>.",
+                    hint: "Lỗi thiếu đảo ngữ sau liên từ 'nor'.",
+                    placeholder: "Gõ cụm sửa đúng hoặc cả câu đúng...",
+                    answers: ["nor did he text", "he didn't call, nor did he text", "he did not call, nor did he text"],
+                    displayAnswer: "He didn't call, nor did he text.",
+                    explanation: "Sau 'nor' bắt buộc đảo trợ động từ lên trước chủ ngữ: 'nor did he text'."
+                },
+                {
+                    prompt: "<span class='error-text'>She loves coffee, she doesn't like tea.</span>",
+                    hint: "Lỗi Comma splice.",
+                    placeholder: "Gõ lại câu đúng...",
+                    answers: [
+                        "she loves coffee, but she doesn't like tea",
+                        "she loves coffee, yet she doesn't like tea",
+                        "she loves coffee; she doesn't like tea",
+                        "she loves coffee, but she does not like tea"
+                    ],
+                    displayAnswer: "She loves coffee, but she doesn't like tea.",
+                    explanation: "Hai ý trái ngược bị nối chỉ bằng dấu phẩy → thêm liên từ 'but' (hoặc dấu ';')."
+                },
+                {
+                    prompt: "I studied hard, <span class='error-text'>because</span> I passed the exam.",
+                    hint: "Lỗi dùng sai nghĩa liên từ.",
+                    placeholder: "Gõ từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["so", "i studied hard, so i passed the exam"],
+                    displayAnswer: "I studied hard, so I passed the exam.",
+                    explanation: "Vế sau là kết quả → sửa 'because' thành 'so'."
+                },
+                {
+                    prompt: "She is smart, <span class='error-text'>and</span> she lacks experience.",
+                    hint: "Lỗi dùng sai liên từ (2 vế mang nghĩa trái ngược).",
+                    placeholder: "Gõ từ sửa đúng hoặc cả câu đúng...",
+                    answers: ["but", "yet", "she is smart, but she lacks experience", "she is smart, yet she lacks experience"],
+                    displayAnswer: "She is smart, but she lacks experience.",
+                    explanation: "Thông minh nhưng thiếu kinh nghiệm → dùng 'but' hoặc 'yet'."
+                },
+                {
+                    prompt: "<span class='error-text'>When I arrived home I cooked dinner.</span>",
+                    hint: "Lỗi thiếu dấu phẩy khi mệnh đề phụ đứng đầu câu.",
+                    placeholder: "Gõ lại câu đúng có dấu phẩy...",
+                    answers: ["when i arrived home, i cooked dinner"],
+                    displayAnswer: "When I arrived home, I cooked dinner.",
+                    explanation: "Mệnh đề phụ đứng đầu câu phải có dấu phẩy ngăn cách với mệnh đề chính."
+                },
+                {
+                    prompt: "<span class='error-text'>Because it was late we went home.</span>",
+                    hint: "Lỗi thiếu dấu phẩy sau mệnh đề phụ.",
+                    placeholder: "Gõ lại câu đúng có dấu phẩy...",
+                    answers: ["because it was late, we went home"],
+                    displayAnswer: "Because it was late, we went home.",
+                    explanation: "Thêm dấu phẩy sau 'Because it was late'."
+                },
+                {
+                    prompt: "<span class='error-text'>Although he is rich, but he is unhappy.</span>",
+                    hint: "Lỗi 'Although ... but'.",
+                    placeholder: "Gõ lại câu đúng...",
+                    answers: ["although he is rich, he is unhappy", "he is rich, but he is unhappy"],
+                    displayAnswer: "Although he is rich, he is unhappy.",
+                    explanation: "Bỏ 'but' (hoặc bỏ 'Although')."
+                },
+                {
+                    prompt: "<span class='error-text'>Since she was tired, so she slept early.</span>",
+                    hint: "Lỗi thừa liên từ 'Since ... so'.",
+                    placeholder: "Gõ lại câu đúng...",
+                    answers: ["since she was tired, she slept early", "she was tired, so she slept early"],
+                    displayAnswer: "Since she was tired, she slept early.",
+                    explanation: "Không dùng đồng thời 'Since' và 'so' trong một câu."
+                },
+                {
+                    prompt: "<span class='error-text'>He missed the bus, he woke up late.</span>",
+                    hint: "Lỗi Comma splice (thiếu liên từ chỉ lý do).",
+                    placeholder: "Gõ lại câu đúng...",
+                    answers: [
+                        "he missed the bus because he woke up late",
+                        "he missed the bus, for he woke up late",
+                        "he missed the bus; he woke up late"
+                    ],
+                    displayAnswer: "He missed the bus because he woke up late. (hoặc , for)",
+                    explanation: "Cần thêm liên từ 'because' hoặc ', for' để chỉ nguyên nhân."
+                }
+            ]
+        },
+
+        tab5: {
+            title: "✍️ 5. Nối & viết lại câu",
+            desc: "Viết lại câu tương đương hoặc nối 2 câu đơn bằng liên từ gợi ý trong ngoặc (<em>because ⇔ so, although ⇔ but, if...not ⇔ unless, so that, while, not only...but also, neither...nor</em>).",
+            type: "full",
+            questions: [
+                {
+                    prompt: "She was sick, so she stayed home. <span class='tag-badge'>because</span>",
+                    hint: "Chuyển đổi so → because.",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["she stayed home because she was sick", "because she was sick, she stayed home"],
+                    displayAnswer: "She stayed home because she was sick.",
+                    explanation: "Chuyển từ câu ghép ('so') sang câu phức ('because')."
+                },
+                {
+                    prompt: "Because it was raining, we stayed inside. <span class='tag-badge'>so</span>",
+                    hint: "Chuyển đổi because → so.",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["it was raining, so we stayed inside", "it was raining so we stayed inside"],
+                    displayAnswer: "It was raining, so we stayed inside.",
+                    explanation: "Đưa mệnh đề nguyên nhân lên trước + ', so' + kết quả."
+                },
+                {
+                    prompt: "Although she was tired, she finished her work. <span class='tag-badge'>but</span>",
+                    hint: "Chuyển đổi although → but.",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["she was tired, but she finished her work", "she was tired but she finished her work"],
+                    displayAnswer: "She was tired, but she finished her work.",
+                    explanation: "Chuyển từ câu phức ('although') sang câu ghép ('but')."
+                },
+                {
+                    prompt: "He is rich, but he is not happy. <span class='tag-badge'>Although</span>",
+                    hint: "Chuyển đổi but → Although.",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["although he is rich, he is not happy", "although he is rich, he isn't happy"],
+                    displayAnswer: "Although he is rich, he is not happy.",
+                    explanation: "Đặt 'Although' trước mệnh đề tương phản đầu câu và nhớ bỏ 'but'."
+                },
+                {
+                    prompt: "If you don't study hard, you will fail. <span class='tag-badge'>Unless</span>",
+                    hint: "Chuyển đổi If... not → Unless.",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: ["unless you study hard, you will fail"],
+                    displayAnswer: "Unless you study hard, you will fail.",
+                    explanation: "'Unless' = 'If ... not' nên bỏ 'don't' trong mệnh đề phụ."
+                },
+                {
+                    prompt: "Unless he apologizes, I won't forgive him. <span class='tag-badge'>If</span>",
+                    hint: "Chuyển đổi Unless → If... not.",
+                    placeholder: "Viết lại câu hoàn chỉnh...",
+                    answers: [
+                        "if he doesn't apologize, i won't forgive him",
+                        "if he does not apologize, i will not forgive him"
+                    ],
+                    displayAnswer: "If he doesn't apologize, I won't forgive him.",
+                    explanation: "Đổi 'Unless' thành 'If ... doesn't'."
+                },
+                {
+                    prompt: "She saved money. She wanted to travel. <span class='tag-badge'>so that</span>",
+                    hint: "Nối câu chỉ mục đích.",
+                    placeholder: "Nối thành 1 câu hoàn chỉnh...",
+                    answers: ["she saved money so that she could travel", "she saved money so that she can travel"],
+                    displayAnswer: "She saved money so that she could travel.",
+                    explanation: "Dùng 'so that + S + could + V' để nối câu chỉ mục đích."
+                },
+                {
+                    prompt: "She was cooking. He was reading a book. <span class='tag-badge'>while</span>",
+                    hint: "Nối 2 hành động xảy ra song song.",
+                    placeholder: "Nối thành 1 câu hoàn chỉnh...",
+                    answers: [
+                        "she was cooking while he was reading a book",
+                        "while she was cooking, he was reading a book"
+                    ],
+                    displayAnswer: "She was cooking while he was reading a book.",
+                    explanation: "Hai hành động quá khứ tiếp diễn song song nối bằng 'while'."
+                },
+                {
+                    prompt: "She plays the piano. She also writes songs. <span class='tag-badge'>not only... but also</span>",
+                    hint: "Nối câu nhấn mạnh 2 ý.",
+                    placeholder: "Nối thành 1 câu hoàn chỉnh...",
+                    answers: [
+                        "she not only plays the piano but also writes songs",
+                        "she not only plays the piano, but also writes songs"
+                    ],
+                    displayAnswer: "She not only plays the piano but also writes songs.",
+                    explanation: "Cấu trúc 'S + not only + V1 + but also + V2'."
+                },
+                {
+                    prompt: "Tom isn't here. Nam isn't here either. <span class='tag-badge'>Neither... nor</span>",
+                    hint: "Gợi ý: Neither Tom nor Nam ...",
+                    placeholder: "Nối thành 1 câu hoàn chỉnh...",
+                    answers: ["neither tom nor nam is here"],
+                    displayAnswer: "Neither Tom nor Nam is here.",
+                    explanation: "'Neither Tom nor Nam' chia động từ theo chủ ngữ gần nhất 'Nam' (số ít) → 'is'."
+                }
+            ]
+        }
+    };
+
+    // =========================================================================
+    // 2. HÀM CHUẨN HÓA ĐÁP ÁN THÔNG MINH
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
     }
 
-    function checkQuiz(formId, progressId, resultId) {
-        const form = document.getElementById(formId);
-        const questions = form.querySelectorAll('.question');
-        let score = 0;
-        questions.forEach((q, idx) => {
-            const correctVal = q.getAttribute('data-correct');
-            const selected = q.querySelector('input[type="radio"]:checked');
-            const explanationDiv = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.option-label');
-            
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            
-            if (selected) {
-                const userVal = selected.value;
-                if (userVal === correctVal) {
-                    score++;
-                    selected.parentElement.classList.add('correct');
-                } else {
-                    selected.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
-                }
-            } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
-                    }
-                });
+    function expandContractions(str) {
+        return str
+            .replace(/\bdon't\b/g, "do not")
+            .replace(/\bdoesn't\b/g, "does not")
+            .replace(/\bdidn't\b/g, "did not")
+            .replace(/\bwon't\b/g, "will not")
+            .replace(/\bisn't\b/g, "is not")
+            .replace(/\baren't\b/g, "are not")
+            .replace(/\bcouldn't\b/g, "could not")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function isAnswerMatch(userInput, acceptedAnswers) {
+        const normUser = normalizeText(userInput);
+        if (!normUser) return false;
+        const expUser = expandContractions(normUser);
+        return acceptedAnswers.some(ans => {
+            const normAns = normalizeText(ans);
+            const expAns = expandContractions(normAns);
+            return normUser === normAns || expUser === expAns;
+        });
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // Lưu trạng thái thứ tự câu hỏi riêng cho từng tab
+    const tabState = {};
+    Object.keys(TABS_DATA).forEach(tabId => {
+        tabState[tabId] = TABS_DATA[tabId].questions.map((_, idx) => idx);
+    });
+
+    // =========================================================================
+    // 3. RENDER TỪNG TAB
+    // =========================================================================
+    function renderTab(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const order = tabState[tabId];
+
+        let questionsHtml = "";
+        order.forEach((origIdx, displayIdx) => {
+            const q = data.questions[origIdx];
+            const num = displayIdx + 1;
+
+            if (data.type === "input") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-top">
+                            <div class="q-label">
+                                <span class="q-num">${num}</span>
+                                ${q.prompt}
+                                ${q.tag ? `<span class="tag-badge">${q.tag}</span>` : ""}
+                            </div>
+                            <input type="text" class="answer-input" placeholder="${q.placeholder}" autocomplete="off">
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            } else if (data.type === "full") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-label">
+                            <span class="q-num">${num}</span>
+                            ${q.prompt}
+                        </div>
+                        ${q.hint ? `<div class="q-hint">💡 ${q.hint}</div>` : ""}
+                        <input type="text" class="answer-input full-width" placeholder="${q.placeholder}" autocomplete="off">
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            } else if (data.type === "reorder") {
+                const inputId = `reorder-${tabId}-${origIdx}`;
+                const chipsHtml = q.words
+                    .map(word => `<button type="button" class="word-chip" data-target="${inputId}" data-word="${word}">${word}</button>`)
+                    .join("");
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-label">
+                            <span class="q-num">${num}</span>
+                            Sắp xếp các từ thành câu hoàn chỉnh:
+                            <div class="word-bank">${chipsHtml}</div>
+                        </div>
+                        <input type="text" id="${inputId}" class="answer-input full-width" placeholder="${q.placeholder}" autocomplete="off">
+                        <div class="chip-tools">
+                            <span>Click chip từ để ghép nhanh hoặc tự gõ câu.</span>
+                            <div class="chip-tool-btns">
+                                <button type="button" class="chip-action-btn chip-undo-btn" data-target="${inputId}">Xóa 1 từ</button>
+                                <button type="button" class="chip-action-btn chip-clear-btn" data-target="${inputId}">Xóa hết</button>
+                            </div>
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
             }
         });
-        
-        const resultDiv = document.getElementById(resultId);
-        resultDiv.style.display = 'block';
-        const total = questions.length;
-        const progressFill = document.getElementById(progressId);
-        progressFill.style.width = (score / total * 100) + '%';
-        
-        let message = '';
-        if (score === total) {
-            message = '🏆 Hoàn hảo! Bạn đã nắm vững kiến thức!';
-        } else if (score >= 20) {
-            message = '🌟 Rất tốt! Bạn hiểu rõ về câu ghép và câu phức!';
-        } else if (score >= 15) {
-            message = '📖 Khá ổn. Xem lại lý thuyết để chắc chắn hơn!';
-        } else {
-            message = '💪 Đừng nản! Hãy học kỹ lý thuyết và thử lại nhé!';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-</script>
 
+        container.innerHTML = `
+            <div class="quiz-container">
+                <div class="card-header-row">
+                    <h2>${data.title}</h2>
+                    <span class="count-badge">Tổng: ${data.questions.length} câu</span>
+                </div>
+                <div class="tab-desc">${data.desc}</div>
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="prog-text-${tabId}">Chưa chấm điểm</span>
+                        <span id="prog-pct-${tabId}">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-fill-${tabId}"></div>
+                    </div>
+                </div>
+                <div class="questions-list">
+                    ${questionsHtml}
+                </div>
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">✅ Kiểm tra đáp án</button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">🔄 Làm lại</button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">🔀 Xáo trộn</button>
+                </div>
+                <div class="score-banner" id="score-${tabId}"></div>
+            </div>
+        `;
+
+        // Sự kiện click cho các chip từ (Tab 3)
+        container.querySelectorAll(".word-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                const input = document.getElementById(chip.getAttribute("data-target"));
+                const word = chip.getAttribute("data-word");
+                if (!input) return;
+                const current = input.value.trim();
+                if (word === "." || word === "?" || word === ",") {
+                    input.value = current + word;
+                } else {
+                    input.value = current ? `${current} ${word}` : word;
+                }
+                input.focus();
+            });
+        });
+
+        container.querySelectorAll(".chip-undo-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const input = document.getElementById(btn.getAttribute("data-target"));
+                if (!input) return;
+                const val = input.value.trim();
+                if (!val) return;
+                const parts = val.split(/\s+/);
+                parts.pop();
+                input.value = parts.join(" ");
+                input.focus();
+            });
+        });
+
+        container.querySelectorAll(".chip-clear-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const input = document.getElementById(btn.getAttribute("data-target"));
+                if (input) {
+                    input.value = "";
+                    input.focus();
+                }
+            });
+        });
+    }
+
+    // =========================================================================
+    // 4. KIỂM TRA, LÀM LẠI, XÁO TRỘN (ĐỘC LẬP TỪNG TAB)
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const items = container.querySelectorAll(".question-item");
+        let correctCount = 0;
+        const total = items.length;
+
+        items.forEach(item => {
+            const origIdx = Number(item.getAttribute("data-orig-idx"));
+            const q = data.questions[origIdx];
+            const inputEl = item.querySelector("input");
+            const feedback = item.querySelector(".q-feedback");
+
+            item.classList.remove("is-correct", "is-wrong");
+            feedback.classList.remove("show", "correct", "wrong");
+
+            if (isAnswerMatch(inputEl.value, q.answers)) {
+                correctCount++;
+                item.classList.add("is-correct");
+                feedback.classList.add("show", "correct");
+                feedback.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+            } else {
+                item.classList.add("is-wrong");
+                feedback.classList.add("show", "wrong");
+                feedback.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án gợi ý: <strong>${q.displayAnswer}</strong><br>📘 ${q.explanation}`;
+            }
+        });
+
+        const pct = Math.round((correctCount / total) * 100);
+        document.getElementById(`prog-fill-${tabId}`).style.width = `${pct}%`;
+        document.getElementById(`prog-text-${tabId}`).textContent = `Kết quả: ${correctCount}/${total} câu đúng`;
+        document.getElementById(`prog-pct-${tabId}`).textContent = `${pct}%`;
+
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "score-banner show";
+        if (correctCount === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🏆 <strong>Hoàn hảo!</strong> Bạn đúng <strong>${correctCount}/${total} câu (${pct}%)</strong>!`;
+        } else if (pct >= 70) {
+            banner.classList.add("good");
+            banner.innerHTML = `🌟 <strong>Rất tốt!</strong> Bạn đúng <strong>${correctCount}/${total} câu (${pct}%)</strong>. Xem lại giải thích các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correctCount}/${total} câu (${pct}%)</strong>. Bấm <strong>Làm lại</strong> để luyện thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.resetTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => {
+            item.classList.remove("is-correct", "is-wrong");
+            const input = item.querySelector("input");
+            if (input) input.value = "";
+            const feedback = item.querySelector(".q-feedback");
+            if (feedback) {
+                feedback.className = "q-feedback";
+                feedback.innerHTML = "";
+            }
+        });
+        document.getElementById(`prog-fill-${tabId}`).style.width = "0%";
+        document.getElementById(`prog-text-${tabId}`).textContent = "Chưa chấm điểm";
+        document.getElementById(`prog-pct-${tabId}`).textContent = "0%";
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "score-banner";
+            banner.innerHTML = "";
+        }
+    };
+
+    window.shuffleTab = function(tabId) {
+        tabState[tabId] = shuffleArray(tabState[tabId]);
+        if (TABS_DATA[tabId].type === "reorder") {
+            TABS_DATA[tabId].questions.forEach(q => {
+                q.words = shuffleArray(q.words);
+            });
+        }
+        renderTab(tabId);
+    };
+
+    // =========================================================================
+    // 5. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active");
+        });
+    });
+
+    Object.keys(TABS_DATA).forEach(tabId => renderTab(tabId));
+})();
+</script>
 </body>
 </html>
