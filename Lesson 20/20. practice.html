@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Bài 20: Luyện tập Modal Verbs | Anh Ngữ Toàn Diện</title>
     <style>
+        /* ----- Reset & Biến màu đồng bộ 20. modal verbs.html ----- */
         * {
             margin: 0;
             padding: 0;
@@ -22,6 +23,14 @@
             --dark: #142c3a;
             --gradient-start: #dce8f0;
             --gradient-end: #b8cedc;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --border-soft: #c0d6e2;
+            --correct-bg: #dff2e6;
+            --correct-border: #1f6d47;
+            --correct-text: #123c27;
+            --wrong-bg: #fae1e1;
+            --wrong-border: #a54242;
+            --wrong-text: #6b2a2a;
         }
 
         body {
@@ -30,12 +39,15 @@
             background: linear-gradient(145deg, #dce8f0 0%, #c5dae6 40%, #b0c8d8 100%);
             min-height: 100vh;
             margin: 0;
-            padding: 0;
+            padding: 0 0 28px;
+            color: var(--dark);
         }
 
+        /* ----- HEADER ----- */
         .master-header {
             background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -44,50 +56,63 @@
             gap: 16px;
             border-bottom: 2px solid #b0c8d8;
             box-shadow: 0 4px 16px rgba(42, 95, 122, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .nav-home {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: rgba(42, 95, 122, 0.10);
-            padding: 8px 20px;
+            padding: 9px 20px;
             border-radius: 60px;
             transition: all 0.2s ease;
             text-decoration: none;
             color: var(--primary);
             font-weight: 600;
+            font-size: 0.94rem;
         }
 
         .nav-home:hover {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             transform: translateY(-2px);
             box-shadow: 0 6px 14px rgba(42, 95, 122, 0.3);
         }
 
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: var(--primary);
-            transition: fill 0.2s;
+        .title-section {
+            text-align: center;
+            padding: 0.2rem 1rem;
         }
 
-        .nav-home:hover svg {
-            fill: white;
+        .title-section h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(42, 95, 122, 0.10);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+
+        .title-section .sub {
+            color: var(--dark);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 2px;
         }
 
         .nav-theory {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             background: linear-gradient(135deg, #2a5f7a, #1a3a4a);
-            padding: 8px 24px;
+            padding: 9px 24px;
             border-radius: 60px;
             text-decoration: none;
-            color: white;
+            color: #ffffff;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.94rem;
             transition: all 0.2s;
             box-shadow: 0 4px 10px rgba(42, 95, 122, 0.25);
         }
@@ -98,69 +123,57 @@
             box-shadow: 0 8px 18px rgba(42, 95, 122, 0.35);
         }
 
-        .title-section {
-            text-align: center;
-            padding: 0.3rem 1rem;
-        }
-
-        .title-section h1 {
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-shadow: 0 2px 4px rgba(42, 95, 122, 0.10);
-            letter-spacing: -0.3px;
-        }
-
-        .title-section .sub {
-            color: var(--dark);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
+        /* ----- CONTAINER ----- */
         .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
+            max-width: 1180px;
+            margin: 1.6rem auto 1.5rem;
             padding: 0 1.2rem;
         }
 
+        /* ----- TABS dạng pill ----- */
         .tabs {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(4px);
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-radius: 60px;
             padding: 8px 12px;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
             flex-wrap: wrap;
             border: 1px solid #b0c8d8;
         }
 
         .tab-btn {
-            padding: 12px 20px;
+            flex: 1 1 auto;
+            min-width: 165px;
+            padding: 11px 16px;
             border: none;
             background: rgba(42, 95, 122, 0.08);
-            font-weight: bold;
-            font-size: 0.85rem;
+            font-weight: 700;
+            font-size: 0.87rem;
             color: var(--primary);
             cursor: pointer;
             border-radius: 40px;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
+            font-family: inherit;
         }
 
-        .tab-btn:hover {
-            background: rgba(42, 95, 122, 0.20);
+        .tab-btn:hover:not(.active) {
+            background: rgba(42, 95, 122, 0.18);
             transform: translateY(-2px);
         }
 
         .tab-btn.active {
             background: var(--secondary);
-            color: white;
+            color: #ffffff;
             box-shadow: 0 6px 12px rgba(42, 95, 122, 0.25);
         }
 
         .tab-content {
             display: none;
-            animation: fadeSlide 0.4s ease;
+            animation: fadeSlide 0.32s ease;
         }
 
         .tab-content.active {
@@ -168,1023 +181,1149 @@
         }
 
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(10px);}
-            to { opacity: 1; transform: translateY(0);}
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ----- CARD CONTAINER ----- */
         .quiz-container {
-            background: rgba(255, 255, 255, 0.92);
+            background: var(--card-bg);
             backdrop-filter: blur(4px);
             border-radius: 32px;
             padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(42, 95, 122, 0.12);
-            border: 1px solid #c0d6e2;
-        }
-
-        h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 1.2rem;
-        }
-
-        .question {
-            background: #f3f8fc;
-            border-radius: 24px;
-            padding: 1.2rem;
             margin-bottom: 1.5rem;
-            border: 1px solid #c0d6e2;
-            transition: all 0.2s;
+            box-shadow: 0 20px 35px -12px rgba(42, 95, 122, 0.12);
+            border: 1px solid var(--border-soft);
         }
 
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 10px;
-        }
-
-        .option-label {
+        .card-header-row {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
             gap: 12px;
-            background: #eaf0f5;
-            padding: 10px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
+            margin-bottom: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px dashed #b0c8d8;
         }
 
-        .option-label:hover {
-            background: #d4e2ec;
-            transform: scale(0.98);
-        }
-
-        .option-label input {
+        .card-header-row h2 {
+            color: var(--primary);
+            border-left: 6px solid var(--secondary);
+            padding-left: 14px;
+            font-size: 1.32rem;
             margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
         }
 
-        .correct {
-            background: #c2dce8 !important;
-            border-color: var(--success) !important;
-            color: #143e28;
+        .count-badge {
+            background: var(--light);
+            color: var(--primary);
+            border: 1px solid #b0c8d8;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
         }
 
-        .incorrect {
-            background: #f5d0d0 !important;
-            border-color: var(--danger) !important;
-            color: #752a2a;
+        .tab-desc {
+            background: var(--light);
+            border-left: 5px solid var(--accent);
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.92rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.58;
         }
 
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #eaf0f5;
-            border-left: 4px solid var(--accent);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
+        /* ----- PROGRESS BAR ----- */
+        .progress-wrap {
+            margin-bottom: 1.4rem;
         }
 
-        .submit-btn {
-            background: linear-gradient(135deg, #2a5f7a, #1a3a4a);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(42, 95, 122, 0.25);
-        }
-
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #1f4f6a, #0f2a3a);
-            box-shadow: 0 8px 18px rgba(42, 95, 122, 0.35);
-        }
-
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #eaf0f5;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
-            border: 2px solid #b0c8d8;
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
         }
 
         .progress-bar {
             width: 100%;
-            height: 8px;
+            height: 10px;
             background: #dce8f0;
-            border-radius: 4px;
-            margin-bottom: 1.5rem;
+            border-radius: 10px;
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
             background: linear-gradient(90deg, #2a5f7a, #3a7f9a);
-            border-radius: 4px;
-            transition: width 0.3s ease;
+            border-radius: 10px;
+            transition: width 0.35s ease;
             width: 0%;
         }
 
-        .drop-zone {
-            display: inline-block;
-            min-width: 120px;
-            padding: 0.2rem 0.8rem;
-            background: #dce8f0;
-            border: 2px dashed var(--secondary);
-            border-radius: 12px;
-            text-align: center;
-            color: var(--secondary);
-            font-weight: 500;
-            margin: 0 0.2rem;
+        /* ----- QUESTION ITEMS ----- */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-        .sentence-pool {
+        .question-item {
+            background: #f3f8fc;
+            border-radius: 20px;
+            padding: 1.15rem 1.3rem;
+            border: 1.5px solid var(--border-soft);
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+
+        .question-item.is-wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-label {
+            flex: 1 1 300px;
+            font-weight: 600;
+            font-size: 0.97rem;
+            color: var(--dark);
+            line-height: 1.55;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a5f7a, #1a3a4a);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #d4e2ec;
+            color: var(--primary);
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.84rem;
+            color: var(--secondary);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 10px 14px;
+            border: 1.5px solid #9ab9cc;
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--dark);
+            font-family: inherit;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .answer-input.short-right {
+            min-width: 175px;
+            max-width: 240px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input.inline-cloze {
+            display: inline-block;
+            width: 132px;
+            padding: 5px 10px;
+            margin: 2px 4px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .answer-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(42, 95, 122, 0.22);
+        }
+
+        .answer-input.input-correct {
+            border-color: var(--correct-border) !important;
+            background: var(--correct-bg) !important;
+            color: var(--correct-text);
+        }
+
+        .answer-input.input-wrong {
+            border-color: var(--wrong-border) !important;
+            background: var(--wrong-bg) !important;
+            color: var(--wrong-text);
+        }
+
+        /* ----- CLOZE PASSAGE ----- */
+        .passage-card {
+            background: #f3f8fc;
+            border-radius: 22px;
+            padding: 1.4rem 1.5rem;
+            margin-bottom: 18px;
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .passage-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.08rem;
+        }
+
+        .word-bank {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            padding: 12px;
-            background: #eaf0f5;
-            border-radius: 16px;
-            margin: 0.8rem 0;
+            background: var(--light);
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px dashed var(--accent);
+            margin-bottom: 14px;
+            align-items: center;
         }
 
-        .drag-item {
-            background: #eaf0f5;
-            padding: 8px 16px;
+        .word-bank-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 4px;
+        }
+
+        .wb-chip {
+            background: #ffffff;
+            color: var(--secondary);
+            border: 1px solid #a6c4d6;
             border-radius: 20px;
-            border: 2px solid var(--accent);
-            cursor: grab;
-            transition: all 0.2s;
-            margin: 4px;
+            padding: 3px 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
         }
 
-        .drag-item:active {
-            cursor: grabbing;
-            opacity: 0.6;
+        .passage-text {
+            font-size: 0.99rem;
+            line-height: 2.1;
+            color: var(--dark);
         }
 
-        .drag-item.dropped {
-            background: #c2dce8;
-            border-color: var(--success);
+        .cloze-num {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 0.82rem;
+            vertical-align: super;
+            margin-right: 1px;
         }
 
-        .ordering-options {
+        /* ----- SECTION DIVIDER ----- */
+        .section-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 18px 0 12px;
+            padding-left: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* ----- ORDERING EXERCISE ----- */
+        .order-sentences {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin: 0.8rem 0;
+            flex-direction: column;
+            gap: 8px;
+            margin: 10px 0 12px;
         }
 
-        .order-btn {
-            background: #eaf0f5;
-            border: 2px solid var(--accent);
+        .order-chip-btn {
+            text-align: left;
+            background: #ffffff;
+            border: 1.5px solid #a8c6d8;
             border-radius: 12px;
-            padding: 8px 18px;
-            font-weight: bold;
+            padding: 9px 14px;
+            font-size: 0.92rem;
+            color: var(--dark);
             cursor: pointer;
-            transition: all 0.2s;
-            min-width: 50px;
-            text-align: center;
+            transition: all 0.18s ease;
+            font-family: inherit;
         }
 
-        .order-btn:hover {
-            background: #d4e2ec;
-            transform: scale(1.05);
-        }
-
-        .order-btn.selected-order {
-            background: var(--secondary);
-            color: white;
+        .order-chip-btn:hover {
+            background: var(--light);
             border-color: var(--secondary);
         }
 
-        .order-btn.used {
-            opacity: 0.4;
-            pointer-events: none;
-        }
-
-        .modal-tag {
-            display: inline-block;
+        .order-chip-btn.selected {
             background: var(--secondary);
-            color: white;
-            padding: 2px 12px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            margin: 0 4px;
+            color: #ffffff;
+            border-color: var(--primary);
         }
 
-        .modal-tag-success { background: var(--success); }
-        .modal-tag-warning { background: var(--warning); }
-        .modal-tag-danger { background: var(--danger); }
+        .order-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-mini-clear {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid #9ab9cc;
+            background: var(--light);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-mini-clear:hover {
+            background: #d4e2ec;
+        }
+
+        /* ----- FEEDBACK ----- */
+        .q-feedback {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.89rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.show {
+            display: block;
+        }
+
+        .q-feedback.correct {
+            background: #c8e8d5;
+            color: var(--correct-text);
+            border-left: 4px solid var(--correct-border);
+        }
+
+        .q-feedback.wrong {
+            background: #f5d2d2;
+            color: var(--wrong-text);
+            border-left: 4px solid var(--wrong-border);
+        }
+
+        /* ----- ACTION BUTTONS ----- */
+        .tab-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #c0d6e2;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #2a5f7a, #1a3a4a);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(42, 95, 122, 0.28);
+        }
+
+        .btn-reset {
+            background: var(--light);
+            color: var(--primary);
+            border: 1.5px solid #9ab9cc;
+        }
+
+        .btn-reset:hover {
+            background: #d4e2ec;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #3a7f9a, #2a5f7a);
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(42, 95, 122, 0.25);
+        }
+
+        .result-score {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 20px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 1rem;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #b0c8d8;
+            background: var(--light);
+        }
+
+        .result-score.show {
+            display: flex;
+        }
+
+        .result-score.perfect {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+            border-color: var(--correct-border);
+        }
+
+        .result-score.good {
+            background: var(--light);
+            color: var(--primary);
+            border-color: var(--secondary);
+        }
+
+        .result-score.try-again {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+            border-color: var(--wrong-border);
+        }
 
         footer {
             text-align: center;
             color: var(--dark);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-            opacity: 0.8;
+            padding: 1.5rem 1rem 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            opacity: 0.88;
         }
 
-        @media (max-width: 700px) {
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 720px) {
             .master-header {
-                padding: 1rem;
+                padding: 0.9rem 1rem;
+                justify-content: center;
+                position: static;
+            }
+            .title-section {
+                width: 100%;
+                order: -1;
+            }
+            .title-section h1 {
+                font-size: 1.18rem;
+            }
+            .nav-home, .nav-theory {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 8px 14px;
+                font-size: 0.86rem;
+            }
+            .tabs {
+                border-radius: 26px;
+                padding: 8px;
             }
             .tab-btn {
-                padding: 6px 12px;
-                font-size: 0.7rem;
+                min-width: calc(50% - 6px);
+                font-size: 0.79rem;
+                padding: 9px 10px;
             }
             .quiz-container {
-                padding: 1.2rem;
+                padding: 1.25rem 1rem;
+                border-radius: 24px;
             }
-            .options-route {
-                grid-template-columns: 1fr;
+            .answer-input.short-right {
+                max-width: 100%;
+                width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="master-header">
-    <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/>
-        </svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
-    <div class="title-section">
-        <h1>✍️ Bài 20: Luyện tập Modal Verbs</h1>
-        <div class="sub">Động từ khuyết thiếu – Trắc nghiệm – Điền từ – Sắp xếp – Chọn câu</div>
-    </div>
-    <a href="./20. modal verbs.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-    </a>
-</div>
-
-<div class="container">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('mcq')">🎯 1. Trắc nghiệm</button>
-        <button class="tab-btn" onclick="openTab('cloze')">✏️ 2. Điền từ (Cloze)</button>
-        <button class="tab-btn" onclick="openTab('ordering')">🔢 3. Sắp xếp câu</button>
-        <button class="tab-btn" onclick="openTab('drag_drop')">🧩 4. Chọn câu</button>
-    </div>
-
-    <!-- ======================== TAB 1: TRẮC NGHIỆM ======================== -->
-    <div id="mcq" class="tab-content active">
-        <div class="quiz-container">
-            <h2>🎯 Dạng 1: Trắc nghiệm Modal Verbs</h2>
-            <p>✅ Chọn đáp án đúng để hoàn thành các câu sau.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress1"></div></div>
-            <form id="quizForm1">
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">1. She ______ speak three languages fluently.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q1" value="A"> must</label>
-                        <label class="option-label"><input type="radio" name="q1" value="B"> can</label>
-                        <label class="option-label"><input type="radio" name="q1" value="C"> should</label>
-                        <label class="option-label"><input type="radio" name="q1" value="D"> would</label>
-                    </div>
-                    <div class="explanation">💡 "can" diễn tả khả năng ở hiện tại.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">2. You ______ wear a helmet when riding a motorbike. It's the law.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q2" value="A"> must</label>
-                        <label class="option-label"><input type="radio" name="q2" value="B"> can</label>
-                        <label class="option-label"><input type="radio" name="q2" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="q2" value="D"> might</label>
-                    </div>
-                    <div class="explanation">⚖️ "must" diễn tả nghĩa vụ bắt buộc theo luật.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">3. ______ you help me with this heavy bag, please?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q3" value="A"> May</label>
-                        <label class="option-label"><input type="radio" name="q3" value="B"> Must</label>
-                        <label class="option-label"><input type="radio" name="q3" value="C"> Will</label>
-                        <label class="option-label"><input type="radio" name="q3" value="D"> Could</label>
-                    </div>
-                    <div class="explanation">🤝 "Could" là cách đề nghị lịch sự.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">4. It ______ rain later, so take an umbrella.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q4" value="A"> must</label>
-                        <label class="option-label"><input type="radio" name="q4" value="B"> will</label>
-                        <label class="option-label"><input type="radio" name="q4" value="C"> might</label>
-                        <label class="option-label"><input type="radio" name="q4" value="D"> can</label>
-                    </div>
-                    <div class="explanation">🌧️ "might" diễn tả khả năng có thể xảy ra (không chắc chắn).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">5. When I was a child, I ______ spend hours playing in the park.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q5" value="A"> will</label>
-                        <label class="option-label"><input type="radio" name="q5" value="B"> would</label>
-                        <label class="option-label"><input type="radio" name="q5" value="C"> should</label>
-                        <label class="option-label"><input type="radio" name="q5" value="D"> can</label>
-                    </div>
-                    <div class="explanation">🕰️ "would" diễn tả thói quen trong quá khứ.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">6. You ______ eat so much junk food. It's bad for your health.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q6" value="A"> shouldn't</label>
-                        <label class="option-label"><input type="radio" name="q6" value="B"> mustn't</label>
-                        <label class="option-label"><input type="radio" name="q6" value="C"> can't</label>
-                        <label class="option-label"><input type="radio" name="q6" value="D"> won't</label>
-                    </div>
-                    <div class="explanation">🍔 "shouldn't" là lời khuyên không nên làm.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">7. ______ I open the window? It's a bit stuffy in here.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q7" value="A"> Will</label>
-                        <label class="option-label"><input type="radio" name="q7" value="B"> Would</label>
-                        <label class="option-label"><input type="radio" name="q7" value="C"> May</label>
-                        <label class="option-label"><input type="radio" name="q7" value="D"> Must</label>
-                    </div>
-                    <div class="explanation">🚪 "May" dùng để xin phép một cách trang trọng.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">8. She looks really tired. She ______ have stayed up late.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q8" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="q8" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="q8" value="C"> might</label>
-                        <label class="option-label"><input type="radio" name="q8" value="D"> must</label>
-                    </div>
-                    <div class="explanation">😴 "must have" diễn tả suy luận chắc chắn về quá khứ.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">9. If I had more time, I ______ travel around the world.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q9" value="A"> will</label>
-                        <label class="option-label"><input type="radio" name="q9" value="B"> would</label>
-                        <label class="option-label"><input type="radio" name="q9" value="C"> can</label>
-                        <label class="option-label"><input type="radio" name="q9" value="D"> may</label>
-                    </div>
-                    <div class="explanation">🌍 "would" dùng trong câu điều kiện loại 2 (giả định).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">10. You ______ park here. It's a reserved spot for the disabled.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q10" value="A"> may not</label>
-                        <label class="option-label"><input type="radio" name="q10" value="B"> shouldn't</label>
-                        <label class="option-label"><input type="radio" name="q10" value="C"> won't</label>
-                        <label class="option-label"><input type="radio" name="q10" value="D"> mustn't</label>
-                    </div>
-                    <div class="explanation">🚫 "mustn't" diễn tả sự cấm đoán, không được phép.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">11. ______ I borrow your pen for a moment?</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q11" value="A"> Can</label>
-                        <label class="option-label"><input type="radio" name="q11" value="B"> Must</label>
-                        <label class="option-label"><input type="radio" name="q11" value="C"> Should</label>
-                        <label class="option-label"><input type="radio" name="q11" value="D"> Will</label>
-                    </div>
-                    <div class="explanation">✏️ "Can" dùng để xin phép trong giao tiếp hàng ngày.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">12. You ______ see a doctor if you feel unwell.</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="q12" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="q12" value="B"> must</label>
-                        <label class="option-label"><input type="radio" name="q12" value="C"> should</label>
-                        <label class="option-label"><input type="radio" name="q12" value="D"> would</label>
-                    </div>
-                    <div class="explanation">🏥 "should" đưa ra lời khuyên.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm1', 'progress1', 'result1')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result1" class="result-score"></div>
+    <!-- ===== HEADER ===== -->
+    <div class="master-header">
+        <a href="../index.html" class="nav-home" title="Quay về trang chủ">
+            <span>🏠 Về trang chủ</span>
+        </a>
+        <div class="title-section">
+            <h1>✍️ Bài 20: Luyện tập Modal Verbs</h1>
+            <div class="sub">Động từ khuyết thiếu – Tự luận &amp; Active Recall</div>
         </div>
+        <a href="./20. modal verbs.html" class="nav-theory">
+            <span>📖 Xem lý thuyết</span>
+        </a>
     </div>
 
-    <!-- ======================== TAB 2: CLOZE ======================== -->
-    <div id="cloze" class="tab-content">
-        <div class="quiz-container">
-            <h2>✏️ Dạng 2: Điền Modal Verbs vào chỗ trống (Cloze Test)</h2>
-            <p>✅ Đọc đoạn văn và chọn Modal Verbs thích hợp để điền vào chỗ trống.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress2"></div></div>
-            <form id="quizForm2">
-
-                <!-- Bài Cloze 1: Healthy Lifestyle -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 1: Healthy Lifestyle</h4>
-                    <p>Maintaining a healthy lifestyle is essential for everyone. You <span class="drop-zone">(1)</span> eat a balanced diet and exercise regularly. However, you <span class="drop-zone">(2)</span> overdo it – too much exercise <span class="drop-zone">(3)</span> be harmful. If you feel tired, you <span class="drop-zone">(4)</span> rest and listen to your body. You <span class="drop-zone">(5)</span> consult a doctor before starting any intense workout program.</p>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">1. (1) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_1" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_1" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_1" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_1" value="D"> might</label>
-                    </div>
-                    <div class="explanation">💡 "should" – lời khuyên nên ăn uống cân bằng và tập thể dục.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">2. (2) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_2" value="A"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_2" value="B"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_2" value="C"> shouldn't</label>
-                        <label class="option-label"><input type="radio" name="c1_2" value="D"> mustn't</label>
-                    </div>
-                    <div class="explanation">⚠️ "shouldn't" – không nên tập quá sức.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">3. (3) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_3" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_3" value="B"> must</label>
-                        <label class="option-label"><input type="radio" name="c1_3" value="C"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_3" value="D"> will</label>
-                    </div>
-                    <div class="explanation">💪 "can" – tập quá sức có thể gây hại (khả năng).</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">4. (4) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_4" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_4" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_4" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_4" value="D"> will</label>
-                    </div>
-                    <div class="explanation">😌 "should" – nên nghỉ ngơi khi mệt.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">5. (5) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_5" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_5" value="B"> will</label>
-                        <label class="option-label"><input type="radio" name="c1_5" value="C"> might</label>
-                        <label class="option-label"><input type="radio" name="c1_5" value="D"> should</label>
-                    </div>
-                    <div class="explanation">👨‍⚕️ "should" – nên tham khảo ý kiến bác sĩ.</div>
-                </div>
-
-                <!-- Bài Cloze 2: Environmental Protection -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 2: Environmental Protection</h4>
-                    <p>We <span class="drop-zone">(6)</span> all do our part to protect the environment. You <span class="drop-zone">(7)</span> recycle paper and plastic, and you <span class="drop-zone">(8)</span> save water whenever possible. However, we <span class="drop-zone">(9)</span> expect change to happen overnight. It <span class="drop-zone">(10)</span> take time for our collective efforts to show results, but we <span class="drop-zone">(11)</span> give up hope.</p>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">6. (6) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_6" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_6" value="B"> must</label>
-                        <label class="option-label"><input type="radio" name="c1_6" value="C"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_6" value="D"> will</label>
-                    </div>
-                    <div class="explanation">🌍 "can" – chúng ta có thể làm phần việc của mình.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">7. (7) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_7" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_7" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_7" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_7" value="D"> would</label>
-                    </div>
-                    <div class="explanation">♻️ "should" – bạn nên tái chế.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">8. (8) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_8" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_8" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_8" value="C"> might</label>
-                        <label class="option-label"><input type="radio" name="c1_8" value="D"> must</label>
-                    </div>
-                    <div class="explanation">💧 "should" – nên tiết kiệm nước.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">9. (9) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_9" value="A"> can't</label>
-                        <label class="option-label"><input type="radio" name="c1_9" value="B"> mustn't</label>
-                        <label class="option-label"><input type="radio" name="c1_9" value="C"> shouldn't</label>
-                        <label class="option-label"><input type="radio" name="c1_9" value="D"> needn't</label>
-                    </div>
-                    <div class="explanation">⏳ "shouldn't" – không nên mong đợi thay đổi trong một sớm một chiều.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">10. (10) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_10" value="A"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_10" value="B"> must</label>
-                        <label class="option-label"><input type="radio" name="c1_10" value="C"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_10" value="D"> will</label>
-                    </div>
-                    <div class="explanation">⏳ "may" – có thể mất thời gian (khả năng).</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">11. (11) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_11" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_11" value="B"> must</label>
-                        <label class="option-label"><input type="radio" name="c1_11" value="C"> will</label>
-                        <label class="option-label"><input type="radio" name="c1_11" value="D"> shouldn't</label>
-                    </div>
-                    <div class="explanation">💪 "shouldn't" – không nên từ bỏ hy vọng.</div>
-                </div>
-
-                <!-- Bài Cloze 3: Online Safety -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 3: Online Safety</h4>
-                    <p>When using the internet, you <span class="drop-zone">(12)</span> be careful about sharing personal information. You <span class="drop-zone">(13)</span> use strong passwords and change them regularly. You <span class="drop-zone">(14)</span> ignore suspicious emails or messages. If you're unsure about a website, you <span class="drop-zone">(15)</span> ask an expert for advice. Remember, you <span class="drop-zone">(16)</span> trust everything you read online – always verify information from reliable sources.</p>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">12. (12) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_12" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_12" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_12" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_12" value="D"> will</label>
-                    </div>
-                    <div class="explanation">🔒 "should" – nên cẩn thận khi chia sẻ thông tin cá nhân.</div>
-                </div>
-
-                <div class="question" data-correct="B">
-                    <p class="question-text">13. (13) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_13" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_13" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_13" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_13" value="D"> might</label>
-                    </div>
-                    <div class="explanation">🔑 "should" – nên sử dụng mật khẩu mạnh.</div>
-                </div>
-
-                <div class="question" data-correct="A">
-                    <p class="question-text">14. (14) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_14" value="A"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_14" value="B"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_14" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_14" value="D"> must</label>
-                    </div>
-                    <div class="explanation">📧 "should" – nên bỏ qua email đáng ngờ.</div>
-                </div>
-
-                <div class="question" data-correct="D">
-                    <p class="question-text">15. (15) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_15" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_15" value="B"> will</label>
-                        <label class="option-label"><input type="radio" name="c1_15" value="C"> may</label>
-                        <label class="option-label"><input type="radio" name="c1_15" value="D"> should</label>
-                    </div>
-                    <div class="explanation">🆘 "should" – nên hỏi ý kiến chuyên gia khi không chắc chắn.</div>
-                </div>
-
-                <div class="question" data-correct="C">
-                    <p class="question-text">16. (16) ______</p>
-                    <div class="options-route">
-                        <label class="option-label"><input type="radio" name="c1_16" value="A"> can</label>
-                        <label class="option-label"><input type="radio" name="c1_16" value="B"> should</label>
-                        <label class="option-label"><input type="radio" name="c1_16" value="C"> shouldn't</label>
-                        <label class="option-label"><input type="radio" name="c1_16" value="D"> mustn't</label>
-                    </div>
-                    <div class="explanation">❌ "shouldn't" – không nên tin tưởng mọi thứ trên mạng.</div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkQuiz('quizForm2', 'progress2', 'result2')">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result2" class="result-score"></div>
+    <div class="container">
+        <!-- ===== 5 TABS ===== -->
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab1">💪 1. Can &amp; Could</button>
+            <button class="tab-btn" data-tab="tab2">🤔 2. May, Might, Must &amp; Should</button>
+            <button class="tab-btn" data-tab="tab3">🔮 3. Will &amp; Would</button>
+            <button class="tab-btn" data-tab="tab4">✏️ 4. Điền từ đoạn văn (Cloze)</button>
+            <button class="tab-btn" data-tab="tab5">🔄 5. Viết lại &amp; Sắp xếp</button>
         </div>
+
+        <div id="tab1" class="tab-content active"></div>
+        <div id="tab2" class="tab-content"></div>
+        <div id="tab3" class="tab-content"></div>
+        <div id="tab4" class="tab-content"></div>
+        <div id="tab5" class="tab-content"></div>
     </div>
 
-    <!-- ======================== TAB 3: ORDERING ======================== -->
-    <div id="ordering" class="tab-content">
-        <div class="quiz-container">
-            <h2>🔢 Dạng 3: Sắp xếp câu thành đoạn văn hoàn chỉnh</h2>
-            <p>✅ Sắp xếp các câu A, B, C, D, E theo thứ tự đúng để tạo thành một đoạn văn có nghĩa.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress3"></div></div>
-            <form id="quizForm3">
-
-                <!-- Bài 1: Health Advice -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 1: Health Advice</h4>
-                    <p><strong>Hãy sắp xếp các câu sau thành đoạn văn hoàn chỉnh:</strong></p>
-                    <div class="ordering-options" data-answer="B,D,A,C,E">
-                        <span class="order-btn" data-letter="A">A. You should also drink plenty of water throughout the day.</span><br>
-                        <span class="order-btn" data-letter="B">B. Maintaining good health requires a balanced lifestyle.</span><br>
-                        <span class="order-btn" data-letter="C">C. You should avoid processed foods and sugary drinks.</span><br>
-                        <span class="order-btn" data-letter="D">D. First, you should eat a variety of nutritious foods.</span><br>
-                        <span class="order-btn" data-letter="E">E. Finally, you should get at least 8 hours of sleep each night.</span>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <label>Thứ tự của bạn: <input type="text" id="order1" placeholder="VD: A,B,C,D,E" style="padding:8px 14px;border-radius:12px;border:2px solid #b0c8d8;width:200px;font-size:1rem;"></label>
-                    </div>
-                    <div class="explanation" style="display:none;margin-top:12px;">
-                        ✅ Đáp án đúng: <strong>B, D, A, C, E</strong>.<br>
-                        Giải thích: B (mở đầu) → D (đầu tiên) → A (cũng nên) → C (tránh) → E (cuối cùng).
-                    </div>
-                </div>
-
-                <!-- Bài 2: Emergency -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 2: Emergency</h4>
-                    <p><strong>Hãy sắp xếp các câu sau thành đoạn văn hoàn chỉnh:</strong></p>
-                    <div class="ordering-options" data-answer="A,C,D,B,E">
-                        <span class="order-btn" data-letter="A">A. In an emergency, you must remain calm and think clearly.</span><br>
-                        <span class="order-btn" data-letter="B">B. You should also check for injuries and provide first aid if possible.</span><br>
-                        <span class="order-btn" data-letter="C">C. First, you should call for medical help immediately.</span><br>
-                        <span class="order-btn" data-letter="D">D. While waiting for help, you should keep the victim warm and comfortable.</span><br>
-                        <span class="order-btn" data-letter="E">E. You must remember not to move the victim unless absolutely necessary.</span>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <label>Thứ tự của bạn: <input type="text" id="order2" placeholder="VD: A,B,C,D,E" style="padding:8px 14px;border-radius:12px;border:2px solid #b0c8d8;width:200px;font-size:1rem;"></label>
-                    </div>
-                    <div class="explanation" style="display:none;margin-top:12px;">
-                        ✅ Đáp án đúng: <strong>A, C, D, B, E</strong>.<br>
-                        Giải thích: A (nguyên tắc chung) → C (bước 1) → D (bước 2) → B (bước 3) → E (lưu ý).
-                    </div>
-                </div>
-
-                <!-- Bài 3: Travel -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 3: Travel</h4>
-                    <p><strong>Hãy sắp xếp các câu sau thành đoạn văn hoàn chỉnh:</strong></p>
-                    <div class="ordering-options" data-answer="A,C,D,B,E">
-                        <span class="order-btn" data-letter="A">A. Before traveling, you should plan your trip carefully.</span><br>
-                        <span class="order-btn" data-letter="B">B. You must carry your passport and other documents with you.</span><br>
-                        <span class="order-btn" data-letter="C">C. You may need to book flights and hotels in advance.</span><br>
-                        <span class="order-btn" data-letter="D">D. You should also check the weather and pack accordingly.</span><br>
-                        <span class="order-btn" data-letter="E">E. Finally, you should enjoy your trip and make great memories!</span>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <label>Thứ tự của bạn: <input type="text" id="order3" placeholder="VD: A,B,C,D,E" style="padding:8px 14px;border-radius:12px;border:2px solid #b0c8d8;width:200px;font-size:1rem;"></label>
-                    </div>
-                    <div class="explanation" style="display:none;margin-top:12px;">
-                        ✅ Đáp án đúng: <strong>A, C, D, B, E</strong>.<br>
-                        Giải thích: A (mở đầu) → C (bước 1) → D (bước 2) → B (bước 3) → E (kết luận).
-                    </div>
-                </div>
-
-                <!-- Bài 4: Study -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 4: Study Skills</h4>
-                    <p><strong>Hãy sắp xếp các câu sau thành đoạn văn hoàn chỉnh:</strong></p>
-                    <div class="ordering-options" data-answer="A,C,D,B,E">
-                        <span class="order-btn" data-letter="A">A. To succeed in your studies, you should develop good study habits.</span><br>
-                        <span class="order-btn" data-letter="B">B. You should also take breaks regularly to avoid burnout.</span><br>
-                        <span class="order-btn" data-letter="C">C. First, you should create a quiet and comfortable study space.</span><br>
-                        <span class="order-btn" data-letter="D">D. You must set a schedule and stick to it every day.</span><br>
-                        <span class="order-btn" data-letter="E">E. Finally, you should review what you've learned on a regular basis.</span>
-                    </div>
-                    <div style="margin-top: 12px;">
-                        <label>Thứ tự của bạn: <input type="text" id="order4" placeholder="VD: A,B,C,D,E" style="padding:8px 14px;border-radius:12px;border:2px solid #b0c8d8;width:200px;font-size:1rem;"></label>
-                    </div>
-                    <div class="explanation" style="display:none;margin-top:12px;">
-                        ✅ Đáp án đúng: <strong>A, C, D, B, E</strong>.<br>
-                        Giải thích: A (mở đầu) → C (bước 1) → D (bước 2) → B (bước 3) → E (kết luận).
-                    </div>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkOrdering()">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result3" class="result-score"></div>
-        </div>
-    </div>
-
-    <!-- ======================== TAB 4: DRAG & DROP ======================== -->
-    <div id="drag_drop" class="tab-content">
-        <div class="quiz-container">
-            <h2>🧩 Dạng 4: Chọn câu thích hợp cho mỗi vị trí</h2>
-            <p>✅ Chọn câu phù hợp từ hộp bên dưới để điền vào chỗ trống trong đoạn văn.</p>
-            <div class="progress-bar"><div class="progress-fill" id="progress4"></div></div>
-            <form id="quizForm4">
-
-                <!-- Bài 1: Advice -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 1: Giving Advice</h4>
-                    <p>When giving advice to others, you <span class="drop-zone" id="d1_1">(1)</span> be sensitive to their feelings. <span class="drop-zone" id="d1_2">(2)</span> you should listen carefully before offering your opinion. You <span class="drop-zone" id="d1_3">(3)</span> use a gentle tone and avoid being too direct. <span class="drop-zone" id="d1_4">(4)</span> you should respect their decision even if it differs from your advice.</p>
-                </div>
-
-                <div class="sentence-pool" id="pool1">
-                    <span class="drag-item" data-target="d1_1">A. should</span>
-                    <span class="drag-item" data-target="d1_2">B. First,</span>
-                    <span class="drag-item" data-target="d1_3">C. should</span>
-                    <span class="drag-item" data-target="d1_4">D. Finally,</span>
-                </div>
-
-                <!-- Bài 2: Rules -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 2: Classroom Rules</h4>
-                    <p>Students <span class="drop-zone" id="d2_1">(1)</span> arrive on time for class. They <span class="drop-zone" id="d2_2">(2)</span> bring their textbooks and materials. <span class="drop-zone" id="d2_3">(3)</span> they use their phones during class. <span class="drop-zone" id="d2_4">(4)</span> they ask questions when they don't understand.</p>
-                </div>
-
-                <div class="sentence-pool" id="pool2">
-                    <span class="drag-item" data-target="d2_1">A. must</span>
-                    <span class="drag-item" data-target="d2_2">B. must</span>
-                    <span class="drag-item" data-target="d2_3">C. mustn't</span>
-                    <span class="drag-item" data-target="d2_4">D. should</span>
-                </div>
-
-                <!-- Bài 3: Weekend Plans -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 3: Weekend Plans</h4>
-                    <p>This weekend, I <span class="drop-zone" id="d3_1">(1)</span> visit my grandparents. I <span class="drop-zone" id="d3_2">(2)</span> help them in the garden. <span class="drop-zone" id="d3_3">(3)</span> I cook dinner for them. I <span class="drop-zone" id="d3_4">(4)</span> bring them some fresh flowers.</p>
-                </div>
-
-                <div class="sentence-pool" id="pool3">
-                    <span class="drag-item" data-target="d3_1">A. will</span>
-                    <span class="drag-item" data-target="d3_2">B. will</span>
-                    <span class="drag-item" data-target="d3_3">C. might</span>
-                    <span class="drag-item" data-target="d3_4">D. should</span>
-                </div>
-
-                <!-- Bài 4: Safety -->
-                <div class="reading-passage" style="background:#f3f8fc;border-radius:20px;padding:1.5rem;margin:1rem 0 1.5rem;border:1px solid #c0d6e2;">
-                    <h4>📄 Bài 4: Safety Rules</h4>
-                    <p>You <span class="drop-zone" id="d4_1">(1)</span> follow these safety rules. You <span class="drop-zone" id="d4_2">(2)</span> wear protective gear. You <span class="drop-zone" id="d4_3">(3)</span> ignore warning signs. <span class="drop-zone" id="d4_4">(4)</span> you report any hazards to the supervisor.</p>
-                </div>
-
-                <div class="sentence-pool" id="pool4">
-                    <span class="drag-item" data-target="d4_1">A. must</span>
-                    <span class="drag-item" data-target="d4_2">B. must</span>
-                    <span class="drag-item" data-target="d4_3">C. mustn't</span>
-                    <span class="drag-item" data-target="d4_4">D. should</span>
-                </div>
-
-                <button type="button" class="submit-btn" onclick="checkDragDrop()">🎯 Nộp bài & xem kết quả</button>
-            </form>
-            <div id="result4" class="result-score"></div>
-        </div>
-    </div>
-
-</div>
-
-<footer>
-    ✨ Bài 20: Luyện tập Modal Verbs | Học chủ động – Nắm chắc động từ khuyết thiếu | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
-</footer>
+    <footer>
+        ✨ Bài 20: Luyện tập Modal Verbs | Học chủ động – Nắm chắc động từ khuyết thiếu | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
+    </footer>
 
 <script>
-    function openTab(tabId) {
-        const contents = document.querySelectorAll('.tab-content');
-        contents.forEach(c => c.classList.remove('active'));
-        const btns = document.querySelectorAll('.tab-btn');
-        btns.forEach(btn => btn.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        const activeBtn = Array.from(btns).find(btn => btn.getAttribute('onclick').includes(tabId));
-        if (activeBtn) activeBtn.classList.add('active');
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU 5 TAB BÀI TẬP (TẤT CẢ LÀ ACTIVE RECALL - KHÔNG RADIO/SELECT)
+    // =========================================================================
+
+    // Tab 1: Can & Could (12 câu)
+    const TAB1_QUESTIONS = [
+        { prompt: "She ______ (speak) three languages fluently.", tag: "Khả năng hiện tại", answers: ["can speak"], display: "can speak", explanation: "Diễn tả khả năng hiện tại dùng <strong>can + V</strong>." },
+        { prompt: "I'm sorry, I ______ (come) to your party tonight because I'm sick.", tag: "Không thể (hiện tại)", answers: ["can't come", "cannot come", "can not come"], display: "can't come (cannot come)", explanation: "Phủ định của khả năng hiện tại dùng <strong>can't / cannot + V</strong>." },
+        { prompt: "When I was five years old, I ______ (swim).", tag: "Khả năng quá khứ", answers: ["could swim"], display: "could swim", explanation: "'When I was five years old' → khả năng trong quá khứ dùng <strong>could + V</strong>." },
+        { prompt: "______ you ______ (help) me carry this heavy bag, please?", tag: "Đề nghị lịch sự", answers: ["could help"], display: "Could ... help", note: "Chỉ điền: could help", explanation: "Dùng <strong>Could you + V...?</strong> để nhờ vả một cách lịch sự." },
+        { prompt: "______ I borrow your pen for a moment? (thân mật)", tag: "Xin phép", answers: ["can"], display: "Can", explanation: "Trong giao tiếp hàng ngày, dùng <strong>Can I...?</strong> để xin phép." },
+        { prompt: "She ______ (find) her keys anywhere last night.", tag: "Không thể (quá khứ)", answers: ["couldn't find", "could not find"], display: "couldn't find (could not find)", explanation: "'last night' → không thể làm gì trong quá khứ dùng <strong>couldn't + V</strong>." },
+        { prompt: "He ______ (run) very fast when he was younger.", tag: "Khả năng quá khứ", answers: ["could run"], display: "could run", explanation: "Khả năng nói chung trong quá khứ dùng <strong>could + V</strong>." },
+        { prompt: "You ______ (go) home now if you have finished your work.", tag: "Cho phép", answers: ["can go"], display: "can go", explanation: "Cho phép ai làm gì ở hiện tại dùng <strong>can + V</strong>." },
+        { prompt: "______ you open the door, please? (lịch sự)", tag: "Đề nghị lịch sự", answers: ["could"], display: "Could", explanation: "<strong>Could</strong> lịch sự hơn <em>Can</em> khi đưa ra yêu cầu." },
+        { prompt: "Take an umbrella; it ______ (rain) later.", tag: "Khả năng có thể", answers: ["could rain"], display: "could rain", explanation: "<strong>could + V</strong> cũng diễn tả khả năng có thể xảy ra (ít chắc chắn)." },
+        { prompt: "I ______ (drive) a car, so I always take the bus.", tag: "Không có khả năng", answers: ["can't drive", "cannot drive", "can not drive"], display: "can't drive (cannot drive)", explanation: "Nói về việc không biết lái xe ở hiện tại: <strong>can't drive</strong>." },
+        { prompt: "My grandfather ______ (read) without glasses when he was 60.", tag: "Khả năng quá khứ", answers: ["could read"], display: "could read", explanation: "Khả năng trong quá khứ: <strong>could read</strong>." }
+    ];
+
+    // Tab 2: May, Might, Must & Should (14 câu)
+    const TAB2_QUESTIONS = [
+        { prompt: "______ I speak with Mr. Smith, please? (trang trọng)", tag: "Xin phép trang trọng", answers: ["may"], display: "May", explanation: "<strong>May I...?</strong> là cách xin phép lịch sự, trang trọng." },
+        { prompt: "You ______ wear a helmet when riding a motorbike. It's the law.", tag: "Bắt buộc", answers: ["must", "have to"], display: "must / have to", explanation: "Nghĩa vụ bắt buộc theo luật dùng <strong>must</strong> hoặc <strong>have to</strong>." },
+        { prompt: "You ______ park here. It's a reserved spot for the disabled.", tag: "Cấm đoán", answers: ["mustn't", "must not"], display: "mustn't (must not)", explanation: "<strong>mustn't</strong> diễn tả sự cấm đoán tuyệt đối." },
+        { prompt: "You ______ eat so much junk food. It's bad for your health.", tag: "Không nên", answers: ["shouldn't", "should not"], display: "shouldn't (should not)", explanation: "<strong>shouldn't</strong> là lời khuyên không nên làm." },
+        { prompt: "She's been working all day. She ______ be very tired.", tag: "Suy luận chắc chắn", answers: ["must"], display: "must", explanation: "Suy luận logic gần như chắc chắn ở hiện tại dùng <strong>must</strong>." },
+        { prompt: "It ______ snow tomorrow, but the chance is quite low (30%).", tag: "Khả năng thấp", answers: ["might"], display: "might", explanation: "<strong>might</strong> diễn tả khả năng thấp hơn <em>may</em> (khoảng 30%)." },
+        { prompt: "Students ______ use the library until 9 PM. (thông báo chính thức)", tag: "Cho phép trang trọng", answers: ["may"], display: "may", explanation: "Trong văn viết/thông báo chính thức, dùng <strong>may</strong> để cho phép." },
+        { prompt: "You ______ see a doctor if you feel unwell.", tag: "Lời khuyên", answers: ["should"], display: "should", explanation: "<strong>should</strong> dùng để đưa ra lời khuyên." },
+        { prompt: "I ______ wear a uniform at school because of the school rule.", tag: "Quy định bên ngoài", answers: ["have to", "must"], display: "have to", explanation: "Quy định từ bên ngoài (nhà trường) ưu tiên dùng <strong>have to</strong>." },
+        { prompt: "You ______ smoke in the hospital.", tag: "Cấm đoán", answers: ["mustn't", "must not"], display: "mustn't (must not)", explanation: "Cấm hút thuốc trong bệnh viện: <strong>mustn't</strong>." },
+        { prompt: "They ______ arrive soon (khả năng 50%).", tag: "Khả năng 50%", answers: ["may"], display: "may", explanation: "<strong>may</strong> diễn tả khả năng có thể xảy ra (~50%)." },
+        { prompt: "You ______ stay up too late before an important exam.", tag: "Không nên", answers: ["shouldn't", "should not"], display: "shouldn't (should not)", explanation: "Lời khuyên không nên thức khuya: <strong>shouldn't</strong>." },
+        { prompt: "She looks pale and exhausted. She ______ be sick.", tag: "Suy luận chắc chắn", answers: ["must"], display: "must", explanation: "Có dấu hiệu rõ ràng → suy luận chắc chắn dùng <strong>must</strong>." },
+        { prompt: "He ______ not come to the meeting tonight; he isn't sure yet.", tag: "Khả năng thấp", answers: ["might"], display: "might", explanation: "Không chắc chắn → dùng <strong>might not</strong>." }
+    ];
+
+    // Tab 3: Will & Would (10 câu)
+    const TAB3_QUESTIONS = [
+        { prompt: "Look at the clear sky! It ______ be sunny tomorrow.", tag: "Dự đoán tương lai", answers: ["will", "'ll"], display: "will", explanation: "Dự đoán tương lai dùng <strong>will + V</strong>." },
+        { prompt: "Don't worry, I ______ always love you and support you.", tag: "Lời hứa", answers: ["will", "'ll"], display: "will", explanation: "Lời hứa dùng <strong>will + V</strong>." },
+        { prompt: "“The phone is ringing.” – “Okay, I ______ answer it.”", tag: "Quyết định tức thì", answers: ["will", "'ll"], display: "will", explanation: "Quyết định ngay tại thời điểm nói dùng <strong>will</strong>." },
+        { prompt: "When I was a kid, I ______ visit my grandma every Sunday.", tag: "Thói quen quá khứ", answers: ["would"], display: "would", explanation: "Thói quen lặp đi lặp lại trong quá khứ dùng <strong>would + V</strong>." },
+        { prompt: "______ you like a cup of green tea?", tag: "Lời mời lịch sự", answers: ["would"], display: "Would", explanation: "<strong>Would you like...?</strong> là lời mời lịch sự." },
+        { prompt: "If I had more money, I ______ travel around the world.", tag: "Điều kiện loại 2", answers: ["would", "'d"], display: "would", explanation: "Mệnh đề chính câu điều kiện loại 2 dùng <strong>would + V</strong>." },
+        { prompt: "She promised she ______ forget my birthday.", tag: "Phủ định (sẽ không)", answers: ["wouldn't", "would not"], display: "wouldn't (would not)", explanation: "Lùi thì của <em>won't</em> trong câu tường thuật sau 'promised' là <strong>wouldn't</strong>." },
+        { prompt: "______ you pass me the salt, please? (lịch sự)", tag: "Yêu cầu lịch sự", answers: ["would", "could"], display: "Would (hoặc Could)", explanation: "<strong>Would you + V...?</strong> là yêu cầu lịch sự." },
+        { prompt: "I promise I ______ be late again.", tag: "Lời hứa phủ định", answers: ["won't", "will not"], display: "won't (will not)", explanation: "Lời hứa không lặp lại lỗi: <strong>won't</strong>." },
+        { prompt: "Every morning, my grandpa ______ sit on the porch and read the newspaper.", tag: "Thói quen quá khứ", answers: ["would"], display: "would", explanation: "Diễn tả thói quen quá khứ của ông: <strong>would + V</strong>." }
+    ];
+
+    // Tab 4: Cloze (3 đoạn văn gốc từ 20. practice.html, 16 chỗ trống)
+    const TAB4_PASSAGES = [
+        {
+            id: "p1",
+            title: "📄 Bài 1: Healthy Lifestyle",
+            wordBank: ["should", "shouldn't", "can", "should", "should"],
+            segments: [
+                "Maintaining a healthy lifestyle is essential for everyone. You ",
+                " eat a balanced diet and exercise regularly. However, you ",
+                " overdo it – too much exercise ",
+                " be harmful. If you feel tired, you ",
+                " rest and listen to your body. You ",
+                " consult a doctor before starting any intense workout program."
+            ],
+            blanks: [
+                { num: 1, answers: ["should"], display: "should", explanation: "Lời khuyên nên ăn uống cân bằng và tập thể dục." },
+                { num: 2, answers: ["shouldn't", "should not"], display: "shouldn't", explanation: "Lời khuyên không nên tập quá sức." },
+                { num: 3, answers: ["can", "may", "might"], display: "can", explanation: "Tập quá sức có thể gây hại (khả năng)." },
+                { num: 4, answers: ["should"], display: "should", explanation: "Nên nghỉ ngơi khi cảm thấy mệt." },
+                { num: 5, answers: ["should"], display: "should", explanation: "Nên tham khảo ý kiến bác sĩ." }
+            ]
+        },
+        {
+            id: "p2",
+            title: "📄 Bài 2: Environmental Protection",
+            wordBank: ["can", "should", "should", "shouldn't", "may", "shouldn't"],
+            segments: [
+                "We ",
+                " all do our part to protect the environment. You ",
+                " recycle paper and plastic, and you ",
+                " save water whenever possible. However, we ",
+                " expect change to happen overnight. It ",
+                " take time for our collective efforts to show results, but we ",
+                " give up hope."
+            ],
+            blanks: [
+                { num: 6, answers: ["can"], display: "can", explanation: "Chúng ta đều có thể góp phần bảo vệ môi trường." },
+                { num: 7, answers: ["should"], display: "should", explanation: "Nên tái chế giấy và nhựa." },
+                { num: 8, answers: ["should"], display: "should", explanation: "Nên tiết kiệm nước bất cứ khi nào có thể." },
+                { num: 9, answers: ["shouldn't", "should not"], display: "shouldn't", explanation: "Không nên mong thay đổi xảy ra ngay lập tức." },
+                { num: 10, answers: ["may", "might", "can"], display: "may", explanation: "Có thể mất thời gian để thấy kết quả." },
+                { num: 11, answers: ["shouldn't", "should not"], display: "shouldn't", explanation: "Không nên từ bỏ hy vọng." }
+            ]
+        },
+        {
+            id: "p3",
+            title: "📄 Bài 3: Online Safety",
+            wordBank: ["should", "should", "should", "should", "shouldn't"],
+            segments: [
+                "When using the internet, you ",
+                " be careful about sharing personal information. You ",
+                " use strong passwords and change them regularly. You ",
+                " ignore suspicious emails or messages. If you're unsure about a website, you ",
+                " ask an expert for advice. Remember, you ",
+                " trust everything you read online – always verify information from reliable sources."
+            ],
+            blanks: [
+                { num: 12, answers: ["should"], display: "should", explanation: "Nên cẩn thận khi chia sẻ thông tin cá nhân." },
+                { num: 13, answers: ["should"], display: "should", explanation: "Nên dùng mật khẩu mạnh và thay đổi định kỳ." },
+                { num: 14, answers: ["should"], display: "should", explanation: "Nên bỏ qua email hoặc tin nhắn đáng ngờ." },
+                { num: 15, answers: ["should"], display: "should", explanation: "Nên hỏi ý kiến chuyên gia khi không chắc chắn." },
+                { num: 16, answers: ["shouldn't", "should not"], display: "shouldn't", explanation: "Không nên tin tưởng mọi thứ đọc được trên mạng." }
+            ]
+        }
+    ];
+
+    // Tab 5: Phần A (6 câu viết lại câu) + Phần B (4 bài sắp xếp đoạn văn)
+    const TAB5_REWRITE = [
+        { prompt: "It is forbidden to park here.", hint: "Viết lại dùng: mustn't", answers: ["you mustn't park here", "you must not park here"], display: "You mustn't park here.", explanation: "Cấm đoán ('It is forbidden to...') = <strong>mustn't + V</strong>." },
+        { prompt: "It is a good idea for you to eat more vegetables.", hint: "Viết lại dùng: should", answers: ["you should eat more vegetables"], display: "You should eat more vegetables.", explanation: "Lời khuyên ('It is a good idea...') = <strong>should + V</strong>." },
+        { prompt: "Perhaps she is at home now.", hint: "Viết lại dùng: may / might", answers: ["she may be at home now", "she might be at home now", "she may be at home", "she might be at home"], display: "She may/might be at home now.", explanation: "Khả năng ('Perhaps...') = <strong>may / might + V</strong>." },
+        { prompt: "I am sure he is the manager.", hint: "Viết lại dùng: must", answers: ["he must be the manager"], display: "He must be the manager.", explanation: "Suy luận chắc chắn ('I am sure...') = <strong>must + V</strong>." },
+        { prompt: "Do you want to have some coffee?", hint: "Viết lại lịch sự dùng: Would you like", answers: ["would you like some coffee", "would you like to have some coffee"], display: "Would you like some coffee?", explanation: "Lời mời lịch sự = <strong>Would you like...?</strong>." },
+        { prompt: "She knew how to read when she was four.", hint: "Viết lại dùng: could", answers: ["she could read when she was four", "she could read when she was 4"], display: "She could read when she was four.", explanation: "Khả năng trong quá khứ = <strong>could + V</strong>." }
+    ];
+
+    const TAB5_ORDER = [
+        {
+            id: "ord1",
+            title: "📄 Bài 1: Health Advice",
+            items: [
+                { letter: "A", text: "You should also drink plenty of water throughout the day." },
+                { letter: "B", text: "Maintaining good health requires a balanced lifestyle." },
+                { letter: "C", text: "You should avoid processed foods and sugary drinks." },
+                { letter: "D", text: "First, you should eat a variety of nutritious foods." },
+                { letter: "E", text: "Finally, you should get at least 8 hours of sleep each night." }
+            ],
+            answer: "B,D,A,C,E",
+            explanation: "B (mở đầu) → D (First) → A (also) → C (avoid) → E (Finally)."
+        },
+        {
+            id: "ord2",
+            title: "📄 Bài 2: Emergency",
+            items: [
+                { letter: "A", text: "In an emergency, you must remain calm and think clearly." },
+                { letter: "B", text: "You should also check for injuries and provide first aid if possible." },
+                { letter: "C", text: "First, you should call for medical help immediately." },
+                { letter: "D", text: "While waiting for help, you should keep the victim warm and comfortable." },
+                { letter: "E", text: "You must remember not to move the victim unless absolutely necessary." }
+            ],
+            answer: "A,C,D,B,E",
+            explanation: "A (nguyên tắc chung) → C (First) → D (While waiting) → B (also) → E (lưu ý quan trọng)."
+        },
+        {
+            id: "ord3",
+            title: "📄 Bài 3: Travel",
+            items: [
+                { letter: "A", text: "Before traveling, you should plan your trip carefully." },
+                { letter: "B", text: "You must carry your passport and other documents with you." },
+                { letter: "C", text: "You may need to book flights and hotels in advance." },
+                { letter: "D", text: "You should also check the weather and pack accordingly." },
+                { letter: "E", text: "Finally, you should enjoy your trip and make great memories!" }
+            ],
+            answer: "A,C,D,B,E",
+            explanation: "A (mở đầu) → C (đặt vé/khách sạn) → D (also check weather) → B (giấy tờ) → E (Finally)."
+        },
+        {
+            id: "ord4",
+            title: "📄 Bài 4: Study Skills",
+            items: [
+                { letter: "A", text: "To succeed in your studies, you should develop good study habits." },
+                { letter: "B", text: "You should also take breaks regularly to avoid burnout." },
+                { letter: "C", text: "First, you should create a quiet and comfortable study space." },
+                { letter: "D", text: "You must set a schedule and stick to it every day." },
+                { letter: "E", text: "Finally, you should review what you've learned on a regular basis." }
+            ],
+            answer: "A,C,D,B,E",
+            explanation: "A (mở đầu) → C (First) → D (lập lịch) → B (also take breaks) → E (Finally)."
+        }
+    ];
+
+    // =========================================================================
+    // 2. HÀM TIỆN ÍCH CHUẨN HÓA, SO KHỚP & XÁO TRỘN
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
     }
 
-    // Hàm check quiz chung cho các tab có radio button
-    function checkQuiz(formId, progressId, resultId) {
-        const form = document.getElementById(formId);
-        const questions = form.querySelectorAll('.question');
-        let score = 0;
-        questions.forEach((q) => {
-            const correctVal = q.getAttribute('data-correct');
-            const selected = q.querySelector('input[type="radio"]:checked');
-            const explanationDiv = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.option-label');
-            
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            
-            if (selected) {
-                const userVal = selected.value;
-                if (userVal === correctVal) {
-                    score++;
-                    selected.parentElement.classList.add('correct');
-                } else {
-                    selected.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
+    function normalizeOrder(str) {
+        return String(str || "")
+            .toUpperCase()
+            .replace(/[^A-E]/g, "");
+    }
+
+    function isMatch(userVal, accepted) {
+        const nu = normalizeText(userVal);
+        if (!nu) return false;
+        return accepted.some(a => normalizeText(a) === nu);
+    }
+
+    function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function updateProgress(tabId, correct, total) {
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById(`prog-fill-${tabId}`).style.width = `${pct}%`;
+        document.getElementById(`prog-text-${tabId}`).textContent = `Kết quả: ${correct}/${total} câu đúng`;
+        document.getElementById(`prog-pct-${tabId}`).textContent = `${pct}%`;
+
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "result-score show";
+        if (correct === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🏆 <strong>Xuất sắc!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>!`;
+        } else if (pct >= 75) {
+            banner.classList.add("good");
+            banner.innerHTML = `🌟 <strong>Rất tốt!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Xem lại giải thích các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correct}/${total} câu (${pct}%)</strong>. Bấm <strong>Làm lại</strong> để luyện thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function clearProgress(tabId) {
+        document.getElementById(`prog-fill-${tabId}`).style.width = "0%";
+        document.getElementById(`prog-text-${tabId}`).textContent = "Chưa chấm điểm";
+        document.getElementById(`prog-pct-${tabId}`).textContent = "0%";
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "result-score";
+            banner.innerHTML = "";
+        }
+    }
+
+    function shellHtml(tabId, title, countLabel, desc, bodyHtml) {
+        return `
+            <div class="quiz-container">
+                <div class="card-header-row">
+                    <h2>${title}</h2>
+                    <span class="count-badge">${countLabel}</span>
+                </div>
+                <div class="tab-desc">${desc}</div>
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="prog-text-${tabId}">Chưa chấm điểm</span>
+                        <span id="prog-pct-${tabId}">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-fill-${tabId}"></div>
+                    </div>
+                </div>
+                ${bodyHtml}
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">✅ Kiểm tra đáp án</button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">🔄 Làm lại</button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">🔀 Xáo trộn</button>
+                </div>
+                <div class="result-score" id="score-${tabId}"></div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 3. TRẠNG THÁI THỨ TỰ & RENDER 5 TABS
+    // =========================================================================
+    const orderState = {
+        tab1: TAB1_QUESTIONS.map((_, i) => i),
+        tab2: TAB2_QUESTIONS.map((_, i) => i),
+        tab3: TAB3_QUESTIONS.map((_, i) => i),
+        tab4: TAB4_PASSAGES.map((_, i) => i),
+        tab5A: TAB5_REWRITE.map((_, i) => i),
+        tab5B: TAB5_ORDER.map((_, i) => i)
+    };
+
+    function renderSimpleInputTab(tabId, title, desc, dataArr, placeholder) {
+        const rows = orderState[tabId].map((origIdx, i) => {
+            const q = dataArr[origIdx];
+            return `
+                <div class="question-item" data-orig-idx="${origIdx}">
+                    <div class="q-top">
+                        <div class="q-label">
+                            <span class="q-num">${i + 1}</span>
+                            ${q.prompt}
+                            <span class="tag-badge">${q.tag}</span>
+                            ${q.note ? `<div class="q-hint">💡 ${q.note}</div>` : ""}
+                        </div>
+                        <input type="text" class="answer-input short-right" placeholder="${placeholder}" autocomplete="off">
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById(tabId).innerHTML = shellHtml(
+            tabId,
+            title,
+            `Tổng: ${dataArr.length} câu`,
+            desc,
+            `<div class="questions-list">${rows}</div>`
+        );
+    }
+
+    function renderTab1() {
+        renderSimpleInputTab(
+            "tab1",
+            "💪 1. Can & Could",
+            "Điền dạng đúng của <strong>can / can't / could / couldn't</strong> (kèm động từ trong ngoặc nếu có). Chấp nhận dạng đầy đủ như <em>cannot, could not</em>.",
+            TAB1_QUESTIONS,
+            "Điền đáp án..."
+        );
+    }
+
+    function renderTab2() {
+        renderSimpleInputTab(
+            "tab2",
+            "🤔 2. May, Might, Must & Should",
+            "Điền <strong>may / might / must / mustn't / should / shouldn't / have to</strong> phù hợp với ngữ cảnh trong câu.",
+            TAB2_QUESTIONS,
+            "may / must / should..."
+        );
+    }
+
+    function renderTab3() {
+        renderSimpleInputTab(
+            "tab3",
+            "🔮 3. Will & Would",
+            "Điền <strong>will / won't / would / wouldn't</strong> cho dự đoán, lời hứa, quyết định tức thì, thói quen quá khứ, lời mời lịch sự và câu điều kiện loại 2.",
+            TAB3_QUESTIONS,
+            "will / would..."
+        );
+    }
+
+    function renderTab4() {
+        const passagesHtml = orderState.tab4.map(pIdx => {
+            const p = TAB4_PASSAGES[pIdx];
+            let textHtml = "";
+            p.segments.forEach((seg, sIdx) => {
+                textHtml += seg;
+                if (sIdx < p.blanks.length) {
+                    const b = p.blanks[sIdx];
+                    textHtml += `<span class="cloze-num">(${b.num})</span><input type="text" class="answer-input inline-cloze" data-passage="${p.id}" data-bidx="${sIdx}" placeholder="(${b.num})" autocomplete="off">`;
                 }
-            } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
+            });
+            const chips = p.wordBank.map(w => `<span class="wb-chip">${w}</span>`).join("");
+            return `
+                <div class="passage-card" data-pidx="${pIdx}">
+                    <h3>${p.title}</h3>
+                    <div class="word-bank">
+                        <span class="word-bank-label">📝 Gợi ý từ:</span>
+                        ${chips}
+                    </div>
+                    <div class="passage-text">${textHtml}</div>
+                    <div class="q-feedback" id="fb-${p.id}"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById("tab4").innerHTML = shellHtml(
+            "tab4",
+            "✏️ 4. Điền từ vào đoạn văn (Cloze Test)",
+            "Tổng: 16 chỗ trống / 3 đoạn",
+            "Gõ trực tiếp Modal Verbs phù hợp vào từng ô trống trong đoạn văn. Bạn có thể tham khảo <strong>Hộp gợi ý từ</strong> phía trên mỗi đoạn.",
+            passagesHtml
+        );
+    }
+
+    function renderTab5() {
+        const rewriteRows = orderState.tab5A.map((origIdx, i) => {
+            const q = TAB5_REWRITE[origIdx];
+            return `
+                <div class="question-item" data-kind="rewrite" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 1}</span>
+                        ${q.prompt}
+                    </div>
+                    <div class="q-hint">💡 ${q.hint}</div>
+                    <input type="text" class="answer-input full-width" placeholder="Viết lại câu hoàn chỉnh..." autocomplete="off">
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        const orderRows = orderState.tab5B.map((origIdx, i) => {
+            const p = TAB5_ORDER[origIdx];
+            const btns = p.items.map(it => `
+                <button type="button" class="order-chip-btn" data-ord-id="${p.id}" data-letter="${it.letter}" onclick="appendOrderLetter('${p.id}', '${it.letter}', this)">
+                    <strong>${it.letter}.</strong> ${it.text}
+                </button>
+            `).join("");
+            return `
+                <div class="question-item" data-kind="order" data-orig-idx="${origIdx}">
+                    <div class="q-label">
+                        <span class="q-num">${i + 7}</span>
+                        <strong>${p.title}</strong> – Sắp xếp các câu thành đoạn văn hoàn chỉnh:
+                    </div>
+                    <div class="order-sentences">${btns}</div>
+                    <div class="order-controls">
+                        <input type="text" class="answer-input short-right" id="ord-input-${p.id}" placeholder="VD: B, D, A, C, E" autocomplete="off">
+                        <button type="button" class="btn-mini-clear" onclick="clearOrderInput('${p.id}')">Xóa chọn</button>
+                    </div>
+                    <div class="q-feedback"></div>
+                </div>
+            `;
+        }).join("");
+
+        document.getElementById("tab5").innerHTML = shellHtml(
+            "tab5",
+            "🔄 5. Viết lại câu & Sắp xếp đoạn văn",
+            "Tổng: 10 câu (6 + 4)",
+            "Phần A: Viết lại câu dùng Modal Verbs gợi ý. Phần B: Nhấn lần lượt vào từng câu theo thứ tự đúng (hoặc gõ thẳng chuỗi chữ cái như <em>B, D, A, C, E</em>).",
+            `
+                <div class="section-title">Phần A: Viết lại câu (6 câu)</div>
+                <div class="questions-list">${rewriteRows}</div>
+                <div class="section-title">Phần B: Sắp xếp thứ tự câu A, B, C, D, E (4 bài)</div>
+                <div class="questions-list">${orderRows}</div>
+            `
+        );
+    }
+
+    window.appendOrderLetter = function(ordId, letter, btnEl) {
+        const input = document.getElementById(`ord-input-${ordId}`);
+        if (!input) return;
+        const current = input.value.toUpperCase().replace(/[^A-E]/g, "").split("").filter(Boolean);
+        if (current.includes(letter)) return;
+        current.push(letter);
+        input.value = current.join(", ");
+        btnEl.classList.add("selected");
+    };
+
+    window.clearOrderInput = function(ordId) {
+        const input = document.getElementById(`ord-input-${ordId}`);
+        if (input) input.value = "";
+        document.querySelectorAll(`.order-chip-btn[data-ord-id="${ordId}"]`).forEach(b => b.classList.remove("selected"));
+    };
+
+    // =========================================================================
+    // 4. KIỂM TRA, LÀM LẠI, XÁO TRỘN
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        let correct = 0;
+        let total = 0;
+
+        if (tabId === "tab1" || tabId === "tab2" || tabId === "tab3") {
+            const dataMap = { tab1: TAB1_QUESTIONS, tab2: TAB2_QUESTIONS, tab3: TAB3_QUESTIONS };
+            const questions = dataMap[tabId];
+            total = questions.length;
+
+            container.querySelectorAll(".question-item").forEach(item => {
+                const q = questions[Number(item.dataset.origIdx)];
+                const input = item.querySelector("input");
+                const fb = item.querySelector(".q-feedback");
+                item.classList.remove("is-correct", "is-wrong");
+                input.classList.remove("input-correct", "input-wrong");
+                fb.classList.remove("show", "correct", "wrong");
+
+                if (isMatch(input.value, q.answers)) {
+                    correct++;
+                    item.classList.add("is-correct");
+                    input.classList.add("input-correct");
+                    fb.classList.add("show", "correct");
+                    fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+                } else {
+                    item.classList.add("is-wrong");
+                    input.classList.add("input-wrong");
+                    fb.classList.add("show", "wrong");
+                    fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án đúng: <strong>${q.display}</strong><br>📘 ${q.explanation}`;
+                }
+            });
+        } else if (tabId === "tab4") {
+            container.querySelectorAll(".passage-card").forEach(card => {
+                const p = TAB4_PASSAGES[Number(card.dataset.pidx)];
+                const fb = document.getElementById(`fb-${p.id}`);
+                const details = [];
+                let pCorrect = 0;
+
+                p.blanks.forEach((b, bIdx) => {
+                    total++;
+                    const input = card.querySelector(`input[data-bidx="${bIdx}"]`);
+                    input.classList.remove("input-correct", "input-wrong");
+                    if (isMatch(input.value, b.answers)) {
+                        correct++;
+                        pCorrect++;
+                        input.classList.add("input-correct");
+                        details.push(`✅ (${b.num}) <strong>${b.display}</strong>`);
+                    } else {
+                        input.classList.add("input-wrong");
+                        details.push(`❌ (${b.num}) <strong>${b.display}</strong> — ${b.explanation}`);
                     }
                 });
-            }
-        });
-        
-        const resultDiv = document.getElementById(resultId);
-        resultDiv.style.display = 'block';
-        const total = questions.length;
-        const progressFill = document.getElementById(progressId);
-        progressFill.style.width = (score / total * 100) + '%';
-        
-        let message = '';
-        if (score === total) {
-            message = '🏆 Hoàn hảo! Bạn đã nắm vững Modal Verbs!';
-        } else if (score >= total * 0.7) {
-            message = '🌟 Rất tốt! Bạn hiểu rõ các động từ khuyết thiếu!';
-        } else if (score >= total * 0.5) {
-            message = '📖 Khá ổn. Xem lại lý thuyết để cải thiện hơn!';
-        } else {
-            message = '💪 Đừng nản! Hãy học kỹ lý thuyết và luyện tập thêm nhé!';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} câu đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
 
-    // Hàm check ordering (Tab 3)
-    function checkOrdering() {
-        const answers = ['B,D,A,C,E', 'A,C,D,B,E', 'A,C,D,B,E', 'A,C,D,B,E'];
-        const userInputs = [
-            document.getElementById('order1').value.trim().toUpperCase().replace(/\s/g, ''),
-            document.getElementById('order2').value.trim().toUpperCase().replace(/\s/g, ''),
-            document.getElementById('order3').value.trim().toUpperCase().replace(/\s/g, ''),
-            document.getElementById('order4').value.trim().toUpperCase().replace(/\s/g, '')
-        ];
-        
-        let score = 0;
-        const explanations = document.querySelectorAll('#quizForm3 .reading-passage .explanation');
-        explanations.forEach((exp, idx) => {
-            exp.style.display = 'block';
-            if (userInputs[idx] === answers[idx].replace(/,/g, '')) {
-                score++;
-                exp.innerHTML = '✅ Đáp án đúng: <strong>' + answers[idx] + '</strong>.<br>Bạn đã sắp xếp chính xác!';
-            } else {
-                exp.innerHTML = '❌ Đáp án đúng là: <strong>' + answers[idx] + '</strong>.<br>Hãy xem lại thứ tự logic của các câu.';
-            }
-        });
-        
-        const resultDiv = document.getElementById('result3');
-        resultDiv.style.display = 'block';
-        const total = 4;
-        const progressFill = document.getElementById('progress3');
-        progressFill.style.width = (score / total * 100) + '%';
-        
-        let message = '';
-        if (score === total) {
-            message = '🏆 Hoàn hảo! Bạn đã sắp xếp đúng tất cả các đoạn văn!';
-        } else if (score >= 3) {
-            message = '🌟 Rất tốt! Bạn đã nắm được cách sắp xếp câu!';
-        } else if (score >= 2) {
-            message = '📖 Khá ổn. Xem lại lý thuyết để cải thiện hơn!';
-        } else {
-            message = '💪 Đừng nản! Hãy học kỹ lý thuyết và thử lại nhé!';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${score} / ${total} bài đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    // Hàm check drag & drop (Tab 4)
-    function checkDragDrop() {
-        // Đáp án cho từng bài
-        const correctAnswers = [
-            ['should', 'First,', 'should', 'Finally,'],
-            ['must', 'must', 'mustn\'t', 'should'],
-            ['will', 'will', 'might', 'should'],
-            ['must', 'must', 'mustn\'t', 'should']
-        ];
-        
-        let totalScore = 0;
-        let totalQuestions = 0;
-        
-        // Kiểm tra từng bài
-        const pools = document.querySelectorAll('.sentence-pool');
-        pools.forEach((pool, poolIdx) => {
-            const dropZones = pool.closest('.reading-passage').querySelectorAll('.drop-zone');
-            let correctCount = 0;
-            
-            dropZones.forEach((zone, idx) => {
-                const zoneText = zone.textContent.trim();
-                const expected = correctAnswers[poolIdx][idx];
-                if (zoneText === expected) {
-                    correctCount++;
-                }
-                totalQuestions++;
+                fb.className = `q-feedback show ${pCorrect === p.blanks.length ? "correct" : "wrong"}`;
+                fb.innerHTML = `<strong>Kết quả đoạn này: ${pCorrect}/${p.blanks.length}</strong><br>${details.join("<br>")}`;
             });
-            
-            totalScore += correctCount;
-        });
-        
-        // Hiển thị kết quả
-        const resultDiv = document.getElementById('result4');
-        resultDiv.style.display = 'block';
-        const progressFill = document.getElementById('progress4');
-        progressFill.style.width = (totalScore / totalQuestions * 100) + '%';
-        
-        // Hiển thị đáp án đúng cho từng bài
-        const allDropZones = document.querySelectorAll('.drop-zone');
-        const allItems = document.querySelectorAll('.drag-item');
-        
-        // Reset và hiển thị đáp án
-        allDropZones.forEach((zone, idx) => {
-            const parent = zone.closest('.reading-passage');
-            const pool = parent.querySelector('.sentence-pool');
-            if (pool) {
-                const items = pool.querySelectorAll('.drag-item');
-                // Tìm đáp án đúng
-                const correctText = correctAnswers[Math.floor(idx / 4)][idx % 4];
-                if (zone.textContent.trim() !== correctText) {
-                    zone.innerHTML = '✅ ' + correctText;
-                    zone.style.background = '#c2dce8';
-                    zone.style.borderColor = 'var(--success)';
+        } else if (tabId === "tab5") {
+            total = TAB5_REWRITE.length + TAB5_ORDER.length;
+            container.querySelectorAll(".question-item").forEach(item => {
+                const kind = item.dataset.kind;
+                const origIdx = Number(item.dataset.origIdx);
+                const input = item.querySelector("input");
+                const fb = item.querySelector(".q-feedback");
+                item.classList.remove("is-correct", "is-wrong");
+                input.classList.remove("input-correct", "input-wrong");
+                fb.classList.remove("show", "correct", "wrong");
+
+                if (kind === "rewrite") {
+                    const q = TAB5_REWRITE[origIdx];
+                    if (isMatch(input.value, q.answers)) {
+                        correct++;
+                        item.classList.add("is-correct");
+                        input.classList.add("input-correct");
+                        fb.classList.add("show", "correct");
+                        fb.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+                    } else {
+                        item.classList.add("is-wrong");
+                        input.classList.add("input-wrong");
+                        fb.classList.add("show", "wrong");
+                        fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án gợi ý: <strong>${q.display}</strong><br>📘 ${q.explanation}`;
+                    }
                 } else {
-                    zone.style.background = '#c2dce8';
-                    zone.style.borderColor = 'var(--success)';
+                    const p = TAB5_ORDER[origIdx];
+                    if (normalizeOrder(input.value) === normalizeOrder(p.answer)) {
+                        correct++;
+                        item.classList.add("is-correct");
+                        input.classList.add("input-correct");
+                        fb.classList.add("show", "correct");
+                        fb.innerHTML = `✅ <strong>Chính xác!</strong> Thứ tự đúng: <strong>${p.answer.split(",").join(", ")}</strong> — ${p.explanation}`;
+                    } else {
+                        item.classList.add("is-wrong");
+                        input.classList.add("input-wrong");
+                        fb.classList.add("show", "wrong");
+                        fb.innerHTML = `❌ <strong>Chưa đúng.</strong> Thứ tự đúng: <strong>${p.answer.split(",").join(", ")}</strong><br>📘 ${p.explanation}`;
+                    }
                 }
-            }
+            });
+        }
+
+        updateProgress(tabId, correct, total);
+    };
+
+    window.resetTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => item.classList.remove("is-correct", "is-wrong"));
+        container.querySelectorAll("input").forEach(inp => {
+            inp.value = "";
+            inp.classList.remove("input-correct", "input-wrong");
         });
-        
-        let message = '';
-        if (totalScore === totalQuestions) {
-            message = '🏆 Hoàn hảo! Bạn đã điền đúng tất cả các câu!';
-        } else if (totalScore >= totalQuestions * 0.7) {
-            message = '🌟 Rất tốt! Bạn đã nắm được cách làm bài!';
-        } else if (totalScore >= totalQuestions * 0.5) {
-            message = '📖 Khá ổn. Xem lại lý thuyết để cải thiện hơn!';
-        } else {
-            message = '💪 Đừng nản! Hãy học kỹ lý thuyết và thử lại nhé!';
-        }
-        resultDiv.innerHTML = `📊 Kết quả: ${totalScore} / ${totalQuestions} câu đúng. ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+        container.querySelectorAll(".order-chip-btn").forEach(b => b.classList.remove("selected"));
+        container.querySelectorAll(".q-feedback").forEach(fb => {
+            fb.className = "q-feedback";
+            fb.innerHTML = "";
+        });
+        clearProgress(tabId);
+    };
 
-    // Drag and drop functionality (click-based for simplicity)
-    document.addEventListener('click', function(e) {
-        const target = e.target;
-        if (target.classList.contains('drag-item')) {
-            const targetId = target.getAttribute('data-target');
-            const dropZone = document.getElementById(targetId);
-            if (dropZone) {
-                // Nếu ô đã có nội dung, đẩy nội dung cũ trở lại pool
-                if (dropZone.textContent.trim() !== '') {
-                    const oldText = dropZone.textContent.trim();
-                    // Tạo một item mới trong pool
-                    const pool = target.closest('.sentence-pool');
-                    const newItem = document.createElement('span');
-                    newItem.className = 'drag-item';
-                    newItem.setAttribute('data-target', targetId);
-                    newItem.textContent = oldText;
-                    pool.appendChild(newItem);
-                }
-                // Điền nội dung mới vào drop zone
-                dropZone.innerHTML = target.textContent;
-                dropZone.style.background = '#c2dce8';
-                dropZone.style.borderColor = 'var(--success)';
-                target.remove();
-            }
+    window.shuffleTab = function(tabId) {
+        if (tabId === "tab1") { orderState.tab1 = shuffle(orderState.tab1); renderTab1(); }
+        else if (tabId === "tab2") { orderState.tab2 = shuffle(orderState.tab2); renderTab2(); }
+        else if (tabId === "tab3") { orderState.tab3 = shuffle(orderState.tab3); renderTab3(); }
+        else if (tabId === "tab4") { orderState.tab4 = shuffle(orderState.tab4); renderTab4(); }
+        else if (tabId === "tab5") {
+            orderState.tab5A = shuffle(orderState.tab5A);
+            orderState.tab5B = shuffle(orderState.tab5B);
+            renderTab5();
         }
+    };
+
+    // =========================================================================
+    // 5. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active");
+        });
     });
-</script>
 
+    renderTab1();
+    renderTab2();
+    renderTab3();
+    renderTab4();
+    renderTab5();
+})();
+</script>
 </body>
 </html>
