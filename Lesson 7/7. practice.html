@@ -3,1284 +3,963 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bài Tập Thực Hành: Gerund và To-infinitive | Anh Ngữ Toàn Diện</title>
+    <title>Bài Tập Thực Hành: Gerund, To-infinitive &amp; WH + To-inf | Ms.Nhi's English Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #2c3e50;
-            --secondary: #d97706;
-            --accent: #f59e0b;
-            --success: #2ecc71;
-            --warning: #f1c40f;
-            --danger: #e74c3c;
-            --light: #f8f9fa;
-            --dark: #34495e;
-            --gradient-start: #F97316;
-            --gradient-end: #EA580C;
-        }
-
         body {
-            font-family: 'Segoe UI', system-ui, 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
-            min-height: 100vh;
-            margin: 0;
-            padding: 0;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f3e6d6 0%, #ede0cf 50%, #f8f2ea 100%);
+            color: #4a3220;
         }
-
-        .master-header {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(8px);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        /* Thanh cuộn nhẹ nhàng tông ấm */
+        ::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
         }
-
-        .nav-home {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255,255,255,0.15);
-            padding: 8px 20px;
-            border-radius: 60px;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            color: white;
-            font-weight: 600;
-            backdrop-filter: blur(4px);
+        ::-webkit-scrollbar-track {
+            background: #f3e6d6;
+            border-radius: 10px;
         }
-
-        .nav-home:hover {
-            background: white;
-            color: #F97316;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        ::-webkit-scrollbar-thumb {
+            background: #d4a373;
+            border-radius: 10px;
         }
-
-        .nav-home svg {
-            width: 22px;
-            height: 22px;
-            fill: white;
-            transition: fill 0.2s;
+        /* Hiệu ứng chuyển tab mượt mà */
+        .tab-panel {
+            animation: fadeIn 0.25s ease;
         }
-
-        .nav-home:hover svg {
-            fill: #F97316;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        .nav-theory {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            padding: 8px 24px;
-            border-radius: 60px;
-            text-decoration: none;
-            color: white;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.2s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        .chip-btn {
+            transition: all 0.15s ease;
         }
-
-        .nav-theory:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #d97706, #b45309);
-            box-shadow: 0 8px 18px rgba(0,0,0,0.25);
-        }
-
-        .title-section {
-            text-align: center;
-            padding: 1.8rem 1rem 0.8rem;
-        }
-
-        .title-section h1 {
-            font-size: 2.2rem;
-            background: linear-gradient(135deg, #fff, #fde68a);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            letter-spacing: -0.3px;
-        }
-
-        .title-section p {
-            color: rgba(255,255,255,0.9);
-            font-size: 1rem;
-            margin-top: 6px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 1.5rem auto 2rem;
-            padding: 0 1.2rem;
-        }
-
-        .section-title {
-            color: white;
-            font-size: 1.5rem;
-            margin: 2rem 0 1rem;
-            padding: 0.5rem 1rem;
-            background: rgba(255,255,255,0.15);
-            border-radius: 16px;
-            backdrop-filter: blur(4px);
-            display: inline-block;
-        }
-
-        .quiz-container {
-            background: white;
-            border-radius: 32px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
-        }
-
-        .quiz-container h2 {
-            color: var(--primary);
-            border-left: 6px solid var(--secondary);
-            padding-left: 18px;
-            margin-bottom: 0.5rem;
-        }
-
-        .quiz-container .sub-desc {
-            color: #666;
-            margin-bottom: 1.5rem;
-            padding-left: 24px;
-            font-style: italic;
-        }
-
-        .question {
-            background: #fafcff;
-            border-radius: 24px;
-            padding: 1.2rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid #e9edf2;
-            transition: all 0.2s;
-        }
-
-        .question-text {
-            font-weight: 700;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: #1f2a3e;
-        }
-
-        .options-route {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px;
-        }
-
-        .option-label {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: #f1f5f9;
-            padding: 10px 16px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid transparent;
-        }
-
-        .option-label:hover {
-            background: #e2e8f0;
-            transform: scale(0.98);
-        }
-
-        .option-label input {
-            margin: 0;
-            width: 18px;
-            height: 18px;
-            accent-color: var(--secondary);
-        }
-
-        .correct {
-            background: #d4edda !important;
-            border-color: var(--success) !important;
-            color: #155724;
-        }
-
-        .incorrect {
-            background: #f8d7da !important;
-            border-color: var(--danger) !important;
-            color: #721c24;
-        }
-
-        .explanation {
-            margin-top: 14px;
-            padding: 12px;
-            background: #fff8e7;
-            border-left: 4px solid var(--warning);
-            border-radius: 16px;
-            font-size: 0.9rem;
-            display: none;
-        }
-
-        .submit-btn {
-            background: linear-gradient(135deg, #F97316, #EA580C);
-            color: white;
-            padding: 14px 32px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: block;
-            margin: 2rem auto 0;
-            transition: 0.2s;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
-        }
-
-        .submit-btn:hover {
-            transform: scale(1.02);
-            background: linear-gradient(135deg, #EA580C, #C2410C);
-        }
-
-        .result-score {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-top: 1.8rem;
-            background: #fffbeb;
-            padding: 1rem;
-            border-radius: 40px;
-            display: none;
-        }
-
-        /* Style cho bài tập sắp xếp từ */
-        .word-bank {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 12px;
-            background: #f1f5f9;
-            border-radius: 16px;
-            margin: 8px 0 12px 0;
-        }
-
-        .word-chip {
-            background: #e2e8f0;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--dark);
-        }
-
-        .sort-input {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e2e8f0;
-            border-radius: 16px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-        }
-
-        .sort-input:focus {
-            border-color: var(--secondary);
-            outline: none;
-        }
-
-        .sort-input.correct-input {
-            border-color: var(--success);
-            background: #d4edda;
-        }
-
-        .sort-input.incorrect-input {
-            border-color: var(--danger);
-            background: #f8d7da;
-        }
-
-        footer {
-            text-align: center;
-            color: rgba(255,255,255,0.8);
-            padding: 1.5rem;
-            font-size: 0.85rem;
-        }
-
-        @media (max-width: 700px) {
-            .master-header {
-                padding: 1rem;
-            }
-            .quiz-container {
-                padding: 1.2rem;
-            }
-            .options-route {
-                grid-template-columns: 1fr;
-            }
+        .chip-btn:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen py-5 px-3 sm:px-6">
+    <!-- Container chính bo tròn 28px, nền kem ấm #fcf6ef -->
+    <div class="max-w-5xl mx-auto bg-[#fcf6ef] rounded-[28px] shadow-[0_14px_38px_-12px_rgba(120,80,50,0.18)] border border-[rgba(180,140,100,0.2)] overflow-hidden">
 
-<!-- Thanh điều hướng -->
-<div class="master-header">
-    <a href="../index.html" class="nav-home" title="Quay về trang chủ các bài học">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-            <path d="M12 3L2 9l10 6 10-6-10-6zm0 11.5L6.5 12 12 8.5 17.5 12 12 14.5zM12 21l-6-3.5v-4l6 3.5 6-3.5v4l-6 3.5z"/>
-        </svg>
-        <span>🏠 Về trang chủ</span>
-    </a>
-    <div class="title-section" style="padding:0;">
-        <h1 style="font-size:1.4rem; color:white; margin:0;">📝 Bài Tập Gerund & To-infinitive</h1>
-    </div>
-    <a href="./7. forms of verb.html" class="nav-theory">
-        📖 Xem lý thuyết
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-    </a>
-</div>
+        <!-- Thanh điều hướng trên cùng -->
+        <nav class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-[#f5ede0]/80 border-b border-[rgba(180,140,100,0.2)]">
+            <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#e8d5b8] hover:bg-[#d4a373] text-[#4a3220] hover:text-white font-semibold text-sm transition shadow-sm border border-[rgba(180,140,100,0.25)]">
+                🏠 Về trang chủ
+            </a>
+            <a href="./7. forms of verb.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#b87333] hover:bg-[#995c26] text-white font-semibold text-sm transition shadow-sm">
+                📖 Xem lý thuyết
+            </a>
+        </nav>
 
-<div class="container">
-    <div style="text-align: center; color: rgba(255,255,255,0.9); margin-bottom: 1.5rem;">
-        <p>📌 Tổng hợp 60 câu bài tập về Gerund và To-infinitive</p>
-    </div>
-
-    <!-- PHẦN 1: TRẮC NGHIỆM CHỌN ĐÁP ÁN ĐÚNG -->
-    <h2 class="section-title">📝 Phần 1: Chọn đáp án đúng (30 câu)</h2>
-    <div class="quiz-container">
-        <h2>🔹 Dạng 1: Động từ + Gerund (-ing)</h2>
-        <p class="sub-desc">Chọn dạng đúng của động từ trong ngoặc</p>
-        <form id="quizForm1">
-            <div class="question" data-correct="A">
-                <p class="question-text">1. I enjoy _______ (read) books in my free time.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q1" value="A"> reading</label>
-                    <label class="option-label"><input type="radio" name="p1q1" value="B"> to read</label>
-                    <label class="option-label"><input type="radio" name="p1q1" value="C"> read</label>
-                    <label class="option-label"><input type="radio" name="p1q1" value="D"> to reading</label>
+        <!-- Header: Tiêu đề & Hộp điểm tổng -->
+        <header class="px-5 sm:px-8 pt-6 pb-5 bg-gradient-to-r from-[#f8efe3] via-[#fcf6ef] to-[#f5eadc] border-b border-[rgba(180,140,100,0.2)]">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#f5ede0] text-[#b87333] text-xs font-bold mb-2 border border-[#d4a373]/50">
+                        🌸 Ms.Nhi's English Class
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-bold text-[#4a3220] leading-snug">
+                        Bài Tập Thực Hành: <span class="text-[#b87333]">Gerund, To-infinitive &amp; WH + To-inf</span>
+                    </h1>
+                    <p class="text-sm text-[#6b523e] mt-1">
+                        Ms.Nhi's English Class &bull; 5 dạng bài tập tương tác &bull; 55 câu hỏi
+                    </p>
                 </div>
-                <div class="explanation">📖 Sau "enjoy" luôn dùng Gerund (V-ing).</div>
-            </div>
 
-            <div class="question" data-correct="A">
-                <p class="question-text">2. She suggested _______ (go) to the cinema.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q2" value="A"> going</label>
-                    <label class="option-label"><input type="radio" name="p1q2" value="B"> to go</label>
-                    <label class="option-label"><input type="radio" name="p1q2" value="C"> go</label>
-                    <label class="option-label"><input type="radio" name="p1q2" value="D"> to going</label>
+                <!-- Hộp hiển thị tổng điểm 5 tab -->
+                <div class="flex-shrink-0 bg-white/90 border border-[rgba(180,140,100,0.25)] rounded-2xl px-5 py-3 shadow-sm text-center min-w-[170px]">
+                    <div class="text-xs font-semibold text-[#7a604b] uppercase tracking-wider">Tổng điểm 5 tab</div>
+                    <div class="text-2xl font-bold text-[#b87333] mt-0.5" id="globalScore">0 / 55</div>
+                    <div class="w-full bg-[#f5ede0] h-2 rounded-full mt-2 overflow-hidden">
+                        <div id="globalProgressBar" class="bg-[#b87333] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
                 </div>
-                <div class="explanation">🎬 Sau "suggest" luôn dùng Gerund (V-ing).</div>
             </div>
+        </header>
 
-            <div class="question" data-correct="A">
-                <p class="question-text">3. Would you mind _______ (close) the window?</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q3" value="A"> closing</label>
-                    <label class="option-label"><input type="radio" name="p1q3" value="B"> to close</label>
-                    <label class="option-label"><input type="radio" name="p1q3" value="C"> close</label>
-                    <label class="option-label"><input type="radio" name="p1q3" value="D"> to closing</label>
-                </div>
-                <div class="explanation">🪟 Sau "mind" luôn dùng Gerund (V-ing).</div>
+        <!-- Thanh Tab điều hướng 5 dạng bài tập -->
+        <div class="px-4 sm:px-7 pt-5 bg-[#fcf6ef]">
+            <div class="flex overflow-x-auto gap-2 pb-2" id="tabsBar">
+                <button onclick="switchTab('mcq')" id="tabBtn-mcq" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    1. Trắc nghiệm (12 câu)
+                </button>
+                <button onclick="switchTab('fill')" id="tabBtn-fill" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    2. Điền vào chỗ trống (12 câu)
+                </button>
+                <button onclick="switchTab('order')" id="tabBtn-order" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    3. Sắp xếp câu (11 câu)
+                </button>
+                <button onclick="switchTab('transform')" id="tabBtn-transform" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    4. Chuyển đổi câu (10 câu)
+                </button>
+                <button onclick="switchTab('translate')" id="tabBtn-translate" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer">
+                    5. Dịch Việt - Anh (10 câu)
+                </button>
             </div>
+        </div>
 
-            <div class="question" data-correct="A">
-                <p class="question-text">4. He admitted _______ (steal) the money.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q4" value="A"> stealing</label>
-                    <label class="option-label"><input type="radio" name="p1q4" value="B"> to steal</label>
-                    <label class="option-label"><input type="radio" name="p1q4" value="C"> steal</label>
-                    <label class="option-label"><input type="radio" name="p1q4" value="D"> to stealing</label>
-                </div>
-                <div class="explanation">💰 Sau "admit" luôn dùng Gerund (V-ing).</div>
-            </div>
+        <!-- Khu vực nội dung các Tab -->
+        <main class="p-4 sm:p-7" id="tabsContent">
+            <!-- Nội dung sẽ được render bằng JS -->
+        </main>
 
-            <div class="question" data-correct="A">
-                <p class="question-text">5. She denied _______ (know) anything about the incident.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q5" value="A"> knowing</label>
-                    <label class="option-label"><input type="radio" name="p1q5" value="B"> to know</label>
-                    <label class="option-label"><input type="radio" name="p1q5" value="C"> know</label>
-                    <label class="option-label"><input type="radio" name="p1q5" value="D"> to knowing</label>
-                </div>
-                <div class="explanation">❌ Sau "deny" luôn dùng Gerund (V-ing).</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">6. We need to consider _______ (buy) a new car.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q6" value="A"> buying</label>
-                    <label class="option-label"><input type="radio" name="p1q6" value="B"> to buy</label>
-                    <label class="option-label"><input type="radio" name="p1q6" value="C"> buy</label>
-                    <label class="option-label"><input type="radio" name="p1q6" value="D"> to buying</label>
-                </div>
-                <div class="explanation">🚗 Sau "consider" luôn dùng Gerund (V-ing).</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">7. I don't fancy _______ (go) out tonight.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q7" value="A"> going</label>
-                    <label class="option-label"><input type="radio" name="p1q7" value="B"> to go</label>
-                    <label class="option-label"><input type="radio" name="p1q7" value="C"> go</label>
-                    <label class="option-label"><input type="radio" name="p1q7" value="D"> to going</label>
-                </div>
-                <div class="explanation">🌙 Sau "fancy" luôn dùng Gerund (V-ing).</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">8. Can you imagine _______ (live) on Mars?</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q8" value="A"> living</label>
-                    <label class="option-label"><input type="radio" name="p1q8" value="B"> to live</label>
-                    <label class="option-label"><input type="radio" name="p1q8" value="C"> live</label>
-                    <label class="option-label"><input type="radio" name="p1q8" value="D"> to living</label>
-                </div>
-                <div class="explanation">🚀 Sau "imagine" luôn dùng Gerund (V-ing).</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">9. She kept _______ (talk) during the movie.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q9" value="A"> talking</label>
-                    <label class="option-label"><input type="radio" name="p1q9" value="B"> to talk</label>
-                    <label class="option-label"><input type="radio" name="p1q9" value="C"> talk</label>
-                    <label class="option-label"><input type="radio" name="p1q9" value="D"> to talking</label>
-                </div>
-                <div class="explanation">🎬 Sau "keep" luôn dùng Gerund (V-ing).</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">10. He stopped _______ (smoke) two years ago.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q10" value="A"> smoking</label>
-                    <label class="option-label"><input type="radio" name="p1q10" value="B"> to smoke</label>
-                    <label class="option-label"><input type="radio" name="p1q10" value="C"> smoke</label>
-                    <label class="option-label"><input type="radio" name="p1q10" value="D"> to smoking</label>
-                </div>
-                <div class="explanation">🚬 "Stop + V-ing" = dừng hẳn hành động hút thuốc.</div>
-            </div>
-
-            <h2 style="margin-top: 2rem;">🔹 Dạng 2: Động từ + To-infinitive</h2>
-            <div class="question" data-correct="B">
-                <p class="question-text">11. She decided _______ (find) a new job.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q11" value="A"> finding</label>
-                    <label class="option-label"><input type="radio" name="p1q11" value="B"> to find</label>
-                    <label class="option-label"><input type="radio" name="p1q11" value="C"> find</label>
-                    <label class="option-label"><input type="radio" name="p1q11" value="D"> to finding</label>
-                </div>
-                <div class="explanation">💼 Sau "decide" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">12. They promised _______ (help) us with the project.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q12" value="A"> helping</label>
-                    <label class="option-label"><input type="radio" name="p1q12" value="B"> to help</label>
-                    <label class="option-label"><input type="radio" name="p1q12" value="C"> help</label>
-                    <label class="option-label"><input type="radio" name="p1q12" value="D"> to helping</label>
-                </div>
-                <div class="explanation">🤝 Sau "promise" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">13. I hope _______ (see) you again soon.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q13" value="A"> seeing</label>
-                    <label class="option-label"><input type="radio" name="p1q13" value="B"> to see</label>
-                    <label class="option-label"><input type="radio" name="p1q13" value="C"> see</label>
-                    <label class="option-label"><input type="radio" name="p1q13" value="D"> to seeing</label>
-                </div>
-                <div class="explanation">👋 Sau "hope" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">14. We plan _______ (travel) to Europe next summer.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q14" value="A"> traveling</label>
-                    <label class="option-label"><input type="radio" name="p1q14" value="B"> to travel</label>
-                    <label class="option-label"><input type="radio" name="p1q14" value="C"> travel</label>
-                    <label class="option-label"><input type="radio" name="p1q14" value="D"> to traveling</label>
-                </div>
-                <div class="explanation">🗺️ Sau "plan" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">15. He refused _______ (answer) my question.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q15" value="A"> answering</label>
-                    <label class="option-label"><input type="radio" name="p1q15" value="B"> to answer</label>
-                    <label class="option-label"><input type="radio" name="p1q15" value="C"> answer</label>
-                    <label class="option-label"><input type="radio" name="p1q15" value="D"> to answering</label>
-                </div>
-                <div class="explanation">🙅 Sau "refuse" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">16. She offered _______ (drive) me to the station.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q16" value="A"> driving</label>
-                    <label class="option-label"><input type="radio" name="p1q16" value="B"> to drive</label>
-                    <label class="option-label"><input type="radio" name="p1q16" value="C"> drive</label>
-                    <label class="option-label"><input type="radio" name="p1q16" value="D"> to driving</label>
-                </div>
-                <div class="explanation">🚗 Sau "offer" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">17. I can't afford _______ (buy) a new phone now.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q17" value="A"> buying</label>
-                    <label class="option-label"><input type="radio" name="p1q17" value="B"> to buy</label>
-                    <label class="option-label"><input type="radio" name="p1q17" value="C"> buy</label>
-                    <label class="option-label"><input type="radio" name="p1q17" value="D"> to buying</label>
-                </div>
-                <div class="explanation">📱 Sau "afford" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">18. He managed _______ (finish) the project on time.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q18" value="A"> finishing</label>
-                    <label class="option-label"><input type="radio" name="p1q18" value="B"> to finish</label>
-                    <label class="option-label"><input type="radio" name="p1q18" value="C"> finish</label>
-                    <label class="option-label"><input type="radio" name="p1q18" value="D"> to finishing</label>
-                </div>
-                <div class="explanation">✅ Sau "manage" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">19. I need _______ (get) more exercise.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q19" value="A"> getting</label>
-                    <label class="option-label"><input type="radio" name="p1q19" value="B"> to get</label>
-                    <label class="option-label"><input type="radio" name="p1q19" value="C"> get</label>
-                    <label class="option-label"><input type="radio" name="p1q19" value="D"> to getting</label>
-                </div>
-                <div class="explanation">🏃 "Need + to V" khi chủ ngữ là người.</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">20. She seems _______ (be) very happy with her new job.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q20" value="A"> being</label>
-                    <label class="option-label"><input type="radio" name="p1q20" value="B"> to be</label>
-                    <label class="option-label"><input type="radio" name="p1q20" value="C"> be</label>
-                    <label class="option-label"><input type="radio" name="p1q20" value="D"> to being</label>
-                </div>
-                <div class="explanation">😊 Sau "seem" luôn dùng To-infinitive (to V).</div>
-            </div>
-
-            <h2 style="margin-top: 2rem;">🔹 Dạng 3: Động từ đặc biệt (thay đổi nghĩa)</h2>
-            <div class="question" data-correct="B">
-                <p class="question-text">21. I remember _______ (lock) the door. I'm sure I did it.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q21" value="A"> to lock</label>
-                    <label class="option-label"><input type="radio" name="p1q21" value="B"> locking</label>
-                    <label class="option-label"><input type="radio" name="p1q21" value="C"> lock</label>
-                    <label class="option-label"><input type="radio" name="p1q21" value="D"> to locking</label>
-                </div>
-                <div class="explanation">🔒 "Remember + V-ing" = nhớ đã làm gì.</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">22. Please remember _______ (turn off) the lights before leaving.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q22" value="A"> to turn off</label>
-                    <label class="option-label"><input type="radio" name="p1q22" value="B"> turning off</label>
-                    <label class="option-label"><input type="radio" name="p1q22" value="C"> turn off</label>
-                    <label class="option-label"><input type="radio" name="p1q22" value="D"> to turning off</label>
-                </div>
-                <div class="explanation">💡 "Remember + to V" = nhớ phải làm gì.</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">23. I regret _______ (inform) you that your application was rejected.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q23" value="A"> to inform</label>
-                    <label class="option-label"><input type="radio" name="p1q23" value="B"> informing</label>
-                    <label class="option-label"><input type="radio" name="p1q23" value="C"> inform</label>
-                    <label class="option-label"><input type="radio" name="p1q23" value="D"> to informing</label>
-                </div>
-                <div class="explanation">📧 "Regret + to V" = rất tiếc phải thông báo tin xấu.</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">24. I regret _______ (say) those harsh words to her.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q24" value="A"> to say</label>
-                    <label class="option-label"><input type="radio" name="p1q24" value="B"> saying</label>
-                    <label class="option-label"><input type="radio" name="p1q24" value="C"> say</label>
-                    <label class="option-label"><input type="radio" name="p1q24" value="D"> to saying</label>
-                </div>
-                <div class="explanation">😔 "Regret + V-ing" = hối hận vì đã làm gì.</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">25. He stopped _______ (drink) coffee and started working again.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q25" value="A"> to drink</label>
-                    <label class="option-label"><input type="radio" name="p1q25" value="B"> drinking</label>
-                    <label class="option-label"><input type="radio" name="p1q25" value="C"> drink</label>
-                    <label class="option-label"><input type="radio" name="p1q25" value="D"> to drinking</label>
-                </div>
-                <div class="explanation">☕ "Stop + V-ing" = dừng hẳn hành động uống cà phê.</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">26. He stopped _______ (smoke) a cigarette and then continued walking.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q26" value="A"> to smoke</label>
-                    <label class="option-label"><input type="radio" name="p1q26" value="B"> smoking</label>
-                    <label class="option-label"><input type="radio" name="p1q26" value="C"> smoke</label>
-                    <label class="option-label"><input type="radio" name="p1q26" value="D"> to smoking</label>
-                </div>
-                <div class="explanation">🚬 "Stop + to V" = dừng lại để hút thuốc.</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">27. Try _______ (press) the green button. It might work.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q27" value="A"> to press</label>
-                    <label class="option-label"><input type="radio" name="p1q27" value="B"> pressing</label>
-                    <label class="option-label"><input type="radio" name="p1q27" value="C"> press</label>
-                    <label class="option-label"><input type="radio" name="p1q27" value="D"> to pressing</label>
-                </div>
-                <div class="explanation">🔘 "Try + V-ing" = thử làm gì như giải pháp.</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">28. I tried _______ (open) the window, but it was stuck.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q28" value="A"> to open</label>
-                    <label class="option-label"><input type="radio" name="p1q28" value="B"> opening</label>
-                    <label class="option-label"><input type="radio" name="p1q28" value="C"> open</label>
-                    <label class="option-label"><input type="radio" name="p1q28" value="D"> to opening</label>
-                </div>
-                <div class="explanation">🪟 "Try + to V" = cố gắng làm gì (có thể thất bại).</div>
-            </div>
-
-            <div class="question" data-correct="A">
-                <p class="question-text">29. He went on _______ (work) for another two hours.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q29" value="A"> working</label>
-                    <label class="option-label"><input type="radio" name="p1q29" value="B"> to work</label>
-                    <label class="option-label"><input type="radio" name="p1q29" value="C"> work</label>
-                    <label class="option-label"><input type="radio" name="p1q29" value="D"> to working</label>
-                </div>
-                <div class="explanation">💼 "Go on + V-ing" = tiếp tục làm việc đang làm.</div>
-            </div>
-
-            <div class="question" data-correct="B">
-                <p class="question-text">30. After discussing the budget, he went on _______ (talk) about the new project.</p>
-                <div class="options-route">
-                    <label class="option-label"><input type="radio" name="p1q30" value="A"> talking</label>
-                    <label class="option-label"><input type="radio" name="p1q30" value="B"> to talk</label>
-                    <label class="option-label"><input type="radio" name="p1q30" value="C"> talk</label>
-                    <label class="option-label"><input type="radio" name="p1q30" value="D"> to talking</label>
-                </div>
-                <div class="explanation">📊 "Go on + to V" = chuyển sang nói về việc khác.</div>
-            </div>
-        </form>
+        <!-- Footer -->
+        <footer class="text-center py-5 px-4 bg-[#f5ede0]/80 border-t border-[rgba(180,140,100,0.2)] text-sm font-semibold text-[#6b523e]">
+            ✨ Ms.Nhi's English Class • Bài 7: Gerund, To-infinitive &amp; Question words + To-infinitive ✨
+        </footer>
     </div>
 
-    <!-- PHẦN 2: SẮP XẾP TỪ THÀNH CÂU -->
-    <h2 class="section-title">📝 Phần 2: Sắp xếp từ thành câu đúng (30 câu)</h2>
-    <div class="quiz-container">
-        <h2>🔹 Dạng 4: Sắp xếp từ thành câu hoàn chỉnh</h2>
-        <p class="sub-desc">Sắp xếp các từ sau thành câu đúng ngữ pháp</p>
-        <form id="quizForm2">
-            <!-- Câu 31 -->
-            <div class="question" data-correct="I enjoy reading books in my free time.">
-                <p class="question-text">31. Sắp xếp: enjoy / books / I / reading / in / my / free / time</p>
-                <div class="word-bank">
-                    <span class="word-chip">enjoy</span>
-                    <span class="word-chip">books</span>
-                    <span class="word-chip">I</span>
-                    <span class="word-chip">reading</span>
-                    <span class="word-chip">in</span>
-                    <span class="word-chip">my</span>
-                    <span class="word-chip">free</span>
-                    <span class="word-chip">time</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q31">
-                <div class="explanation">✅ Đáp án: I enjoy reading books in my free time.</div>
-            </div>
-
-            <!-- Câu 32 -->
-            <div class="question" data-correct="She suggested going to the cinema.">
-                <p class="question-text">32. Sắp xếp: going / suggested / the / She / cinema / to</p>
-                <div class="word-bank">
-                    <span class="word-chip">going</span>
-                    <span class="word-chip">suggested</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">She</span>
-                    <span class="word-chip">cinema</span>
-                    <span class="word-chip">to</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q32">
-                <div class="explanation">✅ Đáp án: She suggested going to the cinema.</div>
-            </div>
-
-            <!-- Câu 33 -->
-            <div class="question" data-correct="Would you mind closing the window?">
-                <p class="question-text">33. Sắp xếp: you / mind / Would / closing / window / the</p>
-                <div class="word-bank">
-                    <span class="word-chip">you</span>
-                    <span class="word-chip">mind</span>
-                    <span class="word-chip">Would</span>
-                    <span class="word-chip">closing</span>
-                    <span class="word-chip">window</span>
-                    <span class="word-chip">the</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q33">
-                <div class="explanation">✅ Đáp án: Would you mind closing the window?</div>
-            </div>
-
-            <!-- Câu 34 -->
-            <div class="question" data-correct="He admitted stealing the money.">
-                <p class="question-text">34. Sắp xếp: the / He / stealing / admitted / money</p>
-                <div class="word-bank">
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">He</span>
-                    <span class="word-chip">stealing</span>
-                    <span class="word-chip">admitted</span>
-                    <span class="word-chip">money</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q34">
-                <div class="explanation">✅ Đáp án: He admitted stealing the money.</div>
-            </div>
-
-            <!-- Câu 35 -->
-            <div class="question" data-correct="She denied knowing anything about the incident.">
-                <p class="question-text">35. Sắp xếp: denied / She / about / incident / knowing / the / anything</p>
-                <div class="word-bank">
-                    <span class="word-chip">denied</span>
-                    <span class="word-chip">She</span>
-                    <span class="word-chip">about</span>
-                    <span class="word-chip">incident</span>
-                    <span class="word-chip">knowing</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">anything</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q35">
-                <div class="explanation">✅ Đáp án: She denied knowing anything about the incident.</div>
-            </div>
-
-            <!-- Câu 36 -->
-            <div class="question" data-correct="We need to consider buying a new car.">
-                <p class="question-text">36. Sắp xếp: We / need / buying / a / consider / car / new / to</p>
-                <div class="word-bank">
-                    <span class="word-chip">We</span>
-                    <span class="word-chip">need</span>
-                    <span class="word-chip">buying</span>
-                    <span class="word-chip">a</span>
-                    <span class="word-chip">consider</span>
-                    <span class="word-chip">car</span>
-                    <span class="word-chip">new</span>
-                    <span class="word-chip">to</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q36">
-                <div class="explanation">✅ Đáp án: We need to consider buying a new car.</div>
-            </div>
-
-            <!-- Câu 37 -->
-            <div class="question" data-correct="She decided to find a new job.">
-                <p class="question-text">37. Sắp xếp: find / a / job / She / new / decided / to</p>
-                <div class="word-bank">
-                    <span class="word-chip">find</span>
-                    <span class="word-chip">a</span>
-                    <span class="word-chip">job</span>
-                    <span class="word-chip">She</span>
-                    <span class="word-chip">new</span>
-                    <span class="word-chip">decided</span>
-                    <span class="word-chip">to</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q37">
-                <div class="explanation">✅ Đáp án: She decided to find a new job.</div>
-            </div>
-
-            <!-- Câu 38 -->
-            <div class="question" data-correct="They promised to help us with the project.">
-                <p class="question-text">38. Sắp xếp: promised / to / the / help / They / us / project / with</p>
-                <div class="word-bank">
-                    <span class="word-chip">promised</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">help</span>
-                    <span class="word-chip">They</span>
-                    <span class="word-chip">us</span>
-                    <span class="word-chip">project</span>
-                    <span class="word-chip">with</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q38">
-                <div class="explanation">✅ Đáp án: They promised to help us with the project.</div>
-            </div>
-
-            <!-- Câu 39 -->
-            <div class="question" data-correct="I hope to see you again soon.">
-                <p class="question-text">39. Sắp xếp: again / soon / see / you / to / hope / I</p>
-                <div class="word-bank">
-                    <span class="word-chip">again</span>
-                    <span class="word-chip">soon</span>
-                    <span class="word-chip">see</span>
-                    <span class="word-chip">you</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">hope</span>
-                    <span class="word-chip">I</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q39">
-                <div class="explanation">✅ Đáp án: I hope to see you again soon.</div>
-            </div>
-
-            <!-- Câu 40 -->
-            <div class="question" data-correct="We plan to travel to Europe next summer.">
-                <p class="question-text">40. Sắp xếp: summer / next / Europe / plan / travel / to / We / to</p>
-                <div class="word-bank">
-                    <span class="word-chip">summer</span>
-                    <span class="word-chip">next</span>
-                    <span class="word-chip">Europe</span>
-                    <span class="word-chip">plan</span>
-                    <span class="word-chip">travel</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">We</span>
-                    <span class="word-chip">to</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q40">
-                <div class="explanation">✅ Đáp án: We plan to travel to Europe next summer.</div>
-            </div>
-
-            <!-- Câu 41 -->
-            <div class="question" data-correct="He refused to answer my question.">
-                <p class="question-text">41. Sắp xếp: answer / my / He / question / to / refused</p>
-                <div class="word-bank">
-                    <span class="word-chip">answer</span>
-                    <span class="word-chip">my</span>
-                    <span class="word-chip">He</span>
-                    <span class="word-chip">question</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">refused</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q41">
-                <div class="explanation">✅ Đáp án: He refused to answer my question.</div>
-            </div>
-
-            <!-- Câu 42 -->
-            <div class="question" data-correct="She offered to drive me to the station.">
-                <p class="question-text">42. Sắp xếp: offered / the / to / She / station / drive / me / to</p>
-                <div class="word-bank">
-                    <span class="word-chip">offered</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">She</span>
-                    <span class="word-chip">station</span>
-                    <span class="word-chip">drive</span>
-                    <span class="word-chip">me</span>
-                    <span class="word-chip">to</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q42">
-                <div class="explanation">✅ Đáp án: She offered to drive me to the station.</div>
-            </div>
-
-            <!-- Câu 43 -->
-            <div class="question" data-correct="I can't afford to buy a new phone now.">
-                <p class="question-text">43. Sắp xếp: afford / a / now / new / buy / phone / can't / I / to</p>
-                <div class="word-bank">
-                    <span class="word-chip">afford</span>
-                    <span class="word-chip">a</span>
-                    <span class="word-chip">now</span>
-                    <span class="word-chip">new</span>
-                    <span class="word-chip">buy</span>
-                    <span class="word-chip">phone</span>
-                    <span class="word-chip">can't</span>
-                    <span class="word-chip">I</span>
-                    <span class="word-chip">to</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q43">
-                <div class="explanation">✅ Đáp án: I can't afford to buy a new phone now.</div>
-            </div>
-
-            <!-- Câu 44 -->
-            <div class="question" data-correct="He managed to finish the project on time.">
-                <p class="question-text">44. Sắp xếp: on / project / to / finish / He / managed / time / the</p>
-                <div class="word-bank">
-                    <span class="word-chip">on</span>
-                    <span class="word-chip">project</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">finish</span>
-                    <span class="word-chip">He</span>
-                    <span class="word-chip">managed</span>
-                    <span class="word-chip">time</span>
-                    <span class="word-chip">the</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q44">
-                <div class="explanation">✅ Đáp án: He managed to finish the project on time.</div>
-            </div>
-
-            <!-- Câu 45 -->
-            <div class="question" data-correct="I need to get more exercise.">
-                <p class="question-text">45. Sắp xếp: get / need / exercise / more / to / I</p>
-                <div class="word-bank">
-                    <span class="word-chip">get</span>
-                    <span class="word-chip">need</span>
-                    <span class="word-chip">exercise</span>
-                    <span class="word-chip">more</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">I</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q45">
-                <div class="explanation">✅ Đáp án: I need to get more exercise.</div>
-            </div>
-
-            <!-- Câu 46 -->
-            <div class="question" data-correct="She seems to be very happy with her new job.">
-                <p class="question-text">46. Sắp xếp: be / with / seems / job / She / very / new / to / her / happy</p>
-                <div class="word-bank">
-                    <span class="word-chip">be</span>
-                    <span class="word-chip">with</span>
-                    <span class="word-chip">seems</span>
-                    <span class="word-chip">job</span>
-                    <span class="word-chip">She</span>
-                    <span class="word-chip">very</span>
-                    <span class="word-chip">new</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">her</span>
-                    <span class="word-chip">happy</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q46">
-                <div class="explanation">✅ Đáp án: She seems to be very happy with her new job.</div>
-            </div>
-
-            <!-- Câu 47 -->
-            <div class="question" data-correct="I remember locking the door.">
-                <p class="question-text">47. Sắp xếp: the / locking / remember / door / I</p>
-                <div class="word-bank">
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">locking</span>
-                    <span class="word-chip">remember</span>
-                    <span class="word-chip">door</span>
-                    <span class="word-chip">I</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q47">
-                <div class="explanation">✅ Đáp án: I remember locking the door.</div>
-            </div>
-
-            <!-- Câu 48 -->
-            <div class="question" data-correct="Please remember to turn off the lights.">
-                <p class="question-text">48. Sắp xếp: off / remember / the / Please / to / turn / lights</p>
-                <div class="word-bank">
-                    <span class="word-chip">off</span>
-                    <span class="word-chip">remember</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">Please</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">turn</span>
-                    <span class="word-chip">lights</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q48">
-                <div class="explanation">✅ Đáp án: Please remember to turn off the lights.</div>
-            </div>
-
-            <!-- Câu 49 -->
-            <div class="question" data-correct="I regret to inform you that your application was rejected.">
-                <p class="question-text">49. Sắp xếp: to / was / rejected / your / that / regret / application / I / inform / you</p>
-                <div class="word-bank">
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">was</span>
-                    <span class="word-chip">rejected</span>
-                    <span class="word-chip">your</span>
-                    <span class="word-chip">that</span>
-                    <span class="word-chip">regret</span>
-                    <span class="word-chip">application</span>
-                    <span class="word-chip">I</span>
-                    <span class="word-chip">inform</span>
-                    <span class="word-chip">you</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q49">
-                <div class="explanation">✅ Đáp án: I regret to inform you that your application was rejected.</div>
-            </div>
-
-            <!-- Câu 50 -->
-            <div class="question" data-correct="I regret saying those harsh words to her.">
-                <p class="question-text">50. Sắp xếp: harsh / her / to / regret / saying / words / those / I</p>
-                <div class="word-bank">
-                    <span class="word-chip">harsh</span>
-                    <span class="word-chip">her</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">regret</span>
-                    <span class="word-chip">saying</span>
-                    <span class="word-chip">words</span>
-                    <span class="word-chip">those</span>
-                    <span class="word-chip">I</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q50">
-                <div class="explanation">✅ Đáp án: I regret saying those harsh words to her.</div>
-            </div>
-
-            <!-- Câu 51 -->
-            <div class="question" data-correct="He stopped drinking coffee and started working again.">
-                <p class="question-text">51. Sắp xếp: coffee / and / stopped / working / again / He / started / drinking</p>
-                <div class="word-bank">
-                    <span class="word-chip">coffee</span>
-                    <span class="word-chip">and</span>
-                    <span class="word-chip">stopped</span>
-                    <span class="word-chip">working</span>
-                    <span class="word-chip">again</span>
-                    <span class="word-chip">He</span>
-                    <span class="word-chip">started</span>
-                    <span class="word-chip">drinking</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q51">
-                <div class="explanation">✅ Đáp án: He stopped drinking coffee and started working again.</div>
-            </div>
-
-            <!-- Câu 52 -->
-            <div class="question" data-correct="He stopped to smoke a cigarette.">
-                <p class="question-text">52. Sắp xếp: a / smoke / cigarette / stopped / to / He</p>
-                <div class="word-bank">
-                    <span class="word-chip">a</span>
-                    <span class="word-chip">smoke</span>
-                    <span class="word-chip">cigarette</span>
-                    <span class="word-chip">stopped</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">He</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q52">
-                <div class="explanation">✅ Đáp án: He stopped to smoke a cigarette.</div>
-            </div>
-
-            <!-- Câu 53 -->
-            <div class="question" data-correct="Try pressing the green button.">
-                <p class="question-text">53. Sắp xếp: pressing / green / the / button / Try</p>
-                <div class="word-bank">
-                    <span class="word-chip">pressing</span>
-                    <span class="word-chip">green</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">button</span>
-                    <span class="word-chip">Try</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q53">
-                <div class="explanation">✅ Đáp án: Try pressing the green button.</div>
-            </div>
-
-            <!-- Câu 54 -->
-            <div class="question" data-correct="I tried to open the window.">
-                <p class="question-text">54. Sắp xếp: to / the / tried / open / window / I</p>
-                <div class="word-bank">
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">tried</span>
-                    <span class="word-chip">open</span>
-                    <span class="word-chip">window</span>
-                    <span class="word-chip">I</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q54">
-                <div class="explanation">✅ Đáp án: I tried to open the window.</div>
-            </div>
-
-            <!-- Câu 55 -->
-            <div class="question" data-correct="He went on working for another two hours.">
-                <p class="question-text">55. Sắp xếp: on / working / another / two / for / hours / He / went</p>
-                <div class="word-bank">
-                    <span class="word-chip">on</span>
-                    <span class="word-chip">working</span>
-                    <span class="word-chip">another</span>
-                    <span class="word-chip">two</span>
-                    <span class="word-chip">for</span>
-                    <span class="word-chip">hours</span>
-                    <span class="word-chip">He</span>
-                    <span class="word-chip">went</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q55">
-                <div class="explanation">✅ Đáp án: He went on working for another two hours.</div>
-            </div>
-
-            <!-- Câu 56 -->
-            <div class="question" data-correct="He went on to talk about the new project.">
-                <p class="question-text">56. Sắp xếp: to / about / He / project / talk / on / the / new / went</p>
-                <div class="word-bank">
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">about</span>
-                    <span class="word-chip">He</span>
-                    <span class="word-chip">project</span>
-                    <span class="word-chip">talk</span>
-                    <span class="word-chip">on</span>
-                    <span class="word-chip">the</span>
-                    <span class="word-chip">new</span>
-                    <span class="word-chip">went</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q56">
-                <div class="explanation">✅ Đáp án: He went on to talk about the new project.</div>
-            </div>
-
-            <!-- Câu 57 -->
-            <div class="question" data-correct="She can't help feeling sorry for him.">
-                <p class="question-text">57. Sắp xếp: help / feeling / She / for / sorry / can't / him</p>
-                <div class="word-bank">
-                    <span class="word-chip">help</span>
-                    <span class="word-chip">feeling</span>
-                    <span class="word-chip">She</span>
-                    <span class="word-chip">for</span>
-                    <span class="word-chip">sorry</span>
-                    <span class="word-chip">can't</span>
-                    <span class="word-chip">him</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q57">
-                <div class="explanation">✅ Đáp án: She can't help feeling sorry for him.</div>
-            </div>
-
-            <!-- Câu 58 -->
-            <div class="question" data-correct="My mother made me clean the whole house.">
-                <p class="question-text">58. Sắp xếp: made / me / whole / house / clean / My / mother / the</p>
-                <div class="word-bank">
-                    <span class="word-chip">made</span>
-                    <span class="word-chip">me</span>
-                    <span class="word-chip">whole</span>
-                    <span class="word-chip">house</span>
-                    <span class="word-chip">clean</span>
-                    <span class="word-chip">My</span>
-                    <span class="word-chip">mother</span>
-                    <span class="word-chip">the</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q58">
-                <div class="explanation">✅ Đáp án: My mother made me clean the whole house.</div>
-            </div>
-
-            <!-- Câu 59 -->
-            <div class="question" data-correct="She let her children play outside.">
-                <p class="question-text">59. Sắp xếp: let / outside / her / She / play / children</p>
-                <div class="word-bank">
-                    <span class="word-chip">let</span>
-                    <span class="word-chip">outside</span>
-                    <span class="word-chip">her</span>
-                    <span class="word-chip">She</span>
-                    <span class="word-chip">play</span>
-                    <span class="word-chip">children</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q59">
-                <div class="explanation">✅ Đáp án: She let her children play outside.</div>
-            </div>
-
-            <!-- Câu 60 -->
-            <div class="question" data-correct="I was made to wait for two hours.">
-                <p class="question-text">60. Sắp xếp: made / wait / hours / two / for / to / I / was</p>
-                <div class="word-bank">
-                    <span class="word-chip">made</span>
-                    <span class="word-chip">wait</span>
-                    <span class="word-chip">hours</span>
-                    <span class="word-chip">two</span>
-                    <span class="word-chip">for</span>
-                    <span class="word-chip">to</span>
-                    <span class="word-chip">I</span>
-                    <span class="word-chip">was</span>
-                </div>
-                <input type="text" class="sort-input" placeholder="Nhập câu hoàn chỉnh..." name="p2q60">
-                <div class="explanation">✅ Đáp án: I was made to wait for two hours.</div>
-            </div>
-        </form>
-    </div>
-
-    <!-- NÚT NỘP BÀI TỔNG HỢP -->
-    <div style="text-align: center; margin-top: 1rem;">
-        <button type="button" class="submit-btn" onclick="checkAllQuizzes()">🎯 Nộp tất cả bài & xem kết quả</button>
-    </div>
-    <div id="quizResult" class="result-score"></div>
-</div>
-
-<footer>
-    ✨ Bài 7: Thực hành Gerund và To-infinitive (60 câu) | Học chủ động – Nắm chắc ngữ pháp | 📘 Lớp Tiếng Anh Cô Quỳnh Nhi
-</footer>
-
-<script>
-    function checkAllQuizzes() {
-        let totalQuestions = 0;
-        let totalCorrect = 0;
-
-        // Kiểm tra phần 1: Trắc nghiệm
-        const form1 = document.getElementById('quizForm1');
-        const mcQuestions = form1.querySelectorAll('.question');
-        mcQuestions.forEach((q) => {
-            totalQuestions++;
-            const correctVal = q.getAttribute('data-correct');
-            const selected = q.querySelector('input[type="radio"]:checked');
-            const explanationDiv = q.querySelector('.explanation');
-            const labels = q.querySelectorAll('.option-label');
-
-            labels.forEach(label => label.classList.remove('correct', 'incorrect'));
-            if (explanationDiv) explanationDiv.style.display = 'block';
-
-            if (selected) {
-                const userVal = selected.value;
-                if (userVal === correctVal) {
-                    totalCorrect++;
-                    selected.parentElement.classList.add('correct');
-                } else {
-                    selected.parentElement.classList.add('incorrect');
-                    labels.forEach(label => {
-                        if (label.querySelector('input').value === correctVal) {
-                            label.classList.add('correct');
-                        }
-                    });
-                }
-            } else {
-                labels.forEach(label => {
-                    if (label.querySelector('input').value === correctVal) {
-                        label.classList.add('correct');
-                    }
-                });
+    <script>
+        // ============================================================
+        // HÀM TIỆN ÍCH (XÁO TRỘN & CHUẨN HÓA CHUỖI ĐỂ CHẤM LINH HOẠT)
+        // ============================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
             }
-        });
-
-        // Kiểm tra phần 2: Sắp xếp từ
-        const form2 = document.getElementById('quizForm2');
-        const sortQuestions = form2.querySelectorAll('.question');
-        sortQuestions.forEach((q) => {
-            totalQuestions++;
-            const correctAnswer = q.getAttribute('data-correct');
-            const input = q.querySelector('.sort-input');
-            const explanationDiv = q.querySelector('.explanation');
-
-            if (explanationDiv) explanationDiv.style.display = 'block';
-            input.classList.remove('correct-input', 'incorrect-input');
-
-            if (input && input.value.trim()) {
-                const userAnswer = input.value.trim().replace(/\s+/g, ' ');
-                const normalizedCorrect = correctAnswer.replace(/\s+/g, ' ');
-                if (userAnswer.toLowerCase() === normalizedCorrect.toLowerCase()) {
-                    totalCorrect++;
-                    input.classList.add('correct-input');
-                } else {
-                    input.classList.add('incorrect-input');
-                }
-            } else {
-                input.classList.add('incorrect-input');
-            }
-        });
-
-        const resultDiv = document.getElementById('quizResult');
-        resultDiv.style.display = 'block';
-        const percent = (totalCorrect / totalQuestions) * 100;
-
-        let message = '';
-        if (percent === 100) {
-            message = '🏆 Xuất sắc! Bạn đã hoàn toàn làm chủ Gerund và To-infinitive!';
-        } else if (percent >= 80) {
-            message = '🌟 Rất tốt! Bạn đã nắm vững phần lớn kiến thức!';
-        } else if (percent >= 60) {
-            message = '📖 Khá ổn! Hãy xem lại phần lý thuyết để cải thiện thêm nhé!';
-        } else {
-            message = '💪 Đừng nản! Hãy xem kỹ lại phần lý thuyết và thử lại lần nữa!';
+            return copy;
         }
 
-        resultDiv.innerHTML = `📊 Kết quả tổng hợp: ${totalCorrect} / ${totalQuestions} câu đúng (${Math.round(percent)}%). ${message}`;
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-</script>
+        function normalizeText(str) {
+            return (str || '')
+                .toLowerCase()
+                .replace(/’/g, "'")
+                .replace(/\s+/g, ' ')
+                .replace(/\s+([?.!,])/g, '$1')
+                .trim();
+        }
+
+        function normalizeSentence(str) {
+            // Bỏ dấu câu ở cuối (. ! ?) để chấm linh hoạt
+            return normalizeText(str).replace(/[.!?]+$/, '');
+        }
+
+        // ============================================================
+        // DỮ LIỆU 5 TAB BÀI TẬP (TỔNG 55 CÂU - CHỦ ĐỀ 7)
+        // ============================================================
+
+        // Tab 1: Trắc nghiệm (12 câu)
+        const rawMCQ = [
+            {
+                id: 'm1', tag: 'Gerund (V-ing)',
+                q: 'I enjoy ___ books in my free time.',
+                opts: ['reading', 'to read', 'read', 'to reading'],
+                ans: 'reading',
+                exp: 'Sau động từ "enjoy" (yêu thích) luôn dùng Gerund (V-ing): "reading".'
+            },
+            {
+                id: 'm2', tag: 'To-infinitive',
+                q: 'She decided ___ a new job.',
+                opts: ['finding', 'to find', 'find', 'to finding'],
+                ans: 'to find',
+                exp: 'Sau động từ "decide" (quyết định) luôn dùng To-infinitive: "to find".'
+            },
+            {
+                id: 'm3', tag: 'Gerund (V-ing)',
+                q: 'Would you mind ___ the window?',
+                opts: ['to close', 'close', 'closing', 'to closing'],
+                ans: 'closing',
+                exp: 'Sau cấu trúc "Would you mind..." (bạn có phiền...) luôn dùng V-ing: "closing".'
+            },
+            {
+                id: 'm4', tag: 'To-infinitive',
+                q: 'They promised ___ us soon.',
+                opts: ['contacting', 'contact', 'to contacting', 'to contact'],
+                ans: 'to contact',
+                exp: 'Sau động từ "promise" (hứa) luôn dùng To-infinitive: "to contact".'
+            },
+            {
+                id: 'm5', tag: 'Gerund (V-ing)',
+                q: 'He admitted ___ the money.',
+                opts: ['stealing', 'to steal', 'steal', 'to stealing'],
+                ans: 'stealing',
+                exp: 'Sau động từ "admit" (thừa nhận) luôn dùng Gerund (V-ing): "stealing".'
+            },
+            {
+                id: 'm6', tag: 'need + V-ing',
+                q: "My shirt needs ___. It's very dirty.",
+                opts: ['to wash', 'washing', 'wash', 'to washing'],
+                ans: 'washing',
+                exp: 'Với chủ ngữ là vật, "need + V-ing" mang nghĩa bị động (= need to be washed).'
+            },
+            {
+                id: 'm7', tag: 'remember + V-ing',
+                q: 'I remember ___ the door before I left.',
+                opts: ['to lock', 'lock', 'locking', 'to locking'],
+                ans: 'locking',
+                exp: '"remember + V-ing" nghĩa là nhớ đã làm việc gì trong quá khứ.'
+            },
+            {
+                id: 'm8', tag: 'remember + to V',
+                q: 'Please remember ___ the lights when you leave.',
+                opts: ['turning off', 'turn off', 'to turning off', 'to turn off'],
+                ans: 'to turn off',
+                exp: '"remember + to V" nghĩa là nhớ phải làm gì (bổn phận / việc chưa làm).'
+            },
+            {
+                id: 'm9', tag: 'stop + V-ing',
+                q: 'He stopped ___ coffee and started working again.',
+                opts: ['drinking', 'to drink', 'drink', 'to drinking'],
+                ans: 'drinking',
+                exp: '"stop + V-ing" nghĩa là dừng hẳn việc đang làm (uống cà phê).'
+            },
+            {
+                id: 'm10', tag: 'make + O + V',
+                q: 'My father made me ___ the whole house.',
+                opts: ['to clean', 'clean', 'cleaning', 'to cleaning'],
+                ans: 'clean',
+                exp: 'Trong câu chủ động, "make + somebody + V(nguyên mẫu không to)".'
+            },
+            {
+                id: 'm11', tag: 'WH + to-inf',
+                q: 'She asked ___ to get to the nearest mall.',
+                opts: ['what', 'when', 'who', 'how'],
+                ans: 'how',
+                exp: '"how to get" = làm thế nào để đến đó (câu hỏi gián tiếp rút gọn).'
+            },
+            {
+                id: 'm12', tag: 'WH + to-inf',
+                q: "We can't decide ___ to go for our holiday.",
+                opts: ['where', 'what', 'when', 'who'],
+                ans: 'where',
+                exp: '"where to go" = đi đâu (chỉ địa điểm cho kỳ nghỉ).'
+            }
+        ];
+
+        // Tab 2: Điền vào chỗ trống (12 câu)
+        const rawFill = [
+            {
+                id: 'f1', tag: 'Gerund (V-ing)',
+                q: 'She suggested ___ (go) to the cinema.',
+                ans: ['going'],
+                hint: 'go',
+                exp: 'Sau "suggest" (đề nghị) luôn dùng Gerund (V-ing): "going".'
+            },
+            {
+                id: 'f2', tag: 'To-infinitive',
+                q: 'I hope ___ (see) you again soon.',
+                ans: ['to see'],
+                hint: 'see',
+                exp: 'Sau "hope" (hy vọng) luôn dùng To-infinitive: "to see".'
+            },
+            {
+                id: 'f3', tag: 'Gerund (V-ing)',
+                q: 'He denied ___ (know) anything about it.',
+                ans: ['knowing'],
+                hint: 'know',
+                exp: 'Sau "deny" (phủ nhận) luôn dùng Gerund (V-ing): "knowing".'
+            },
+            {
+                id: 'f4', tag: 'To-infinitive',
+                q: 'We plan ___ (travel) to Europe next summer.',
+                ans: ['to travel'],
+                hint: 'travel',
+                exp: 'Sau "plan" (lên kế hoạch) luôn dùng To-infinitive: "to travel".'
+            },
+            {
+                id: 'f5', tag: 'To-infinitive',
+                q: 'He refused ___ (answer) my question.',
+                ans: ['to answer'],
+                hint: 'answer',
+                exp: 'Sau "refuse" (từ chối) luôn dùng To-infinitive: "to answer".'
+            },
+            {
+                id: 'f6', tag: 'Gerund (V-ing)',
+                q: "I can't help ___ (feel) sorry for him.",
+                ans: ['feeling'],
+                hint: 'feel',
+                exp: 'Cấu trúc "can\'t help + V-ing" (không thể không làm gì): "feeling".'
+            },
+            {
+                id: 'f7', tag: 'try + V-ing',
+                q: 'Try ___ (press) the green button. It might work.',
+                ans: ['pressing'],
+                hint: 'press',
+                exp: '"try + V-ing" nghĩa là thử làm gì như một giải pháp.'
+            },
+            {
+                id: 'f8', tag: 'try + to V',
+                q: 'I tried ___ (open) the window, but it was stuck.',
+                ans: ['to open'],
+                hint: 'open',
+                exp: '"try + to V" nghĩa là cố gắng hết sức để làm gì.'
+            },
+            {
+                id: 'f9', tag: 'Bị động make',
+                q: 'I was made ___ (wait) for two hours.',
+                ans: ['to wait'],
+                hint: 'wait',
+                exp: 'Trong thể bị động, "be made + to V": "to wait".'
+            },
+            {
+                id: 'f10', tag: 'WH + to-inf',
+                q: "I don't know ___ to do to help the community.",
+                ans: ['what'],
+                hint: 'từ để hỏi',
+                exp: '"what to do" = phải làm gì.'
+            },
+            {
+                id: 'f11', tag: 'WH + to-inf',
+                q: 'Could you tell me ___ to arrive at the station?',
+                ans: ['when'],
+                hint: 'từ để hỏi',
+                exp: '"when to arrive" = khi nào nên đến.'
+            },
+            {
+                id: 'f12', tag: 'WH + to-inf',
+                q: 'She wondered ___ to invite to the party.',
+                ans: ['who'],
+                hint: 'từ để hỏi',
+                exp: '"who to invite" = nên mời ai.'
+            }
+        ];
+
+        // Tab 3: Sắp xếp câu (11 câu)
+        const rawOrder = [
+            {
+                id: 'o1', tag: 'Gerund (V-ing)',
+                words: ['I', 'enjoy', 'reading', 'books', 'in', 'my', 'free', 'time.'],
+                ans: 'I enjoy reading books in my free time.',
+                exp: 'Cấu trúc: enjoy + V-ing (reading books).'
+            },
+            {
+                id: 'o2', tag: 'Gerund (V-ing)',
+                words: ['She', 'suggested', 'going', 'to', 'the', 'cinema.'],
+                ans: 'She suggested going to the cinema.',
+                exp: 'Cấu trúc: suggest + V-ing (going to the cinema).'
+            },
+            {
+                id: 'o3', tag: 'Gerund (V-ing)',
+                words: ['Would', 'you', 'mind', 'closing', 'the', 'window?'],
+                ans: 'Would you mind closing the window?',
+                exp: 'Cấu trúc: Would you mind + V-ing?'
+            },
+            {
+                id: 'o4', tag: 'To-infinitive',
+                words: ['They', 'promised', 'to', 'help', 'us', 'with', 'the', 'project.'],
+                ans: 'They promised to help us with the project.',
+                exp: 'Cấu trúc: promise + to V (to help us).'
+            },
+            {
+                id: 'o5', tag: 'Gerund (V-ing)',
+                words: ['He', 'admitted', 'stealing', 'the', 'money.'],
+                ans: 'He admitted stealing the money.',
+                exp: 'Cấu trúc: admit + V-ing (stealing).'
+            },
+            {
+                id: 'o6', tag: 'To-infinitive',
+                words: ['She', 'decided', 'to', 'find', 'a', 'new', 'job.'],
+                ans: 'She decided to find a new job.',
+                exp: 'Cấu trúc: decide + to V (to find).'
+            },
+            {
+                id: 'o7', tag: 'remember + V-ing',
+                words: ['I', 'remember', 'locking', 'the', 'door.'],
+                ans: 'I remember locking the door.',
+                exp: 'Nhớ đã làm gì trong quá khứ: remember + V-ing.'
+            },
+            {
+                id: 'o8', tag: 'remember + to V',
+                words: ['Please', 'remember', 'to', 'turn', 'off', 'the', 'lights.'],
+                ans: 'Please remember to turn off the lights.',
+                exp: 'Nhớ phải làm gì: remember + to V.'
+            },
+            {
+                id: 'o9', tag: 'stop + to V',
+                words: ['He', 'stopped', 'to', 'smoke', 'a', 'cigarette.'],
+                ans: 'He stopped to smoke a cigarette.',
+                exp: 'Dừng lại để làm việc khác: stop + to V.'
+            },
+            {
+                id: 'o10', tag: 'make + O + V',
+                words: ['My', 'mother', 'made', 'me', 'clean', 'the', 'house.'],
+                ans: 'My mother made me clean the house.',
+                exp: 'Chủ động: make + somebody + V(không to).'
+            },
+            {
+                id: 'o11', tag: 'WH + to-inf',
+                words: ['I', "don't", 'know', 'what', 'to', 'do.'],
+                ans: "I don't know what to do.",
+                exp: 'Cấu trúc: know + WH-word + to-infinitive.'
+            }
+        ];
+
+        // Tab 4: Chuyển đổi câu (10 câu)
+        const rawTransform = [
+            {
+                id: 't1', tag: 'WH + to-inf',
+                prompt: "I don't know what I should do.",
+                instruction: 'Rút gọn câu hỏi gián tiếp với WH + to-inf:',
+                ans: ["I don't know what to do.", 'I do not know what to do.'],
+                exp: 'Rút gọn "what I should do" → "what to do".'
+            },
+            {
+                id: 't2', tag: 'WH + to-inf',
+                prompt: 'She asked how she could get there.',
+                instruction: 'Rút gọn câu hỏi gián tiếp với WH + to-inf:',
+                ans: ['She asked how to get there.'],
+                exp: 'Rút gọn "how she could get" → "how to get".'
+            },
+            {
+                id: 't3', tag: 'WH + to-inf',
+                prompt: 'They wondered where they should go.',
+                instruction: 'Rút gọn câu hỏi gián tiếp với WH + to-inf:',
+                ans: ['They wondered where to go.'],
+                exp: 'Rút gọn "where they should go" → "where to go".'
+            },
+            {
+                id: 't4', tag: 'WH + to-inf',
+                prompt: 'Could you tell me when I should arrive?',
+                instruction: 'Rút gọn câu hỏi gián tiếp với WH + to-inf:',
+                ans: ['Could you tell me when to arrive?'],
+                exp: 'Rút gọn "when I should arrive" → "when to arrive".'
+            },
+            {
+                id: 't5', tag: 'WH + to-inf',
+                prompt: 'She wondered who she should invite.',
+                instruction: 'Rút gọn câu hỏi gián tiếp với WH + to-inf:',
+                ans: ['She wondered who to invite.'],
+                exp: 'Rút gọn "who she should invite" → "who to invite".'
+            },
+            {
+                id: 't6', tag: 'need + V-ing',
+                prompt: 'My phone needs to be charged.',
+                instruction: 'Chuyển sang cấu trúc need + V-ing:',
+                ans: ['My phone needs charging.'],
+                exp: 'Cấu trúc bị động tương đương: need to be V3/ed = need + V-ing.'
+            },
+            {
+                id: 't7', tag: 'need + V-ing',
+                prompt: 'My shirt needs to be washed.',
+                instruction: 'Chuyển sang cấu trúc need + V-ing:',
+                ans: ['My shirt needs washing.'],
+                exp: 'Cấu trúc bị động tương đương: need to be washed = need washing.'
+            },
+            {
+                id: 't8', tag: 'Bị động make',
+                prompt: 'They made me wait for an hour.',
+                instruction: 'Chuyển sang câu bị động (Passive):',
+                ans: ['I was made to wait for an hour.'],
+                exp: 'Thể bị động của "make + O + V" là "be made + to V".'
+            },
+            {
+                id: 't9', tag: 'stop + V-ing',
+                prompt: 'He quit smoking two years ago.',
+                instruction: "Viết lại dùng động từ 'stopped':",
+                ans: ['He stopped smoking two years ago.'],
+                exp: '"quit smoking" = "stopped smoking" (từ bỏ hẳn việc hút thuốc).'
+            },
+            {
+                id: 't10', tag: 'decide + to V',
+                prompt: 'She wants to buy a new car.',
+                instruction: "Viết lại dùng động từ 'decided':",
+                ans: ['She decided to buy a new car.'],
+                exp: 'Sau "decided" cũng dùng To-infinitive: "decided to buy".'
+            }
+        ];
+
+        // Tab 5: Dịch Việt - Anh (10 câu)
+        const rawTranslate = [
+            {
+                id: 'v1', tag: 'Gerund (V-ing)',
+                vi: 'Tôi thích đọc sách.',
+                ans: ['I enjoy reading books.', 'I like reading books.', 'I love reading books.'],
+                exp: 'Dùng "enjoy/like + V-ing": "I enjoy reading books."'
+            },
+            {
+                id: 'v2', tag: 'To-infinitive',
+                vi: 'Cô ấy quyết định học ở nước ngoài.',
+                ans: ['She decided to study abroad.', 'She decides to study abroad.'],
+                exp: '"decided + to V": "She decided to study abroad."'
+            },
+            {
+                id: 'v3', tag: 'Gerund (V-ing)',
+                vi: 'Bạn có phiền đóng cửa không?',
+                ans: ['Would you mind closing the door?', 'Do you mind closing the door?'],
+                exp: 'Cấu trúc lịch sự: "Would you mind + V-ing?"'
+            },
+            {
+                id: 'v4', tag: 'Gerund (V-ing)',
+                vi: 'Anh ấy thừa nhận đã ăn cắp tiền.',
+                ans: ['He admitted stealing the money.', 'He admitted having stolen the money.'],
+                exp: 'Sau "admit" dùng V-ing: "He admitted stealing the money."'
+            },
+            {
+                id: 'v5', tag: 'To-infinitive',
+                vi: 'Họ hứa sẽ giúp chúng tôi.',
+                ans: ['They promised to help us.', 'They promise to help us.'],
+                exp: 'Sau "promise" dùng to V: "They promised to help us."'
+            },
+            {
+                id: 'v6', tag: 'remember + V-ing',
+                vi: 'Tôi nhớ đã khóa cửa.',
+                ans: ['I remember locking the door.', 'I remembered locking the door.'],
+                exp: 'Nhớ đã làm gì: "remember + V-ing" ("locking the door").'
+            },
+            {
+                id: 'v7', tag: 'stop + V-ing',
+                vi: 'Anh ấy đã bỏ hút thuốc.',
+                ans: ['He stopped smoking.', 'He quit smoking.', 'He gave up smoking.'],
+                exp: 'Bỏ hẳn việc hút thuốc: "He stopped smoking."'
+            },
+            {
+                id: 'v8', tag: 'let + O + V',
+                vi: 'Cô ấy để các con chơi bên ngoài.',
+                ans: ['She let her children play outside.', 'She lets her children play outside.', 'She let her kids play outside.'],
+                exp: 'Sau "let + O" dùng V nguyên mẫu không to: "play outside".'
+            },
+            {
+                id: 'v9', tag: 'WH + to-inf',
+                vi: 'Tôi không biết phải làm gì.',
+                ans: ["I don't know what to do.", 'I do not know what to do.'],
+                exp: 'Cấu trúc WH + to-inf: "I don\'t know what to do."'
+            },
+            {
+                id: 'v10', tag: 'WH + to-inf',
+                vi: 'Cô ấy hỏi làm thế nào để đến đó.',
+                ans: ['She asked how to get there.', 'She asks how to get there.'],
+                exp: 'Cấu trúc WH + to-inf: "She asked how to get there."'
+            }
+        ];
+
+        // ============================================================
+        // QUẢN LÝ TRẠNG THÁI (STATE) ĐỘC LẬP TỪNG TAB
+        // ============================================================
+        const tabMeta = {
+            mcq: { title: 'Trắc nghiệm (12 câu)', desc: 'Chọn đáp án đúng A, B, C hoặc D cho các cấu trúc Gerund, To-infinitive, động từ đặc biệt và WH + To-inf.', total: rawMCQ.length },
+            fill: { title: 'Điền vào chỗ trống (12 câu)', desc: 'Nhập dạng đúng của động từ (V-ing / to V) hoặc từ để hỏi (WH-word) vào ô trống.', total: rawFill.length },
+            order: { title: 'Sắp xếp câu (11 câu)', desc: 'Bấm vào các thẻ từ để ghép thành câu đúng. Bấm lại vào thẻ ở khung trên để đưa về ngân hàng từ.', total: rawOrder.length },
+            transform: { title: 'Chuyển đổi câu (10 câu)', desc: 'Viết lại câu dùng WH + to-inf, need + V-ing, thể bị động của make hoặc động từ tương đương.', total: rawTransform.length },
+            translate: { title: 'Dịch Việt - Anh (10 câu)', desc: 'Dịch ngắn gọn các câu tiếng Việt sang tiếng Anh (hệ thống chấm linh hoạt dấu câu và chữ hoa/thường).', total: rawTranslate.length }
+        };
+
+        let activeTab = 'mcq';
+
+        const state = {
+            mcq: { items: [], answers: {}, checked: false, score: 0 },
+            fill: { items: [], answers: {}, checked: false, score: 0 },
+            order: { items: [], selectedIndices: {}, checked: false, score: 0 },
+            transform: { items: [], answers: {}, checked: false, score: 0 },
+            translate: { items: [], answers: {}, checked: false, score: 0 }
+        };
+
+        function initTabData(tabKey) {
+            if (tabKey === 'mcq') {
+                state.mcq.items = shuffleArray(rawMCQ).map(item => ({
+                    ...item,
+                    shuffledOpts: shuffleArray(item.opts)
+                }));
+                state.mcq.answers = {};
+                state.mcq.checked = false;
+                state.mcq.score = 0;
+            } else if (tabKey === 'fill') {
+                state.fill.items = shuffleArray(rawFill);
+                state.fill.answers = {};
+                state.fill.checked = false;
+                state.fill.score = 0;
+            } else if (tabKey === 'order') {
+                state.order.items = shuffleArray(rawOrder).map(item => ({
+                    ...item,
+                    shuffledWords: shuffleArray(item.words)
+                }));
+                state.order.selectedIndices = {};
+                state.order.items.forEach(it => state.order.selectedIndices[it.id] = []);
+                state.order.checked = false;
+                state.order.score = 0;
+            } else if (tabKey === 'transform') {
+                state.transform.items = shuffleArray(rawTransform);
+                state.transform.answers = {};
+                state.transform.checked = false;
+                state.transform.score = 0;
+            } else if (tabKey === 'translate') {
+                state.translate.items = shuffleArray(rawTranslate);
+                state.translate.answers = {};
+                state.translate.checked = false;
+                state.translate.score = 0;
+            }
+        }
+
+        // Khởi tạo dữ liệu cho cả 5 tab
+        ['mcq', 'fill', 'order', 'transform', 'translate'].forEach(initTabData);
+
+        // ============================================================
+        // CẬP NHẬT ĐIỂM & CHUYỂN TAB
+        // ============================================================
+        function updateGlobalScore() {
+            const totalAll = Object.values(tabMeta).reduce((sum, m) => sum + m.total, 0);
+            const scoreAll = Object.values(state).reduce((sum, s) => sum + s.score, 0);
+            document.getElementById('globalScore').textContent = `${scoreAll} / ${totalAll}`;
+            const pct = totalAll > 0 ? Math.round((scoreAll / totalAll) * 100) : 0;
+            document.getElementById('globalProgressBar').style.width = `${pct}%`;
+        }
+
+        function updateTabButtonsUI() {
+            Object.keys(tabMeta).forEach(key => {
+                const btn = document.getElementById(`tabBtn-${key}`);
+                if (key === activeTab) {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer bg-[#b87333] text-white border-[#b87333] shadow-[0_4px_12px_rgba(184,115,51,0.28)]';
+                } else {
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold border transition cursor-pointer bg-[#f5ede0] text-[#4a3220] border-[#d4a373]/40 hover:bg-[#eadcc9]';
+                }
+            });
+        }
+
+        function switchTab(tabKey) {
+            activeTab = tabKey;
+            updateTabButtonsUI();
+            renderActiveTab();
+        }
+
+        // ============================================================
+        // KIỂM TRA ĐÁP ÁN & LÀM LẠI / XÁO TRỘN TỪNG TAB
+        // ============================================================
+        function checkCurrentTab(tabKey) {
+            const s = state[tabKey];
+            let score = 0;
+
+            if (tabKey === 'mcq') {
+                s.items.forEach(it => {
+                    if (s.answers[it.id] === it.ans) score++;
+                });
+            } else if (tabKey === 'fill') {
+                s.items.forEach(it => {
+                    const userVal = normalizeText(s.answers[it.id]);
+                    if (it.ans.some(a => normalizeText(a) === userVal)) score++;
+                });
+            } else if (tabKey === 'order') {
+                s.items.forEach(it => {
+                    const built = (s.selectedIndices[it.id] || [])
+                        .map(idx => it.shuffledWords[idx])
+                        .join(' ');
+                    if (normalizeSentence(built) === normalizeSentence(it.ans)) score++;
+                });
+            } else if (tabKey === 'transform' || tabKey === 'translate') {
+                s.items.forEach(it => {
+                    const userVal = normalizeSentence(s.answers[it.id]);
+                    if (it.ans.some(a => normalizeSentence(a) === userVal)) score++;
+                });
+            }
+
+            s.score = score;
+            s.checked = true;
+            updateGlobalScore();
+            renderActiveTab();
+        }
+
+        function resetAndShuffleTab(tabKey) {
+            initTabData(tabKey);
+            updateGlobalScore();
+            renderActiveTab();
+        }
+
+        function selectMCQOption(itemId, opt) {
+            if (state.mcq.checked) return;
+            state.mcq.answers[itemId] = opt;
+            renderActiveTab();
+        }
+
+        function handleInputChange(tabKey, itemId, val) {
+            state[tabKey].answers[itemId] = val;
+        }
+
+        function toggleWordChip(itemId, wordIdx) {
+            if (state.order.checked) return;
+            const list = state.order.selectedIndices[itemId];
+            const pos = list.indexOf(wordIdx);
+            if (pos === -1) {
+                list.push(wordIdx);
+            } else {
+                list.splice(pos, 1);
+            }
+            renderActiveTab();
+        }
+
+        // ============================================================
+        // RENDER THANH ĐIỂM & NÚT HÀNH ĐỘNG CỦA TAB
+        // ============================================================
+        function renderActionBar(tabKey, position = 'top') {
+            const s = state[tabKey];
+            const meta = tabMeta[tabKey];
+            return `
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-[#f5ede0] border border-[#d4a373]/40 rounded-2xl px-4 py-3 ${position === 'top' ? 'mb-5' : 'mt-6'}">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-[#4a3220]">Điểm:</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-[#d4a373]/50 text-[#b87333] font-bold text-sm">
+                            ${s.score} / ${meta.total}
+                        </span>
+                        ${s.checked ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full ${s.score === meta.total ? 'bg-[#dce8d0] text-[#3d5a2e] border border-[#6b8c5c]' : 'bg-[#f8e7ce] text-[#7a4b1f] border border-[#d4a373]'}">${s.score === meta.total ? 'Xuất sắc! 🎉' : 'Đã chấm bài'}</span>` : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="checkCurrentTab('${tabKey}')" class="px-4 py-2 rounded-full bg-[#b87333] hover:bg-[#995c26] text-white font-bold text-sm transition shadow-sm cursor-pointer">
+                            ✅ Kiểm tra đáp án
+                        </button>
+                        <button onclick="resetAndShuffleTab('${tabKey}')" class="px-4 py-2 rounded-full bg-white hover:bg-[#efe4d6] text-[#4a3220] border border-[#d4a373]/60 font-bold text-sm transition shadow-sm cursor-pointer">
+                            🔄 Làm lại &amp; Xáo trộn
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // RENDER NỘI DUNG TỪNG TAB
+        // ============================================================
+        function renderActiveTab() {
+            const container = document.getElementById('tabsContent');
+            const meta = tabMeta[activeTab];
+            const s = state[activeTab];
+
+            let html = `
+                <div class="tab-panel">
+                    <div class="mb-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-[#4a3220]">${meta.title}</h2>
+                        <p class="text-sm text-[#6b523e]">${meta.desc}</p>
+                    </div>
+                    ${renderActionBar(activeTab, 'top')}
+                    <div class="space-y-4">
+            `;
+
+            if (activeTab === 'mcq') {
+                s.items.forEach((it, idx) => {
+                    const userAns = s.answers[it.id];
+                    const isCorrect = s.checked && userAns === it.ans;
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[rgba(180,140,100,0.22)]'
+                        : isCorrect
+                            ? 'bg-[#dce8d0]/75 border-[#6b8c5c]'
+                            : 'bg-[#fce8e8]/80 border-[#b34a4a]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#b87333]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f5ede0] text-[#4a3220] border border-[#d4a373]/30">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-semibold text-[#4a3220] mb-3">${it.q}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${it.shuffledOpts.map((opt, oi) => {
+                                    const letter = ['A', 'B', 'C', 'D'][oi];
+                                    const isSelected = userAns === opt;
+                                    let optStyle = 'bg-[#fcf8f2] border-[#e2d4c1] text-[#4a3220] hover:bg-[#f5ede0] hover:border-[#b87333]';
+                                    if (!s.checked && isSelected) {
+                                        optStyle = 'bg-[#f5ede0] border-[#b87333] text-[#4a3220] font-bold shadow-sm';
+                                    } else if (s.checked) {
+                                        if (opt === it.ans) {
+                                            optStyle = 'bg-[#dce8d0] border-[#6b8c5c] text-[#3d5a2e] font-bold';
+                                        } else if (isSelected && opt !== it.ans) {
+                                            optStyle = 'bg-[#fce8e8] border-[#b34a4a] text-[#7a3a3a] line-through';
+                                        } else {
+                                            optStyle = 'bg-white/70 border-[#e8dcc8] text-[#9b8a7b]';
+                                        }
+                                    }
+                                    return `
+                                        <button onclick="selectMCQOption('${it.id}', '${opt.replace(/'/g, "\\'")}')"
+                                            class="text-left px-4 py-2.5 rounded-xl border text-sm transition flex items-center gap-2.5 cursor-pointer ${optStyle}">
+                                            <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-xs font-bold border border-current/20 flex-shrink-0">${letter}</span>
+                                            <span>${opt}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#3d5a2e]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#7a3a3a]">❌ Chưa đúng. Đáp án đúng là: <span class="underline">${it.ans}</span></p><p class="text-[#4a3220] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'fill') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeText(a) === normalizeText(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[rgba(180,140,100,0.22)]'
+                        : isCorrect
+                            ? 'bg-[#dce8d0]/75 border-[#6b8c5c]'
+                            : 'bg-[#fce8e8]/80 border-[#b34a4a]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#b87333]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f5ede0] text-[#4a3220] border border-[#d4a373]/30">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-semibold text-[#4a3220] mb-3">${it.q}</p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <input type="text"
+                                    value="${userVal.replace(/"/g, '&quot;')}"
+                                    oninput="handleInputChange('fill', '${it.id}', this.value)"
+                                    placeholder="Nhập đáp án (${it.hint})..."
+                                    ${s.checked ? 'disabled' : ''}
+                                    class="w-full sm:w-80 px-4 py-2 rounded-xl border border-[#d4a373]/60 bg-[#fcf8f2] text-[#4a3220] text-sm font-medium focus:outline-none focus:border-[#b87333] focus:ring-2 focus:ring-[#b87333]/20 disabled:bg-white/60">
+                            </div>
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#3d5a2e]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#7a3a3a]">❌ Chưa đúng. Đáp án chuẩn: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a3220] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'order') {
+                s.items.forEach((it, idx) => {
+                    const selected = s.selectedIndices[it.id] || [];
+                    const builtSentence = selected.map(wi => it.shuffledWords[wi]).join(' ');
+                    const isCorrect = s.checked && normalizeSentence(builtSentence) === normalizeSentence(it.ans);
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[rgba(180,140,100,0.22)]'
+                        : isCorrect
+                            ? 'bg-[#dce8d0]/75 border-[#6b8c5c]'
+                            : 'bg-[#fce8e8]/80 border-[#b34a4a]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#b87333]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f5ede0] text-[#4a3220] border border-[#d4a373]/30">${it.tag}</span>
+                            </div>
+
+                            <!-- Khung ghép câu -->
+                            <div class="min-h-[52px] p-2.5 rounded-xl border-2 border-dashed border-[#d4a373]/60 bg-[#fcf8f2] flex flex-wrap gap-2 items-center mb-3">
+                                ${selected.length === 0
+                                    ? `<span class="text-xs text-[#7a604b] italic">Bấm chọn các thẻ từ bên dưới để ghép câu...</span>`
+                                    : selected.map(wi => `
+                                        <button onclick="toggleWordChip('${it.id}', ${wi})"
+                                            class="chip-btn px-3 py-1.5 rounded-lg bg-[#b87333] hover:bg-[#995c26] text-white font-semibold text-sm shadow-sm cursor-pointer">
+                                            ${it.shuffledWords[wi]}
+                                        </button>
+                                    `).join('')
+                                }
+                            </div>
+
+                            <!-- Khung từ đã xáo trộn -->
+                            <div class="flex flex-wrap gap-2">
+                                ${it.shuffledWords.map((w, wi) => {
+                                    const isUsed = selected.includes(wi);
+                                    return `
+                                        <button onclick="toggleWordChip('${it.id}', ${wi})"
+                                            ${isUsed || s.checked ? 'disabled' : ''}
+                                            class="chip-btn px-3 py-1.5 rounded-lg border text-sm font-semibold transition ${
+                                                isUsed
+                                                    ? 'bg-[#f5ede0]/60 border-[#e8dcc8] text-[#bba894] cursor-not-allowed'
+                                                    : 'bg-white border-[#d4a373]/60 text-[#4a3220] hover:bg-[#f5ede0] hover:border-[#b87333] cursor-pointer shadow-sm'
+                                            }">
+                                            ${w}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#3d5a2e]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#7a3a3a]">❌ Chưa đúng. Câu chuẩn là: <span class="underline">${it.ans}</span></p><p class="text-[#4a3220] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'transform') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeSentence(a) === normalizeSentence(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[rgba(180,140,100,0.22)]'
+                        : isCorrect
+                            ? 'bg-[#dce8d0]/75 border-[#6b8c5c]'
+                            : 'bg-[#fce8e8]/80 border-[#b34a4a]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#b87333]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f5ede0] text-[#4a3220] border border-[#d4a373]/30">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-bold text-[#4a3220] mb-1">${it.prompt}</p>
+                            <p class="text-xs text-[#6b523e] mb-2.5">${it.instruction}</p>
+                            <input type="text"
+                                value="${userVal.replace(/"/g, '&quot;')}"
+                                oninput="handleInputChange('transform', '${it.id}', this.value)"
+                                placeholder="Gõ câu viết lại của bạn..."
+                                ${s.checked ? 'disabled' : ''}
+                                class="w-full px-4 py-2.5 rounded-xl border border-[#d4a373]/60 bg-[#fcf8f2] text-[#4a3220] text-sm font-medium focus:outline-none focus:border-[#b87333] focus:ring-2 focus:ring-[#b87333]/20 disabled:bg-white/60">
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#3d5a2e]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#7a3a3a]">❌ Chưa đúng. Đáp án chuẩn: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a3220] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            } else if (activeTab === 'translate') {
+                s.items.forEach((it, idx) => {
+                    const userVal = s.answers[it.id] || '';
+                    const isCorrect = s.checked && it.ans.some(a => normalizeSentence(a) === normalizeSentence(userVal));
+                    const cardClass = !s.checked
+                        ? 'bg-white border-[rgba(180,140,100,0.22)]'
+                        : isCorrect
+                            ? 'bg-[#dce8d0]/75 border-[#6b8c5c]'
+                            : 'bg-[#fce8e8]/80 border-[#b34a4a]';
+
+                    html += `
+                        <div class="border-2 rounded-2xl p-4 sm:p-5 transition ${cardClass}">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#b87333]">Câu ${idx + 1}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f5ede0] text-[#4a3220] border border-[#d4a373]/30">${it.tag}</span>
+                            </div>
+                            <p class="text-base font-bold text-[#4a3220] mb-2.5">🇻🇳 ${it.vi}</p>
+                            <input type="text"
+                                value="${userVal.replace(/"/g, '&quot;')}"
+                                oninput="handleInputChange('translate', '${it.id}', this.value)"
+                                placeholder="Dịch sang tiếng Anh..."
+                                ${s.checked ? 'disabled' : ''}
+                                class="w-full px-4 py-2.5 rounded-xl border border-[#d4a373]/60 bg-[#fcf8f2] text-[#4a3220] text-sm font-medium focus:outline-none focus:border-[#b87333] focus:ring-2 focus:ring-[#b87333]/20 disabled:bg-white/60">
+                            ${s.checked ? `
+                                <div class="mt-3 pt-3 border-t border-black/10 text-sm">
+                                    ${isCorrect
+                                        ? `<p class="font-bold text-[#3d5a2e]">✅ Chính xác! ${it.exp}</p>`
+                                        : `<p class="font-bold text-[#7a3a3a]">❌ Chưa đúng. Gợi ý chuẩn: <span class="underline">${it.ans[0]}</span></p><p class="text-[#4a3220] mt-1">💡 ${it.exp}</p>`
+                                    }
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+
+            html += `
+                    </div>
+                    ${renderActionBar(activeTab, 'bottom')}
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        // Khởi chạy ứng dụng khi tải trang xong
+        window.onload = function () {
+            updateTabButtonsUI();
+            updateGlobalScore();
+            renderActiveTab();
+        };
+    </script>
 </body>
 </html>
