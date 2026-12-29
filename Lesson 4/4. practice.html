@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Bài tập Ngữ pháp | Present Perfect & Present Perfect Continuous</title>
+    <title>Bài tập Ngữ pháp | Present Perfect & Present Perfect Continuous - Nhi's Class</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -13,26 +15,30 @@
 
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Noto Sans', sans-serif;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
             padding: 20px 16px 50px;
             color: #2d3748;
             min-height: 100vh;
         }
 
+        /* ===== HEADER / NAV-BAR ===== */
         .nav-bar {
-            max-width: 900px;
+            max-width: 1020px;
             margin: 0 auto 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.15);
+            flex-wrap: wrap;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            padding: 12px 20px;
+            padding: 12px 22px;
             border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
         }
+
         .nav-btn {
             display: inline-flex;
             align-items: center;
@@ -40,940 +46,1187 @@
             color: #ffffff;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            padding: 8px 16px;
-            border-radius: 30px;
-            background: transparent;
-            border: 1px solid transparent;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        .nav-btn:hover {
-            background: #ffffff;
-            color: #764ba2;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-        }
-        .nav-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
+            font-size: 0.94rem;
+            padding: 9px 20px;
+            border-radius: 40px;
+            transition: all 0.25s ease;
         }
 
+        .nav-btn.home-btn {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .nav-btn.home-btn:hover {
+            background: #ffffff;
+            color: #5a3b82;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.theory-btn {
+            background: #e67e22;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.38);
+        }
+
+        .nav-btn.theory-btn:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(230, 126, 34, 0.5);
+        }
+
+        /* ===== CONTAINER ===== */
         .container {
-            max-width: 900px;
+            max-width: 1020px;
             margin: 0 auto;
             background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
             overflow: hidden;
-            padding: 30px 24px 40px;
         }
 
-        h1 {
-            font-size: 2.2rem;
+        .card-header {
+            background: linear-gradient(135deg, #3182ce 0%, #667eea 50%, #764ba2 100%);
+            padding: 30px 26px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .card-header h1 {
+            font-size: 1.95rem;
             font-weight: 700;
-            text-align: center;
-            color: #4a3b8a;
-            margin-top: 0;
             margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
-        .sub {
-            text-align: center;
-            color: #4a5568;
-            font-size: 1rem;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
         }
 
+        .card-header .sub {
+            font-size: 0.98rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .main-content {
+            padding: 24px 26px 32px;
+        }
+
+        /* ===== TABS ===== */
         .tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin: 20px 0 24px;
-            border-bottom: 2px solid #edf2f7;
-            padding-bottom: 10px;
+            gap: 8px;
+            margin-bottom: 22px;
+            padding: 8px;
+            background: #f3f0fa;
+            border-radius: 20px;
+            border: 1px solid #e2d9f3;
         }
+
         .tab-btn {
-            background: #edf2f7;
+            flex: 1 1 auto;
+            min-width: 155px;
+            background: transparent;
             border: none;
-            padding: 12px 24px;
-            font-size: 0.95rem;
+            padding: 11px 14px;
+            font-size: 0.88rem;
             font-weight: 600;
-            border-radius: 50px;
-            color: #4a5568;
+            border-radius: 14px;
+            color: #553c9a;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
             font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
         }
-        .tab-btn.active {
-            background: #764ba2;
-            color: white;
-            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
-        }
+
         .tab-btn:hover:not(.active) {
-            background: #e2e8f0;
+            background: #e9d8fd;
+            color: #44337a;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(118, 75, 162, 0.32);
         }
 
         .tab-content {
             display: none;
-            animation: fade 0.3s ease;
+            animation: fadeIn 0.25s ease;
         }
+
         .tab-content.active-tab {
             display: block;
         }
-        @keyframes fade {
-            from { opacity: 0; transform: translateY(8px);}
-            to { opacity: 1; transform: translateY(0);}
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .exercise {
-            background: #f7fafc;
-            margin: 20px 0 35px;
-            padding: 20px;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
+        /* ===== EXERCISE CARD ===== */
+        .exercise-card {
+            background: #faf9fd;
+            border: 1px solid #e6dff5;
+            border-radius: 22px;
+            padding: 22px;
         }
-        .ex-title {
-            background: #e2d9f3;
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: #553c9a;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .question-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        .question-item {
-            padding-bottom: 14px;
-            border-bottom: 1px dashed #e2e8f0;
+
+        .ex-header {
             display: flex;
             flex-wrap: wrap;
-            align-items: baseline;
-            gap: 10px;
-        }
-        .question-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-        .question-text {
-            flex: 1;
-            font-size: 1rem;
-            color: #2d3748;
-            line-height: 1.6;
-        }
-        .hint {
-            color: #718096;
-            font-style: italic;
-            font-size: 0.9rem;
-        }
-        input {
-            font-size: 0.95rem;
-            padding: 8px 16px;
-            border: 1px solid #cbd5e0;
-            border-radius: 36px;
-            background-color: white;
-            width: 280px;
-            font-family: monospace;
-            transition: all 0.2s;
-        }
-        input:focus {
-            border-color: #764ba2;
-            outline: none;
-            background-color: #faf5ff;
-            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.15);
-        }
-        input.correct {
-            border-color: #38a169;
-            background-color: #f0fff4;
-        }
-        input.wrong {
-            border-color: #e53e3e;
-            background-color: #fff5f5;
-        }
-        
-        select {
-            font-size: 0.95rem;
-            padding: 8px 16px;
-            border: 1px solid #cbd5e0;
-            border-radius: 36px;
-            background-color: white;
-            width: 280px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        select:focus {
-            border-color: #764ba2;
-            outline: none;
-            background-color: #faf5ff;
-        }
-        select.correct {
-            border-color: #38a169;
-            background-color: #f0fff4;
-        }
-        select.wrong {
-            border-color: #e53e3e;
-            background-color: #fff5f5;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed #d6c8ee;
         }
 
-        .check-btn {
-            background: #764ba2;
-            border: none;
-            color: white;
-            padding: 10px 28px;
-            font-size: 0.9rem;
+        .ex-title {
+            background: #e9d8fd;
+            color: #44337a;
+            padding: 8px 18px;
             border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.02rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ex-count {
+            font-size: 0.86rem;
+            color: #553c9a;
             font-weight: 600;
-            margin-top: 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background: #ffffff;
+            padding: 5px 14px;
+            border-radius: 30px;
+            border: 1px solid #e2d9f3;
         }
-        .check-btn:hover {
-            background: #5a3b82;
-            transform: translateY(-1px);
+
+        .ex-desc {
+            font-size: 0.91rem;
+            color: #4a5568;
+            margin-bottom: 18px;
+            background: #ebf4ff;
+            border-left: 4px solid #3182ce;
+            padding: 11px 15px;
+            border-radius: 0 12px 12px 0;
+            line-height: 1.55;
         }
-        .feedback-area {
-            margin-top: 15px;
-            font-size: 0.95rem;
+
+        /* ===== QUESTIONS ===== */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .question-item {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            transition: all 0.2s ease;
+        }
+
+        .question-item.is-correct {
+            background: #f0fff4;
+            border-color: #38a169;
+        }
+
+        .question-item.is-wrong {
+            background: #fff5f5;
+            border-color: #e53e3e;
+        }
+
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .q-label {
+            flex: 1 1 320px;
+            font-size: 0.96rem;
+            color: #2d3748;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            padding: 0 7px;
+            border-radius: 50%;
+            background: #e9d8fd;
+            color: #553c9a;
+            font-weight: 700;
+            font-size: 0.84rem;
+            margin-right: 8px;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 20px;
+            background: #ebf8ff;
+            color: #2b6cb0;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .q-hint {
+            font-size: 0.84rem;
+            color: #718096;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .error-word {
+            text-decoration: underline wavy #e53e3e;
+            text-underline-offset: 3px;
+            color: #c53030;
+            font-weight: 600;
+        }
+
+        .answer-input {
+            font-size: 0.94rem;
+            padding: 9px 14px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #1a202c;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            min-width: 210px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .answer-input.full-width {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .answer-input:focus {
+            border-color: #764ba2;
+            outline: none;
+            background-color: #faf5ff;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.16);
+        }
+
+        .question-item.is-correct .answer-input {
+            border: 2px solid #38a169;
+            background: #ffffff;
+        }
+
+        .question-item.is-wrong .answer-input {
+            border: 2px solid #e53e3e;
+            background: #ffffff;
+        }
+
+        .pair-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pair-field {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #553c9a;
+        }
+
+        .pair-field .answer-input {
+            min-width: 125px;
+            max-width: 155px;
+            padding: 8px 12px;
+        }
+
+        /* Feedback box */
+        .q-feedback {
+            display: none;
+            margin-top: 10px;
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-size: 0.87rem;
+            line-height: 1.5;
+        }
+
+        .q-feedback.show {
+            display: block;
+        }
+
+        .q-feedback.correct {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .q-feedback.wrong {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        /* ===== TAB ACTION BUTTONS ===== */
+        .tab-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #e2d9f3;
             align-items: center;
         }
-        .result-badge {
-            display: inline-block;
-            border-radius: 48px;
-            padding: 6px 18px;
+
+        .btn {
+            border: none;
+            padding: 11px 22px;
+            font-size: 0.93rem;
             font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
-        .correct-badge {
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #38a169 0%, #48bb78 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.28);
+        }
+
+        .btn-reset {
+            background: #edf2f7;
+            color: #4a5568;
+            border: 1px solid #cbd5e0;
+        }
+
+        .btn-reset:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-shuffle {
+            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.28);
+        }
+
+        .score-banner {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 0.96rem;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-banner.perfect {
             background: #c6f6d5;
             color: #22543d;
             border: 1px solid #9ae6b4;
         }
-        .wrong-badge {
-            background: #fed7d7;
+
+        .score-banner.good {
+            background: #e6fffa;
+            color: #234e52;
+            border: 1px solid #81e6d9;
+        }
+
+        .score-banner.try-again {
+            background: #fff5f5;
             color: #742a2a;
             border: 1px solid #feb2b2;
         }
+
         .note {
             background: #faf5ff;
-            border-radius: 16px;
-            padding: 15px 20px;
-            font-size: 0.9rem;
+            border: 1px solid #e9d8fd;
+            border-radius: 18px;
+            padding: 13px 18px;
+            font-size: 0.88rem;
             color: #44337a;
             text-align: center;
-            margin: 30px 0 10px;
-            border: 1px solid #e9d8fd;
+            margin-top: 22px;
+            font-weight: 500;
+            line-height: 1.5;
         }
+
         footer {
             text-align: center;
-            font-size: 0.85rem;
-            margin-top: 30px;
+            font-size: 0.88rem;
+            margin-top: 24px;
             color: #ffffff;
-            opacity: 0.9;
+            opacity: 0.95;
+            font-weight: 500;
         }
-        @media (max-width: 600px) {
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 720px) {
+            body {
+                padding: 12px 10px 34px;
+            }
             .nav-bar {
-                padding: 8px 12px;
                 border-radius: 24px;
+                padding: 12px 14px;
+                justify-content: center;
             }
             .nav-btn {
-                font-size: 0.85rem;
-                padding: 6px 12px;
-                gap: 5px;
+                flex: 1 1 auto;
+                justify-content: center;
+                font-size: 0.86rem;
+                padding: 9px 12px;
             }
-            .nav-btn svg {
-                width: 16px;
-                height: 16px;
+            .card-header {
+                padding: 22px 16px;
             }
-            .question-item {
-                flex-direction: column;
-                align-items: stretch;
+            .card-header h1 {
+                font-size: 1.45rem;
             }
-            input, select {
-                width: 100%;
+            .main-content {
+                padding: 16px 13px 24px;
             }
             .tab-btn {
-                padding: 10px 16px;
-                font-size: 0.85rem;
+                min-width: calc(50% - 6px);
+                font-size: 0.81rem;
+                padding: 9px 8px;
             }
-            body {
-                padding: 15px 10px;
+            .exercise-card {
+                padding: 15px 12px;
             }
-            .container {
-                padding: 20px 15px;
+            .answer-input {
+                max-width: 100%;
+            }
+            .pair-inputs {
+                width: 100%;
+            }
+            .pair-field {
+                flex: 1 1 calc(50% - 6px);
+            }
+            .pair-field .answer-input {
+                min-width: 0;
+                max-width: 100%;
+                width: 100%;
+            }
+            .tab-actions .btn {
+                flex: 1 1 auto;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="nav-bar">
-    <a href="../index.html" class="nav-btn">
-        <svg viewBox="0 0 24 24">
-            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-        </svg>
-        Về trang chủ
-    </a>
-    <a href="./4. present perfect and continuous.html" class="nav-btn">
-        <svg viewBox="0 0 24 24">
-            <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zM11 7h2v6h-2zm0 8h2v2h-2z"/>
-        </svg>
-        Xem lý thuyết
-    </a>
-</div>
-
-<div class="container">
-    <h1>✨ Present Perfect & Perfect Continuous</h1>
-    <div class="sub">Hệ thống thực hành ngữ pháp - Nhi's Class</div>
-
-    <div class="tabs">
-        <button class="tab-btn active" data-tab="pres-perfect">1 · Present Perfect</button>
-        <button class="tab-btn" data-tab="pres-continuous">2 · Perfect Continuous</button>
-        <button class="tab-btn" data-tab="pres-mixed">3 · Mixed Exercises</button>
-        <button class="tab-btn" data-tab="irregular-verbs">4️⃣ · Irregular Verbs</button>
+    <!-- ===== HEADER / NAV-BAR ===== -->
+    <div class="nav-bar">
+        <a href="../index.html" class="nav-btn home-btn">
+            <i class="fas fa-arrow-left"></i> Về trang chủ
+        </a>
+        <a href="./4. present perfect and continuous.html" class="nav-btn theory-btn">
+            <i class="fas fa-book-open"></i> Xem lý thuyết →
+        </a>
     </div>
 
-    <!-- ==================== TAB 1: PRESENT PERFECT ==================== -->
-    <div id="pres-perfect" class="tab-content active-tab">
-        <!-- Dạng 1 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.1: Điền dạng đúng của động từ (have/has + V3/ed)</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">1. I (finish) ______________________ my homework, so now I can go out with my friends.</span> <input type="text" data-answers='["have finished"]'></div>
-                <div class="question-item"><span class="question-text">2. Up to now, the professor (publish) ______________________ three scientific papers.</span> <input type="text" data-answers='["has published"]'></div>
-                <div class="question-item"><span class="question-text">3. They (watch) ______________________ that movie three times this month.</span> <input type="text" data-answers='["have watched"]'></div>
-                <div class="question-item"><span class="question-text">4. I (lose) ______________________ my keys. Have you seen them anywhere?</span> <input type="text" data-answers='["have lost"]'></div>
-                <div class="question-item"><span class="question-text">5. We (not / see) ______________________ each other since the graduation ceremony.</span> <input type="text" data-answers='["haven&#39;t seen"]'></div>
-                <div class="question-item"><span class="question-text">6. She (know) ______________________ him for more than ten years.</span> <input type="text" data-answers='["has known"]'></div>
-                <div class="question-item"><span class="question-text">7. Look! Somebody (break) ______________________ that window.</span> <input type="text" data-answers='["has broken"]'></div>
-                <div class="question-item"><span class="question-text">8. Mom (bake) ______________________ a delicious cake, it's ready on the table!</span> <input type="text" data-answers='["has baked"]'></div>
-                <div class="question-item"><span class="question-text">9. He (not / reply) ______________________ to my email yet.</span> <input type="text" data-answers='["hasn&#39;t replied"]'></div>
-                <div class="question-item"><span class="question-text">10. (you / ever / eat) ______________________ sushi before?</span> <input type="text" data-answers='["Have you ever eaten"]'></div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.1</button>
-            <div class="feedback-area"></div>
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="container">
+        <div class="card-header">
+            <h1>✨ Present Perfect &amp; Present Perfect Continuous</h1>
+            <div class="sub">Hệ thống luyện tập ngữ pháp đa dạng - Nhi's Class</div>
         </div>
 
-        <!-- Dạng 2 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.2: Trắc nghiệm lựa chọn từ nhận biết (since, for, already, yet, ever, never)</div>
-            <div class="question-list">
-                <div class="question-item">
-                    <span class="question-text">11. I have lived in Da Nang ________ 2020.</span>
-                    <select data-answers='["since"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="since">since</option>
-                        <option value="for">for</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">12. They have been married ________ fifteen years.</span>
-                    <select data-answers='["for"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="since">since</option>
-                        <option value="for">for</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">13. Have you ________ visited Paris?</span>
-                    <select data-answers='["ever"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="ever">ever</option>
-                        <option value="never">never</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">14. I have ________ seen such a beautiful sunrise in my life.</span>
-                    <select data-answers='["never"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="ever">ever</option>
-                        <option value="never">never</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">15. She hasn't finished her final report ________.</span>
-                    <select data-answers='["yet"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="already">already</option>
-                        <option value="yet">yet</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">16. Don't worry, I have ________ paid the electricity bill.</span>
-                    <select data-answers='["already"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="already">already</option>
-                        <option value="yet">yet</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">17. We have known each other ________ we were kids.</span>
-                    <select data-answers='["since"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="since">since</option>
-                        <option value="for">for</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">18. He has played football ________ an hour.</span>
-                    <select data-answers='["for"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="since">since</option>
-                        <option value="for">for</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">19. Has the train ________ left the station?</span>
-                    <select data-answers='["already"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="already">already</option>
-                        <option value="yet">yet</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">20. No, I haven't received the results ________.</span>
-                    <select data-answers='["yet"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="already">already</option>
-                        <option value="yet">yet</option>
-                    </select>
-                </div>
+        <div class="main-content">
+            <!-- 5 TABS -->
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="tab1"><i class="fas fa-pen-to-square"></i> 1. Chia động từ</button>
+                <button class="tab-btn" data-tab="tab2"><i class="fas fa-compass"></i> 2. Dấu hiệu &amp; Đặc biệt</button>
+                <button class="tab-btn" data-tab="tab3"><i class="fas fa-question-circle"></i> 3. Viết câu &amp; Hỏi</button>
+                <button class="tab-btn" data-tab="tab4"><i class="fas fa-bug"></i> 4. Sửa lỗi sai</button>
+                <button class="tab-btn" data-tab="tab5"><i class="fas fa-table-list"></i> 5. Bất quy tắc V2/V3</button>
             </div>
-            <button class="check-btn">✨ Kiểm tra 4.2</button>
-            <div class="feedback-area"></div>
-        </div>
 
-        <!-- Dạng 3 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.3: Viết câu hỏi hoàn chỉnh sử dụng cấu trúc "How many / How multiple times"</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">21. (how many countries / you / visit) →</span> <input type="text" data-answers='["how many countries have you visited?"]'></div>
-                <div class="question-item"><span class="question-text">22. (how many letters / he / write / since morning) →</span> <input type="text" data-answers='["how many letters has he written since morning?"]'></div>
-                <div class="question-item"><span class="question-text">23. (how many times / she / see / that movie) →</span> <input type="text" data-answers='["how many times has she seen that movie?"]'></div>
-                <div class="question-item"><span class="question-text">24. (how many pages / you / read / of this book) →</span> <input type="text" data-answers='["how many pages have you read of this book?"]'></div>
-                <div class="question-item"><span class="question-text">25. (how many cups of coffee / you / drink / today) →</span> <input type="text" data-answers='["how many cups of coffee have you drunk today?"]'></div>
-                <div class="question-item"><span class="question-text">26. (how many exams / they / take / this week) →</span> <input type="text" data-answers='["how many exams have they taken this week?"]'></div>
-                <div class="question-item"><span class="question-text">27. (how many goals / Ronaldo / score / this season) →</span> <input type="text" data-answers='["how many goals has ronaldo scored this season?"]'></div>
-                <div class="question-item"><span class="question-text">28. (how many pictures / they / take / during the trip) →</span> <input type="text" data-answers='["how many pictures have they taken during the trip?"]'></div>
-                <div class="question-item"><span class="question-text">29. (how many mistakes / I / make / in the test) →</span> <input type="text" data-answers='["how many mistakes have i made in the test?"]'></div>
-                <div class="question-item"><span class="question-text">30. (how many text messages / she / send / you) →</span> <input type="text" data-answers='["how many text messages has she sent you?"]'></div>
+            <!-- TAB PANELS -->
+            <div id="tab1" class="tab-content active-tab"></div>
+            <div id="tab2" class="tab-content"></div>
+            <div id="tab3" class="tab-content"></div>
+            <div id="tab4" class="tab-content"></div>
+            <div id="tab5" class="tab-content"></div>
+
+            <div class="note">
+                💡 Hệ thống tự động bỏ qua chữ hoa/thường, dấu chấm/hỏi thừa ở cuối, khoảng trắng thừa và chấp nhận cả dạng rút gọn lẫn đầy đủ (ví dụ: <strong>haven't / have not</strong>, <strong>hasn't / has not</strong>, <strong>'ve / have</strong>, <strong>'s / has</strong>).
             </div>
-            <button class="check-btn">✨ Kiểm tra 4.3</button>
-            <div class="feedback-area"></div>
         </div>
     </div>
 
-    <!-- ==================== TAB 2: PRESENT PERFECT CONTINUOUS ==================== -->
-    <div id="pres-continuous" class="tab-content">
-        <!-- Dạng 1 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.4: Chia động từ ở thì Hiện tại hoàn thành tiếp diễn (have/has + been + V-ing)</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">1. She is exhausted because she (clean) ______________________ the house all morning.</span> <input type="text" data-answers='["has been cleaning"]'></div>
-                <div class="question-item"><span class="question-text">2. Why are your hands so dirty? – I (repair) ______________________ the car.</span> <input type="text" data-answers='["have been repairing"]'></div>
-                <div class="question-item"><span class="question-text">3. I'm really tired. I (work) ______________________ in the garden since morning.</span> <input type="text" data-answers='["have been working"]'></div>
-                <div class="question-item"><span class="question-text">4. He (read) ______________________ this book for weeks, it's very interesting.</span> <input type="text" data-answers='["has been reading"]'></div>
-                <div class="question-item"><span class="question-text">5. Jessica (play) ______________________ the piano since she was 5 years old.</span> <input type="text" data-answers='["has been playing"]'></div>
-                <div class="question-item"><span class="question-text">6. They are sweaty because they (run) ______________________ outside.</span> <input type="text" data-answers='["have been running"]'></div>
-                <div class="question-item"><span class="question-text">7. It (rain) ______________________ heavily for the last three hours.</span> <input type="text" data-answers='["has been raining"]'></div>
-                <div class="question-item"><span class="question-text">8. We (wait) ______________________ for the bus since 2 o'clock.</span> <input type="text" data-answers='["have been waiting"]'></div>
-                <div class="question-item"><span class="question-text">9. Why (you / cry) ______________________? Your eyes are so red!</span> <input type="text" data-answers='["have you been crying"]'></div>
-                <div class="question-item"><span class="question-text">10. Linda (learn) ______________________ English for five years.</span> <input type="text" data-answers='["has been learning"]'></div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.4</button>
-            <div class="feedback-area"></div>
-        </div>
-
-        <!-- Dạng 2 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.5: Viết câu hoàn chỉnh từ các từ gợi ý (Thì Hiện tại hoàn thành tiếp diễn)</div>
-            <div class="question-list">
-                
-                <div class="question-item">
-                    <span class="question-text">11. They / swim / in the pool / for an hour. →</span>
-                    <input type="text" data-answers='["they have been swimming in the pool for an hour"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">12. She / lie / on the sofa / since noon. →</span>
-                    <input type="text" data-answers='["she has been lying on the sofa since noon"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">13. My sister / make / a cake / for the party. →</span>
-                    <input type="text" data-answers='["my sister has been making a cake for the party"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">14. They / run / around the park. →</span>
-                    <input type="text" data-answers='["they have been running around the park"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">15. The chef / tie / the roast meat / carefully. →</span>
-                    <input type="text" data-answers='["the chef has been tying the roast meat carefully"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">16. We / travel / around Vietnam / for weeks. →</span>
-                    <input type="text" data-answers='["we have been travelling around vietnam for weeks","we have been traveling around vietnam for weeks"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">17. He / study / all night. →</span>
-                    <input type="text" data-answers='["he has been studying all night"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">18. The company / get / better results / recently. →</span>
-                    <input type="text" data-answers='["the company has been getting better results recently"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">19. Why / you / drive / so slowly? →</span>
-                    <input type="text" data-answers='["why have you been driving so slowly"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-                <div class="question-item">
-                    <span class="question-text">20. The baby / cry / for ten minutes. →</span>
-                    <input type="text" data-answers='["the baby has been crying for ten minutes"]' style="width: 100%; max-width: 500px;" placeholder="Viết lại câu hoàn chỉnh tại đây...">
-                </div>
-
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.5</button>
-            <div class="feedback-area"></div>
-        </div>
-
-        <!-- Dạng 3 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.6: Viết câu hỏi hoàn chỉnh dùng cấu trúc "How long" kéo dài</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">21. (how long / you / learn / Spanish) →</span> <input type="text" data-answers='["how long have you been learning spanish"]'></div>
-                <div class="question-item"><span class="question-text">22. (how long / it / rain / outside) →</span> <input type="text" data-answers='["how long has it been raining outside"]'></div>
-                <div class="question-item"><span class="question-text">23. (how long / they / wait / for the manager) →</span> <input type="text" data-answers='["how long have they been waiting for the manager"]'></div>
-                <div class="question-item"><span class="question-text">24. (how long / she / work / for this company) →</span> <input type="text" data-answers='["how long has she been working for this company"]'></div>
-                <div class="question-item"><span class="question-text">25. (how long / he / live / in this apartment) →</span> <input type="text" data-answers='["how long has he been living in this apartment"]'></div>
-                <div class="question-item"><span class="question-text">26. (how long / you / play / that video game) →</span> <input type="text" data-answers='["how long have you been playing that video game"]'></div>
-                <div class="question-item"><span class="question-text">27. (how long / the baby / sleep) →</span> <input type="text" data-answers='["how long has the baby been sleeping"]'></div>
-                <div class="question-item"><span class="question-text">28. (how long / we / plan / this holiday trip) →</span> <input type="text" data-answers='["how long have we been planning this holiday trip"]'></div>
-                <div class="question-item"><span class="question-text">29. (how long / Thomas / drive / down the highway) →</span> <input type="text" data-answers='["how long has thomas been driving down the highway"]'></div>
-                <div class="question-item"><span class="question-text">30. (how long / your friends / argue / about politics) →</span> <input type="text" data-answers='["how long have your friends been arguing about politics"]'></div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.6</button>
-            <div class="feedback-area"></div>
-        </div>
-    </div>
-
-    <!-- ==================== TAB 3: MIXED EXERCISES ==================== -->
-    <div id="pres-mixed" class="tab-content">
-        <!-- Dạng 1 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.7: Phân biệt nhanh - Lựa chọn đáp án đúng nhất (Trắc nghiệm tổng hợp)</div>
-            <div class="question-list">
-                <div class="question-item">
-                    <span class="question-text">1. The kitchen smells great! Mom ________ a delicious cake.</span>
-                    <select data-answers='["has baked"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="has baked">has baked</option>
-                        <option value="has been baking">has been baking</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">2. He ________ five letters since 9 o'clock.</span>
-                    <select data-answers='["has written"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="has written">has written</option>
-                        <option value="has been writing">has been writing</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">3. I am so tired because I ________ the house all morning.</span>
-                    <select data-answers='["have been cleaning"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="have cleaned">have cleaned</option>
-                        <option value="have been cleaning">have been cleaning</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">4. They ________ that romantic movie three times this month.</span>
-                    <select data-answers='["have watched"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="have watched">have watched</option>
-                        <option value="have been watching">have been watching</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">5. Oh no! I ________ my passport somewhere. I can't find it!</span>
-                    <select data-answers='["have lost"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="have lost">have lost</option>
-                        <option value="have been losing">have been losing</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">6. How long ________ you ________ Spanish?</span>
-                    <select data-answers='["have you been learning"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="have you learned">have you learned</option>
-                        <option value="have you been learning">have you been learning</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">7. She ________ him for more than a decade.</span>
-                    <select data-answers='["has known"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="has known">has known</option>
-                        <option value="has been knowing">has been knowing</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">8. Look at the window! Somebody ________ it.</span>
-                    <select data-answers='["has broken"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="has broken">has broken</option>
-                        <option value="has been breaking">has been breaking</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">9. You look very sweaty. ________ you ________?</span>
-                    <select data-answers='["have you been running"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="have you run">Have you run</option>
-                        <option value="have you been running">Have you been running</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">10. We ________ each other since our graduation ceremony in 2022.</span>
-                    <select data-answers='["haven&#39;t seen"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="haven&#39;t seen">haven't seen</option>
-                        <option value="haven&#39;t been seeing">haven't been seeing</option>
-                    </select>
-                </div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.7</button>
-            <div class="feedback-area"></div>
-        </div>
-
-        <!-- Dạng 2 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.8: Điền dạng đúng dứt điểm hoặc dở dang của động từ trong ngoặc</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">11. He (read) ______________________ this book for weeks, but he still (not / finish) ______________________ it. <span class="hint">(Gợi ý điền: V1, V2)</span></span> <input type="text" data-answers='["has been reading, hasn&#39;t finished"]' placeholder="V1, V2"></div>
-                <div class="question-item"><span class="question-text">12. I (try) ______________________ to call her all afternoon, but she (turn) ______________________ off her phone.</span> <input type="text" data-answers='["have been trying, has turned"]' placeholder="V1, V2"></div>
-                <div class="question-item"><span class="question-text">13. The ground is very wet. It (rain) ______________________ since morning.</span> <input type="text" data-answers='["has been raining"]'></div>
-                <div class="question-item"><span class="question-text">14. Someone (eat) ______________________ all my chocolates! The box is completely empty.</span> <input type="text" data-answers='["has eaten"]'></div>
-                <div class="question-item"><span class="question-text">15. Why are you so out of breath? ______________________ you ______________________ (run)?</span> <input type="text" data-answers='["have you been running"]'></div>
-                <div class="question-item"><span class="question-text">16. My brother (paint) ______________________ his bedroom since yesterday, but he (not / complete) ______________________ it yet.</span> <input type="text" data-answers='["has been painting, hasn&#39;t completed"]' placeholder="V1, V2"></div>
-                <div class="question-item"><span class="question-text">17. Mary (belong) ______________________ to this volunteer club for three years.</span> <input type="text" data-answers='["has belonged"]' placeholder="Lưu ý động từ trạng thái"></div>
-                <div class="question-item"><span class="question-text">18. I (clean) ______________________ the living room window, and it looks spotless now!</span> <input type="text" data-answers='["have cleaned"]'></div>
-                <div class="question-item"><span class="question-text">19. How many emails ______________________ you ______________________ (send) today?</span> <input type="text" data-answers='["have you sent"]'></div>
-                <div class="question-item"><span class="question-text">20. They (play) ______________________ computer games for four hours straight! Tell them to stop.</span> <input type="text" data-answers='["have been playing"]'></div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.8</button>
-            <div class="feedback-area"></div>
-        </div>
-
-        <!-- Dạng 3 -->
-        <div class="exercise">
-            <div class="ex-title">📝 Dạng 4.9: Sửa 1 lỗi sai ngữ pháp duy nhất trong câu</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">21. I have been knowing her for more than five years. → </span> <input type="text" data-answers='["have known"]'></div>
-                <div class="question-item"><span class="question-text">22. He has written five letters since three hours. → </span> <input type="text" data-answers='["for"]'></div>
-                <div class="question-item"><span class="question-text">23. She has been cleaning the house, so it is perfectly clean now. → </span> <input type="text" data-answers='["has cleaned"]'></div>
-                <div class="question-item"><span class="question-text">24. How long have you been visited this wonderful museum? → </span> <input type="text" data-answers='["visiting"]'></div>
-                <div class="question-item"><span class="question-text">25. They has been playing tennis since 3 o'clock. → </span> <input type="text" data-answers='["have been"]'></div>
-                <div class="question-item"><span class="question-text">26. I have already been finishing my project report. → </span> <input type="text" data-answers='["have already finished"]'></div>
-                <div class="question-item"><span class="question-text">27. It has been raining for since this morning. → </span> <input type="text" data-answers='["since"]'></div>
-                <div class="question-item"><span class="question-text">28. How many cups of coffee have you been drinking today? → </span> <input type="text" data-answers='["have you drunk"]'></div>
-                <div class="question-item"><span class="question-text">29. We haven't been seeing each other for ages. → </span> <input type="text" data-answers='["haven&#39;t seen"]'></div>
-                <div class="question-item"><span class="question-text">30. The chef has baked all afternoon, he looks so tired. → </span> <input type="text" data-answers='["has been baking"]'></div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.9</button>
-            <div class="feedback-area"></div>
-        </div>
-    </div>
-
-    <!-- ==================== TAB 4: IRREGULAR VERBS ==================== -->
-    <div id="irregular-verbs" class="tab-content">
-        <!-- Dạng 1 -->
-        <div class="exercise">
-            <div class="ex-title">🔤 Dạng 4.10: Điền dạng V2 (quá khứ) và V3 (phân từ II) của động từ bất quy tắc</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">1. go → V2: ______, V3: ______</span> <input type="text" data-answers='["went, gone"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">2. eat → V2: ______, V3: ______</span> <input type="text" data-answers='["ate, eaten"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">3. write → V2: ______, V3: ______</span> <input type="text" data-answers='["wrote, written"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">4. break → V2: ______, V3: ______</span> <input type="text" data-answers='["broke, broken"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">5. take → V2: ______, V3: ______</span> <input type="text" data-answers='["took, taken"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">6. see → V2: ______, V3: ______</span> <input type="text" data-answers='["saw, seen"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">7. lose → V2: ______, V3: ______</span> <input type="text" data-answers='["lost, lost"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">8. know → V2: ______, V3: ______</span> <input type="text" data-answers='["knew, known"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">9. drink → V2: ______, V3: ______</span> <input type="text" data-answers='["drank, drunk"]' placeholder="V2, V3"></div>
-                <div class="question-item"><span class="question-text">10. drive → V2: ______, V3: ______</span> <input type="text" data-answers='["drove, driven"]' placeholder="V2, V3"></div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.10</button>
-            <div class="feedback-area"></div>
-        </div>
-
-        <!-- Dạng 2 -->
-        <div class="exercise">
-            <div class="ex-title">🔤 Dạng 4.11: Chọn V3 (phân từ II) đúng để hoàn thành câu hiện tại hoàn thành</div>
-            <div class="question-list">
-                <div class="question-item">
-                    <span class="question-text">11. They have ______ (sing) that song many times.</span>
-                    <select data-answers='["sung"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="sang">sang</option>
-                        <option value="sung">sung</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">12. She has ______ (write) three letters this week.</span>
-                    <select data-answers='["written"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="wrote">wrote</option>
-                        <option value="written">written</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">13. I have ______ (swim) in this lake before.</span>
-                    <select data-answers='["swum"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="swam">swam</option>
-                        <option value="swum">swum</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">14. He has ______ (ride) his bike to school.</span>
-                    <select data-answers='["ridden"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="rode">rode</option>
-                        <option value="ridden">ridden</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">15. We have ______ (speak) to the manager.</span>
-                    <select data-answers='["spoken"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="spoke">spoke</option>
-                        <option value="spoken">spoken</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">16. They have ______ (pay) for the meal already.</span>
-                    <select data-answers='["paid"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="paid">paid</option>
-                        <option value="payed">payed</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">17. The sun has ______ (rise) over the mountains.</span>
-                    <select data-answers='["risen"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="rose">rose</option>
-                        <option value="risen">risen</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">18. She has ______ (wear) that dress twice.</span>
-                    <select data-answers='["worn"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="wore">wore</option>
-                        <option value="worn">worn</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">19. We have ______ (choose) the best candidate.</span>
-                    <select data-answers='["chosen"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="chose">chose</option>
-                        <option value="chosen">chosen</option>
-                    </select>
-                </div>
-                <div class="question-item">
-                    <span class="question-text">20. I have ______ (meet) her twice this week.</span>
-                    <select data-answers='["met"]'>
-                        <option value="">-- Chọn đáp án --</option>
-                        <option value="met">met</option>
-                        <option value="meeted">meeted</option>
-                    </select>
-                </div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.11</button>
-            <div class="feedback-area"></div>
-        </div>
-
-        <!-- Dạng 3 -->
-        <div class="exercise">
-            <div class="ex-title">🔤 Dạng 4.12: Viết câu hoàn chỉnh với động từ bất quy tắc (thì hiện tại hoàn thành)</div>
-            <div class="question-list">
-                <div class="question-item">
-                    <span class="question-text">21. (She / forget / her password) →</span>
-                    <input type="text" data-answers='["she has forgotten her password"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">22. (They / give / a presentation) →</span>
-                    <input type="text" data-answers='["they have given a presentation"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">23. (He / win / a competition) →</span>
-                    <input type="text" data-answers='["he has won a competition"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">24. (I / not / find / my wallet) →</span>
-                    <input type="text" data-answers='["i have not found my wallet","i haven&#39;t found my wallet"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">25. (She / make / a delicious cake) →</span>
-                    <input type="text" data-answers='["she has made a delicious cake"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">26. (You / see / that movie) →</span>
-                    <input type="text" data-answers='["you have seen that movie"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">27. (We / not / hear / the news) →</span>
-                    <input type="text" data-answers='["we have not heard the news","we haven&#39;t heard the news"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">28. (He / become / a doctor) →</span>
-                    <input type="text" data-answers='["he has become a doctor"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">29. (They / build / many schools) →</span>
-                    <input type="text" data-answers='["they have built many schools"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-                <div class="question-item">
-                    <span class="question-text">30. (She / take / the bus to work) →</span>
-                    <input type="text" data-answers='["she has taken the bus to work"]' style="width: 100%; max-width: 500px;" placeholder="Viết câu hoàn chỉnh...">
-                </div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.12</button>
-            <div class="feedback-area"></div>
-        </div>
-
-        <!-- Dạng 4 -->
-        <div class="exercise">
-            <div class="ex-title">🔤 Dạng 4.13: Tìm và sửa 1 lỗi sai về động từ bất quy tắc trong câu</div>
-            <div class="question-list">
-                <div class="question-item"><span class="question-text">31. She has wrote three chapters of her novel. → </span> <input type="text" data-answers='["written"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">32. They have catched the last train. → </span> <input type="text" data-answers='["caught"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">33. He has teached English for 10 years. → </span> <input type="text" data-answers='["taught"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">34. I have never drank such delicious coffee. → </span> <input type="text" data-answers='["drunk"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">35. She has chose the red dress. → </span> <input type="text" data-answers='["chosen"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">36. We have flew to Paris twice. → </span> <input type="text" data-answers='["flown"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">37. He has broke his phone screen. → </span> <input type="text" data-answers='["broken"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">38. They have spoke to the manager. → </span> <input type="text" data-answers='["spoken"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">39. I have took many photos. → </span> <input type="text" data-answers='["taken"]' placeholder="Sửa lỗi..."></div>
-                <div class="question-item"><span class="question-text">40. She has wore that dress before. → </span> <input type="text" data-answers='["worn"]' placeholder="Sửa lỗi..."></div>
-            </div>
-            <button class="check-btn">✨ Kiểm tra 4.13</button>
-            <div class="feedback-area"></div>
-        </div>
-    </div>
-
-    <div class="note">✨ Học vui cùng ngữ pháp - Lớp Tiếng Anh cô Nhi ✨</div>
-</div>
+    <footer>✨ Lớp Tiếng Anh cô Quỳnh Nhi ✨</footer>
 
 <script>
-    (function() {
-        // Hàm chuẩn hóa chuỗi để so sánh
-        function normalize(str) {
-            return str.trim()
-                .toLowerCase()
-                .replace(/\s+/g, ' ')
-                .replace(/[.,!?;:]+$/, '')
-                .trim();
-        }
+(function() {
+    // =========================================================================
+    // 1. DỮ LIỆU BÀI TẬP CHO 5 TAB (KHÔNG DÙNG TRẮC NGHIỆM / SELECT)
+    // =========================================================================
+    const TABS_DATA = {
+        tab1: {
+            title: "📝 Tab 1: Chia động từ (Simple vs Continuous)",
+            desc: "Điền dạng đúng của động từ trong ngoặc: <strong>Present Perfect Simple</strong> (kết quả, số lần, động từ trạng thái: <em>know, belong, want, lose, break, finish</em>) hoặc <strong>Present Perfect Continuous</strong> (quá trình, dấu hiệu hiện tại: <em>cleaning, repairing, running, raining, reading, waiting</em>).",
+            type: "input",
+            questions: [
+                {
+                    prompt: "I ____ (finish) my homework, so now I can go out with my friends.",
+                    tag: "Kết quả",
+                    placeholder: "Nhập động từ...",
+                    answers: ["have finished", "'ve finished", "i've finished"],
+                    displayAnswer: "have finished ('ve finished)",
+                    explanation: "Nhấn mạnh kết quả đã hoàn thành để lại hệ quả ở hiện tại (giờ có thể đi chơi) → HTHT đơn."
+                },
+                {
+                    prompt: "Tom can't find his key. He ____ (lose) his key.",
+                    tag: "Kết quả",
+                    placeholder: "Nhập động từ...",
+                    answers: ["has lost", "'s lost"],
+                    displayAnswer: "has lost ('s lost)",
+                    explanation: "Mất chìa khóa trong quá khứ dẫn đến hiện tại không tìm thấy → HTHT đơn."
+                },
+                {
+                    prompt: "Look at the window! Somebody ____ (break) it.",
+                    tag: "Kết quả",
+                    placeholder: "Nhập động từ...",
+                    answers: ["has broken", "'s broken"],
+                    displayAnswer: "has broken ('s broken)",
+                    explanation: "Sự việc vừa xảy ra để lại kết quả rõ ràng ở hiện tại (cửa sổ vỡ) → HTHT đơn."
+                },
+                {
+                    prompt: "She ____ (know) him for more than ten years.",
+                    tag: "Stative Verb",
+                    placeholder: "Nhập động từ...",
+                    answers: ["has known", "'s known"],
+                    displayAnswer: "has known ('s known)",
+                    explanation: "'know' là động từ trạng thái (stative verb) nên KHÔNG dùng ở thì tiếp diễn."
+                },
+                {
+                    prompt: "Mary ____ (belong) to this volunteer club since 2021.",
+                    tag: "Stative Verb",
+                    placeholder: "Nhập động từ...",
+                    answers: ["has belonged", "'s belonged"],
+                    displayAnswer: "has belonged ('s belonged)",
+                    explanation: "'belong' là động từ trạng thái → luôn dùng HTHT đơn, không dùng been belonging."
+                },
+                {
+                    prompt: "I ____ (want) to visit Japan for years, and finally I'm going next month!",
+                    tag: "Stative Verb",
+                    placeholder: "Nhập động từ...",
+                    answers: ["have wanted", "'ve wanted"],
+                    displayAnswer: "have wanted ('ve wanted)",
+                    explanation: "'want' là động từ trạng thái → không chia tiếp diễn."
+                },
+                {
+                    prompt: "She is exhausted because she ____ (clean) the house all morning.",
+                    tag: "Quá trình",
+                    placeholder: "Nhập động từ...",
+                    answers: ["has been cleaning", "'s been cleaning"],
+                    displayAnswer: "has been cleaning",
+                    explanation: "Nhấn mạnh quá trình kéo dài ('all morning') gây ra dấu hiệu mệt mỏi hiện tại → HTHT tiếp diễn."
+                },
+                {
+                    prompt: "Why are your hands so dirty? – I ____ (repair) the bike.",
+                    tag: "Dấu hiệu hiện tại",
+                    placeholder: "Nhập động từ...",
+                    answers: ["have been repairing", "'ve been repairing"],
+                    displayAnswer: "have been repairing",
+                    explanation: "Tay còn bẩn là bằng chứng của quá trình sửa xe vừa mới làm → HTHT tiếp diễn."
+                },
+                {
+                    prompt: "You are completely out of breath! ____ (you / run)?",
+                    tag: "Dấu hiệu hiện tại",
+                    placeholder: "Nhập cụm từ...",
+                    answers: ["have you been running"],
+                    displayAnswer: "Have you been running",
+                    explanation: "Dấu hiệu thở dốc ở hiện tại do hành động chạy vừa kết thúc → HTHT tiếp diễn."
+                },
+                {
+                    prompt: "The ground is very wet. It ____ (rain) heavily since morning.",
+                    tag: "Quá trình",
+                    placeholder: "Nhập động từ...",
+                    answers: ["has been raining", "'s been raining"],
+                    displayAnswer: "has been raining",
+                    explanation: "Mặt đất ướt + 'since morning' nhấn mạnh quá trình mưa kéo dài → HTHT tiếp diễn."
+                },
+                {
+                    prompt: "He ____ (read) this book for weeks, but he hasn't finished it yet.",
+                    tag: "Chưa kết thúc",
+                    placeholder: "Nhập động từ...",
+                    answers: ["has been reading", "'s been reading"],
+                    displayAnswer: "has been reading",
+                    explanation: "Hành động đọc kéo dài nhiều tuần và chưa xong → HTHT tiếp diễn."
+                },
+                {
+                    prompt: "We ____ (wait) for the bus for over 40 minutes!",
+                    tag: "Quá trình",
+                    placeholder: "Nhập động từ...",
+                    answers: ["have been waiting", "'ve been waiting"],
+                    displayAnswer: "have been waiting",
+                    explanation: "Nhấn mạnh độ dài thời gian chờ đợi liên tục đến hiện tại → HTHT tiếp diễn."
+                }
+            ]
+        },
 
-        // Kiểm tra đáp án
-        function isAnswerValid(userInput, acceptedAnswers) {
-            const normalizedUser = normalize(userInput);
-            return acceptedAnswers.some(accepted => {
-                const normalizedAccepted = normalize(accepted);
-                return normalizedUser === normalizedAccepted;
-            });
-        }
+        tab2: {
+            title: "🧭 Tab 2: Dấu hiệu & Cấu trúc đặc biệt",
+            desc: "Điền chính xác <strong>for / since / already / yet / ever / never / gone to / been to</strong>, hoặc hoàn thành cấu trúc <strong>It's + time + since + S + V2/ed</strong> và <strong>It's the first time + S + have/has + V3</strong>.",
+            type: "input",
+            questions: [
+                {
+                    prompt: "I have lived in Da Nang ____ 2020.",
+                    tag: "for / since",
+                    placeholder: "for hoặc since",
+                    answers: ["since"],
+                    displayAnswer: "since",
+                    explanation: "'2020' là mốc thời gian cụ thể → dùng 'since'."
+                },
+                {
+                    prompt: "They have been married ____ fifteen years.",
+                    tag: "for / since",
+                    placeholder: "for hoặc since",
+                    answers: ["for"],
+                    displayAnswer: "for",
+                    explanation: "'fifteen years' là khoảng thời gian → dùng 'for'."
+                },
+                {
+                    prompt: "Don't worry, I have ____ paid the electricity bill.",
+                    tag: "already / yet",
+                    placeholder: "already hoặc yet",
+                    answers: ["already"],
+                    displayAnswer: "already",
+                    explanation: "'already' (đã rồi) dùng trong câu khẳng định, đứng giữa 'have' và 'V3'."
+                },
+                {
+                    prompt: "She hasn't finished her final report ____.",
+                    tag: "already / yet",
+                    placeholder: "already hoặc yet",
+                    answers: ["yet"],
+                    displayAnswer: "yet",
+                    explanation: "'yet' (chưa) dùng ở cuối câu phủ định và câu nghi vấn trong HTHT."
+                },
+                {
+                    prompt: "Have you ____ visited Paris?",
+                    tag: "ever / never",
+                    placeholder: "ever hoặc never",
+                    answers: ["ever"],
+                    displayAnswer: "ever",
+                    explanation: "'ever' (từng) dùng trong câu hỏi về kinh nghiệm/trải nghiệm."
+                },
+                {
+                    prompt: "I have ____ seen such a beautiful sunrise in my life.",
+                    tag: "ever / never",
+                    placeholder: "ever hoặc never",
+                    answers: ["never"],
+                    displayAnswer: "never",
+                    explanation: "'never' (chưa bao giờ) mang nghĩa phủ định, đi với động từ khẳng định 'have seen'."
+                },
+                {
+                    prompt: "James is on holiday now. He has ____ Italy.",
+                    tag: "gone to / been to",
+                    placeholder: "gone to hoặc been to",
+                    answers: ["gone to"],
+                    displayAnswer: "gone to",
+                    explanation: "'has gone to' = đã đi đến và hiện vẫn đang ở đó/chưa về."
+                },
+                {
+                    prompt: "Amy is back home now. She has ____ Italy.",
+                    tag: "gone to / been to",
+                    placeholder: "gone to hoặc been to",
+                    answers: ["been to"],
+                    displayAnswer: "been to",
+                    explanation: "'has been to' = đã từng đến và đã quay trở về."
+                },
+                {
+                    prompt: "It's two years since I last ____ (see) Joe.",
+                    tag: "It's + time + since",
+                    placeholder: "Chia động từ (see)...",
+                    answers: ["saw"],
+                    displayAnswer: "saw",
+                    explanation: "Cấu trúc đặc biệt: It's + [khoảng thời gian] + since + S + V2/ed → 'saw'."
+                },
+                {
+                    prompt: "It's the first time he ____ (drive) a car.",
+                    tag: "It's the first time",
+                    placeholder: "Chia động từ (drive)...",
+                    answers: ["has driven", "'s driven"],
+                    displayAnswer: "has driven ('s driven)",
+                    explanation: "Cấu trúc đặc biệt: It's the first time + S + have/has + V3 → 'has driven'."
+                }
+            ]
+        },
 
-        // Xử lý click nút kiểm tra
-        const checkBtns = document.querySelectorAll('.check-btn');
-        checkBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const exercise = this.closest('.exercise');
-                const inputs = exercise.querySelectorAll('.question-item input, .question-item select');
-                const feedback = exercise.querySelector('.feedback-area');
-                
-                let total = 0;
-                let correct = 0;
-                
-                inputs.forEach(input => {
-                    total++;
-                    const accepted = JSON.parse(input.getAttribute('data-answers') || '[]');
-                    const userValue = input.value;
-                    
-                    // Xóa class cũ
-                    input.classList.remove('correct', 'wrong');
-                    
-                    if (userValue.trim() === '') {
-                        // Bỏ qua ô trống
-                        return;
-                    }
-                    
-                    if (isAnswerValid(userValue, accepted)) {
-                        correct++;
-                        input.classList.add('correct');
-                    } else {
-                        input.classList.add('wrong');
-                    }
-                });
-                
-                // Hiển thị kết quả
-                if (correct === total && total > 0) {
-                    feedback.innerHTML = `<span class="result-badge correct-badge">✅ Tuyệt vời! Bạn đã làm đúng cả ${total} câu!</span>`;
+        tab3: {
+            title: "✍️ Tab 3: Viết lại câu & Đặt câu hỏi",
+            desc: "Đặt câu hỏi <strong>How long...?</strong> với HTHT tiếp diễn, <strong>How many / How many times...?</strong> với HTHT đơn, hoặc viết câu hoàn chỉnh từ các từ gợi ý.",
+            type: "full",
+            questions: [
+                {
+                    prompt: "(how long / you / learn / Spanish)",
+                    tag: "Câu hỏi How long",
+                    placeholder: "Viết câu hỏi hoàn chỉnh...",
+                    answers: ["how long have you been learning spanish"],
+                    displayAnswer: "How long have you been learning Spanish?",
+                    explanation: "Hỏi độ dài quá trình với HTHT tiếp diễn: How long + have/has + S + been + V-ing?"
+                },
+                {
+                    prompt: "(how long / it / rain / outside)",
+                    tag: "Câu hỏi How long",
+                    placeholder: "Viết câu hỏi hoàn chỉnh...",
+                    answers: ["how long has it been raining outside"],
+                    displayAnswer: "How long has it been raining outside?",
+                    explanation: "Chủ ngữ 'it' số ít → dùng 'has it been raining'."
+                },
+                {
+                    prompt: "(how long / she / work / for this company)",
+                    tag: "Câu hỏi How long",
+                    placeholder: "Viết câu hỏi hoàn chỉnh...",
+                    answers: ["how long has she been working for this company"],
+                    displayAnswer: "How long has she been working for this company?",
+                    explanation: "HTHT tiếp diễn nhấn mạnh quá trình làm việc kéo dài đến nay."
+                },
+                {
+                    prompt: "(how many pages / you / read / of this book)",
+                    tag: "Câu hỏi How many",
+                    placeholder: "Viết câu hỏi hoàn chỉnh...",
+                    answers: ["how many pages have you read of this book"],
+                    displayAnswer: "How many pages have you read of this book?",
+                    explanation: "Hỏi số lượng kết quả hoàn thành ('how many pages') → dùng HTHT đơn: have you read."
+                },
+                {
+                    prompt: "(how many times / she / see / that movie)",
+                    tag: "Câu hỏi How many times",
+                    placeholder: "Viết câu hỏi hoàn chỉnh...",
+                    answers: ["how many times has she seen that movie"],
+                    displayAnswer: "How many times has she seen that movie?",
+                    explanation: "Hỏi số lần ('how many times') → dùng HTHT đơn: has she seen."
+                },
+                {
+                    prompt: "(how many letters / he / write / since morning)",
+                    tag: "Câu hỏi How many",
+                    placeholder: "Viết câu hỏi hoàn chỉnh...",
+                    answers: ["how many letters has he written since morning"],
+                    displayAnswer: "How many letters has he written since morning?",
+                    explanation: "Hỏi số lượng thư đã viết xong → HTHT đơn ('has he written')."
+                },
+                {
+                    prompt: "They / swim / in the pool / for an hour.",
+                    tag: "Viết câu HTHTTD",
+                    placeholder: "Viết câu hoàn chỉnh...",
+                    answers: ["they have been swimming in the pool for an hour", "they've been swimming in the pool for an hour"],
+                    displayAnswer: "They have been swimming in the pool for an hour.",
+                    explanation: "'swim' gấp đôi phụ âm 'm' trước -ing: swimming."
+                },
+                {
+                    prompt: "She / lie / on the sofa / since noon.",
+                    tag: "Viết câu HTHTTD",
+                    placeholder: "Viết câu hoàn chỉnh...",
+                    answers: ["she has been lying on the sofa since noon", "she's been lying on the sofa since noon"],
+                    displayAnswer: "She has been lying on the sofa since noon.",
+                    explanation: "'lie' đổi '-ie' thành '-y' trước khi thêm -ing: lying."
+                },
+                {
+                    prompt: "She / forget / her password.",
+                    tag: "Viết câu HTHTĐ",
+                    placeholder: "Viết câu hoàn chỉnh...",
+                    answers: ["she has forgotten her password", "she's forgotten her password"],
+                    displayAnswer: "She has forgotten her password.",
+                    explanation: "V3 của 'forget' là 'forgotten'."
+                },
+                {
+                    prompt: "We / not / hear / the news.",
+                    tag: "Viết câu HTHTĐ",
+                    placeholder: "Viết câu hoàn chỉnh...",
+                    answers: ["we have not heard the news", "we haven't heard the news"],
+                    displayAnswer: "We haven't heard the news.",
+                    explanation: "Phủ định HTHT đơn với 'we': haven't / have not + V3 ('heard')."
+                }
+            ]
+        },
+
+        tab4: {
+            title: "🛠️ Tab 4: Tìm & Sửa lỗi sai",
+            desc: "Mỗi câu có 1 lỗi sai ngữ pháp (gạch chân đỏ) về <strong>HTHT/HTHTTD, gone/been, for/since, stative verbs</strong> hoặc <strong>động từ bất quy tắc</strong>. Hãy gõ từ/cụm từ sửa đúng (hoặc viết lại cả câu đúng).",
+            type: "full",
+            questions: [
+                {
+                    prompt: "I <span class='error-word'>have been knowing</span> her for more than five years.",
+                    hint: "Gợi ý: 'know' là động từ trạng thái (stative verb).",
+                    placeholder: "Gõ cụm từ đúng để sửa...",
+                    answers: ["have known", "'ve known", "i have known her for more than five years", "i've known her for more than five years"],
+                    displayAnswer: "have known",
+                    explanation: "Không dùng tiếp diễn với 'know' → sửa thành 'have known'."
+                },
+                {
+                    prompt: "He has written five letters <span class='error-word'>since</span> three hours.",
+                    hint: "Gợi ý: 'three hours' là khoảng thời gian.",
+                    placeholder: "Gõ từ đúng để sửa...",
+                    answers: ["for", "he has written five letters for three hours"],
+                    displayAnswer: "for",
+                    explanation: "'three hours' là khoảng thời gian nên dùng 'for', không dùng 'since'."
+                },
+                {
+                    prompt: "She <span class='error-word'>has been cleaning</span> the house, so it is perfectly clean now.",
+                    hint: "Gợi ý: Nhấn mạnh kết quả đã hoàn tất (sạch bóng).",
+                    placeholder: "Gõ cụm từ đúng để sửa...",
+                    answers: ["has cleaned", "'s cleaned", "she has cleaned the house so it is perfectly clean now", "she's cleaned the house so it is perfectly clean now"],
+                    displayAnswer: "has cleaned",
+                    explanation: "Kết quả đã hoàn thành rõ ràng ('perfectly clean now') → dùng HTHT đơn 'has cleaned'."
+                },
+                {
+                    prompt: "They <span class='error-word'>has been playing</span> tennis since 3 o'clock.",
+                    hint: "Gợi ý: Chủ ngữ 'They' số nhiều.",
+                    placeholder: "Gõ cụm từ đúng để sửa...",
+                    answers: ["have been playing", "have been", "'ve been playing", "they have been playing tennis since 3 o'clock"],
+                    displayAnswer: "have been playing",
+                    explanation: "Chủ ngữ 'They' đi với trợ động từ 'have', không dùng 'has'."
+                },
+                {
+                    prompt: "How many cups of coffee <span class='error-word'>have you been drinking</span> today?",
+                    hint: "Gợi ý: 'How many' hỏi số lượng đã hoàn thành.",
+                    placeholder: "Gõ cụm từ đúng để sửa...",
+                    answers: ["have you drunk", "how many cups of coffee have you drunk today"],
+                    displayAnswer: "have you drunk",
+                    explanation: "Câu hỏi số lượng 'How many' dùng HTHT đơn: 'have you drunk' (V3 của drink)."
+                },
+                {
+                    prompt: "It has been raining <span class='error-word'>for since</span> this morning.",
+                    hint: "Gợi ý: Thừa giới từ, 'this morning' là mốc thời gian.",
+                    placeholder: "Gõ từ đúng để sửa...",
+                    answers: ["since", "it has been raining since this morning"],
+                    displayAnswer: "since",
+                    explanation: "Không dùng cả 'for' và 'since' cùng lúc. 'this morning' là mốc thời gian → chỉ dùng 'since'."
+                },
+                {
+                    prompt: "Amy is back home now. She <span class='error-word'>has gone</span> to Italy.",
+                    hint: "Gợi ý: Amy đã quay trở về nhà rồi.",
+                    placeholder: "Gõ cụm từ đúng để sửa...",
+                    answers: ["has been", "'s been", "amy is back home now she has been to italy", "she has been to italy"],
+                    displayAnswer: "has been",
+                    explanation: "Đã từng đến và đã trở về → dùng 'has been to', không dùng 'has gone to'."
+                },
+                {
+                    prompt: "She has <span class='error-word'>wrote</span> three chapters of her novel.",
+                    hint: "Gợi ý: Cần dùng dạng V3 của 'write'.",
+                    placeholder: "Gõ từ đúng để sửa...",
+                    answers: ["written", "has written", "she has written three chapters of her novel"],
+                    displayAnswer: "written",
+                    explanation: "Sau 'has' phải dùng V3 (phân từ II) của 'write' là 'written', không dùng V2 'wrote'."
+                },
+                {
+                    prompt: "I have never <span class='error-word'>drank</span> such delicious coffee.",
+                    hint: "Gợi ý: Cần dùng dạng V3 của 'drink'.",
+                    placeholder: "Gõ từ đúng để sửa...",
+                    answers: ["drunk", "i have never drunk such delicious coffee"],
+                    displayAnswer: "drunk",
+                    explanation: "V3 của 'drink' là 'drunk' (V2 là 'drank')."
+                },
+                {
+                    prompt: "He has <span class='error-word'>teached</span> English for 10 years.",
+                    hint: "Gợi ý: 'teach' là động từ bất quy tắc.",
+                    placeholder: "Gõ từ đúng để sửa...",
+                    answers: ["taught", "has taught", "he has taught english for 10 years"],
+                    displayAnswer: "taught",
+                    explanation: "'teach' là động từ bất quy tắc: V2 và V3 đều là 'taught'."
+                }
+            ]
+        },
+
+        tab5: {
+            title: "📚 Tab 5: Động từ bất quy tắc (V2 / V3)",
+            desc: "Gõ chính xác dạng <strong>V2 (quá khứ đơn)</strong> và <strong>V3 (quá khứ phân từ)</strong> cho các động từ bất quy tắc phổ biến trong bài lý thuyết Bài 4.",
+            type: "pair",
+            questions: [
+                { v1: "go", meaning: "đi", v2: ["went"], v3: ["gone"], explanation: "go – went – gone" },
+                { v1: "eat", meaning: "ăn", v2: ["ate"], v3: ["eaten"], explanation: "eat – ate – eaten" },
+                { v1: "write", meaning: "viết", v2: ["wrote"], v3: ["written"], explanation: "write – wrote – written" },
+                { v1: "break", meaning: "phá vỡ, làm hỏng", v2: ["broke"], v3: ["broken"], explanation: "break – broke – broken" },
+                { v1: "take", meaning: "lấy, mang", v2: ["took"], v3: ["taken"], explanation: "take – took – taken" },
+                { v1: "see", meaning: "thấy, xem", v2: ["saw"], v3: ["seen"], explanation: "see – saw – seen" },
+                { v1: "lose", meaning: "mất, thua", v2: ["lost"], v3: ["lost"], explanation: "lose – lost – lost" },
+                { v1: "know", meaning: "biết", v2: ["knew"], v3: ["known"], explanation: "know – knew – known" },
+                { v1: "drink", meaning: "uống", v2: ["drank"], v3: ["drunk"], explanation: "drink – drank – drunk" },
+                { v1: "drive", meaning: "lái xe", v2: ["drove"], v3: ["driven"], explanation: "drive – drove – driven" },
+                { v1: "choose", meaning: "chọn lựa", v2: ["chose"], v3: ["chosen"], explanation: "choose – chose – chosen" },
+                { v1: "forget", meaning: "quên", v2: ["forgot"], v3: ["forgotten"], explanation: "forget – forgot – forgotten" }
+            ]
+        }
+    };
+
+    // =========================================================================
+    // 2. HÀM CHUẨN HÓA ĐÁP ÁN THÔNG MINH
+    // =========================================================================
+    function normalizeText(str) {
+        return String(str || "")
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .trim()
+            .replace(/[.!?,;:]+$/g, "")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function expandContractions(str) {
+        return str
+            .replace(/\bhaven't\b/g, "have not")
+            .replace(/\bhasn't\b/g, "has not")
+            .replace(/\bi've\b/g, "i have")
+            .replace(/\byou've\b/g, "you have")
+            .replace(/\bwe've\b/g, "we have")
+            .replace(/\bthey've\b/g, "they have")
+            .replace(/\bhe's\b/g, "he has")
+            .replace(/\bshe's\b/g, "she has")
+            .replace(/\bit's\b/g, "it has");
+    }
+
+    function isAnswerMatch(userInput, acceptedAnswers) {
+        const normUser = normalizeText(userInput);
+        if (!normUser) return false;
+        const expandedUser = expandContractions(normUser);
+        return acceptedAnswers.some(ans => {
+            const normAns = normalizeText(ans);
+            const expandedAns = expandContractions(normAns);
+            return normUser === normAns || expandedUser === expandedAns;
+        });
+    }
+
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // Lưu thứ tự câu hỏi riêng cho từng tab
+    const tabState = {};
+    Object.keys(TABS_DATA).forEach(tabId => {
+        tabState[tabId] = TABS_DATA[tabId].questions.map((_, idx) => idx);
+    });
+
+    // =========================================================================
+    // 3. RENDER TỪNG TAB
+    // =========================================================================
+    function renderTab(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const order = tabState[tabId];
+
+        let questionsHtml = "";
+        order.forEach((origIdx, displayIdx) => {
+            const q = data.questions[origIdx];
+            const num = displayIdx + 1;
+
+            if (data.type === "input") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-top">
+                            <div class="q-label">
+                                <span class="q-num">${num}</span>
+                                ${q.prompt}
+                                ${q.tag ? `<span class="tag-badge">${q.tag}</span>` : ""}
+                            </div>
+                            <input type="text" class="answer-input" placeholder="${q.placeholder}" autocomplete="off">
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            } else if (data.type === "full") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-label">
+                            <span class="q-num">${num}</span>
+                            ${q.prompt}
+                            ${q.tag ? `<span class="tag-badge">${q.tag}</span>` : ""}
+                        </div>
+                        ${q.hint ? `<div class="q-hint">💡 ${q.hint}</div>` : ""}
+                        <input type="text" class="answer-input full-width" placeholder="${q.placeholder}" autocomplete="off">
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            } else if (data.type === "pair") {
+                questionsHtml += `
+                    <div class="question-item" data-orig-idx="${origIdx}">
+                        <div class="q-top">
+                            <div class="q-label">
+                                <span class="q-num">${num}</span>
+                                <strong>${q.v1}</strong>
+                                <span class="tag-badge">${q.meaning}</span>
+                            </div>
+                            <div class="pair-inputs">
+                                <label class="pair-field">V2:
+                                    <input type="text" class="answer-input input-v2" placeholder="V2..." autocomplete="off">
+                                </label>
+                                <label class="pair-field">V3:
+                                    <input type="text" class="answer-input input-v3" placeholder="V3..." autocomplete="off">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="q-feedback"></div>
+                    </div>
+                `;
+            }
+        });
+
+        container.innerHTML = `
+            <div class="exercise-card">
+                <div class="ex-header">
+                    <div class="ex-title">${data.title}</div>
+                    <span class="ex-count">Tổng: ${data.questions.length} câu</span>
+                </div>
+                <div class="ex-desc">${data.desc}</div>
+                <div class="questions-list">
+                    ${questionsHtml}
+                </div>
+                <div class="tab-actions">
+                    <button type="button" class="btn btn-check" onclick="checkTab('${tabId}')">
+                        <i class="fas fa-check-circle"></i> Kiểm tra đáp án
+                    </button>
+                    <button type="button" class="btn btn-reset" onclick="resetTab('${tabId}')">
+                        <i class="fas fa-rotate-left"></i> Làm lại
+                    </button>
+                    <button type="button" class="btn btn-shuffle" onclick="shuffleTab('${tabId}')">
+                        <i class="fas fa-shuffle"></i> Xáo trộn
+                    </button>
+                </div>
+                <div class="score-banner" id="score-${tabId}"></div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // 4. KIỂM TRA, LÀM LẠI, XÁO TRỘN (ĐỘC LẬP TỪNG TAB)
+    // =========================================================================
+    window.checkTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        const data = TABS_DATA[tabId];
+        const items = container.querySelectorAll(".question-item");
+        let correctCount = 0;
+        const total = items.length;
+
+        items.forEach(item => {
+            const origIdx = Number(item.getAttribute("data-orig-idx"));
+            const q = data.questions[origIdx];
+            const feedback = item.querySelector(".q-feedback");
+
+            item.classList.remove("is-correct", "is-wrong");
+            feedback.classList.remove("show", "correct", "wrong");
+
+            if (data.type === "pair") {
+                const v2Val = item.querySelector(".input-v2").value;
+                const v3Val = item.querySelector(".input-v3").value;
+                const okV2 = isAnswerMatch(v2Val, q.v2);
+                const okV3 = isAnswerMatch(v3Val, q.v3);
+                if (okV2 && okV3) {
+                    correctCount++;
+                    item.classList.add("is-correct");
+                    feedback.classList.add("show", "correct");
+                    feedback.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
                 } else {
-                    feedback.innerHTML = `<span class="result-badge wrong-badge">⚠️ Bạn đã làm đúng ${correct}/${total} câu. Hãy kiểm tra lại những ô màu đỏ nhé!</span>`;
+                    item.classList.add("is-wrong");
+                    feedback.classList.add("show", "wrong");
+                    feedback.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án đúng: <strong>${q.explanation}</strong>`;
                 }
-            });
+            } else {
+                const inputEl = item.querySelector("input");
+                if (isAnswerMatch(inputEl.value, q.answers)) {
+                    correctCount++;
+                    item.classList.add("is-correct");
+                    feedback.classList.add("show", "correct");
+                    feedback.innerHTML = `✅ <strong>Chính xác!</strong> ${q.explanation}`;
+                } else {
+                    item.classList.add("is-wrong");
+                    feedback.classList.add("show", "wrong");
+                    feedback.innerHTML = `❌ <strong>Chưa đúng.</strong> Đáp án đúng: <strong>${q.displayAnswer}</strong><br>📘 ${q.explanation}`;
+                }
+            }
         });
 
-        // Xử lý chuyển tab
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
-        
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const targetId = this.getAttribute('data-tab');
-                
-                // Ẩn tất cả tab content
-                tabContents.forEach(content => {
-                    content.classList.remove('active-tab');
-                });
-                
-                // Hiển thị tab được chọn
-                const targetContent = document.getElementById(targetId);
-                if (targetContent) {
-                    targetContent.classList.add('active-tab');
-                }
-                
-                // Cập nhật trạng thái nút
-                tabBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-            });
+        const banner = document.getElementById(`score-${tabId}`);
+        banner.className = "score-banner show";
+        if (correctCount === total) {
+            banner.classList.add("perfect");
+            banner.innerHTML = `🎉 <strong>Xuất sắc!</strong> Bạn trả lời đúng <strong>${correctCount}/${total}</strong> câu ở tab này!`;
+        } else if (correctCount >= Math.ceil(total * 0.6)) {
+            banner.classList.add("good");
+            banner.innerHTML = `👏 <strong>Làm tốt lắm!</strong> Bạn đúng <strong>${correctCount}/${total}</strong> câu. Hãy xem giải thích ở các câu màu đỏ nhé!`;
+        } else {
+            banner.classList.add("try-again");
+            banner.innerHTML = `💪 <strong>Cố lên nhé!</strong> Bạn đúng <strong>${correctCount}/${total}</strong> câu. Bấm <strong>Làm lại</strong> để luyện tập thêm!`;
+        }
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.resetTab = function(tabId) {
+        const container = document.getElementById(tabId);
+        container.querySelectorAll(".question-item").forEach(item => {
+            item.classList.remove("is-correct", "is-wrong");
+            item.querySelectorAll("input").forEach(inp => { inp.value = ""; });
+            const feedback = item.querySelector(".q-feedback");
+            if (feedback) {
+                feedback.className = "q-feedback";
+                feedback.innerHTML = "";
+            }
         });
-    })();
+        const banner = document.getElementById(`score-${tabId}`);
+        if (banner) {
+            banner.className = "score-banner";
+            banner.innerHTML = "";
+        }
+    };
+
+    window.shuffleTab = function(tabId) {
+        tabState[tabId] = shuffleArray(tabState[tabId]);
+        renderTab(tabId);
+    };
+
+    // =========================================================================
+    // 5. CHUYỂN TAB & KHỞI TẠO
+    // =========================================================================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active-tab"));
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active-tab");
+        });
+    });
+
+    Object.keys(TABS_DATA).forEach(tabId => renderTab(tabId));
+})();
 </script>
-
 </body>
 </html>
